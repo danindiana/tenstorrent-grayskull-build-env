@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Generate publication-grade PNG charts from Tenstorrent Grayskull stress-test datasets."""
+"""Generate publication-grade 180-DPI PNG charts for Experiments 01-10.
+
+Hardened per audit (#24, #25):
+  - Safely filters empty/None CSV cells instead of crashing on float("")
+  - Derives axis limits dynamically from data so outliers/failures are never silently clipped
+  - Includes explicit legend markers for SDC mismatch events in Plot 04
+  - Adds five new charts covering audit experiments 06-10
+"""
 
 from __future__ import annotations
 
 import csv
 import json
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 
 import matplotlib
 matplotlib.use("Agg")
@@ -18,7 +25,6 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 PLOTS_DIR = BASE_DIR / "plots"
 
-# Clean modern style with colorblind-friendly palette
 plt.rcParams.update(
     {
         "figure.facecolor": "#0f172a",
@@ -43,6 +49,16 @@ C_DUAL = "#a78bfa"   # Violet
 C_GOOD = "#34d399"   # Emerald
 C_WARN = "#facc15"   # Amber
 C_DANGER = "#f87171" # Rose
+C_MUTED = "#94a3b8"  # Slate
+
+
+def _f(val: object) -> Optional[float]:
+    if val is None or val == "":
+        return None
+    try:
+        return float(val)
+    except (ValueError, TypeError):
+        return None
 
 
 def load_csv(path: Path) -> List[Dict[str, str]]:
@@ -50,21 +66,30 @@ def load_csv(path: Path) -> List[Dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def phase_spans(rows: List[Dict[str, str]]) -> List[tuple[str, float, float]]:
-    spans: List[tuple[str, float, float]] = []
+def xy_series(rows: List[Dict[str, str]], xk: str, yk: str) -> Tuple[List[float], List[float]]:
+    xs, ys = [], []
+    for r in rows:
+        x, y = _f(r.get(xk)), _f(r.get(yk))
+        if x is not None and y is not None:
+            xs.append(x)
+            ys.append(y)
+    return xs, ys
+
+
+def phase_spans(rows: List[Dict[str, str]]) -> List[Tuple[str, float, float]]:
     seen = set()
     order: List[str] = []
     times: Dict[str, List[float]] = {}
     for r in rows:
-        ph = r["phase"]
-        t = float(r["elapsed_s"])
+        t = _f(r.get("elapsed_s"))
+        if t is None:
+            continue
+        ph = r.get("phase", "")
         if ph not in seen:
             seen.add(ph)
             order.append(ph)
         times.setdefault(ph, []).append(t)
-    for ph in order:
-        spans.append((ph, min(times[ph]), max(times[ph])))
-    return spans
+    return [(ph, min(times[ph]), max(times[ph])) for ph in order if times.get(ph)]
 
 
 def plot_01_thermal_stress() -> None:
@@ -78,24 +103,22 @@ def plot_01_thermal_stress() -> None:
     perf = load_csv(perf_path) if perf_path.exists() else []
     spans = phase_spans(tel)
 
-    e150 = [r for r in tel if r["card_type"] == "e150"]
-    e75 = [r for r in tel if r["card_type"] == "e75"]
+    e150 = [r for r in tel if r.get("card_type") == "e150"]
+    e75 = [r for r in tel if r.get("card_type") == "e75"]
 
-    t0 = [float(r["elapsed_s"]) for r in e150]
-    temp0 = [float(r["temp_c"]) for r in e150]
-    pwr0 = [float(r["power_w"]) for r in e150]
-    clk0 = [float(r["aiclk_mhz"]) for r in e150]
+    t0, temp0 = xy_series(e150, "elapsed_s", "temp_c")
+    tp0, pwr0 = xy_series(e150, "elapsed_s", "power_w")
+    tc0, clk0 = xy_series(e150, "elapsed_s", "aiclk_mhz")
 
-    t1 = [float(r["elapsed_s"]) for r in e75]
-    temp1 = [float(r["temp_c"]) for r in e75]
-    pwr1 = [float(r["power_w"]) for r in e75]
-    clk1 = [float(r["aiclk_mhz"]) for r in e75]
+    t1, temp1 = xy_series(e75, "elapsed_s", "temp_c")
+    tp1, pwr1 = xy_series(e75, "elapsed_s", "power_w")
+    tc1, clk1 = xy_series(e75, "elapsed_s", "aiclk_mhz")
 
-    fig, axes = plt.subplots(3, 1, figsize=(13, 10.5), sharex=True, gridspec_kw={"height_ratios": [1.3, 1.0, 1.0]})
+    fig, axes = plt.subplots(3, 1, figsize=(13.2, 10.6), sharex=True, gridspec_kw={"height_ratios": [1.3, 1.0, 1.0]})
     fig.suptitle(
-        "Tenstorrent Grayskull e150 & e75 — Sustained Thermal, Power & Compute Stress Timeline\n"
-        "(2048×2048 bfloat16 HiFi4 GEMM | 4 Hz Kernel hwmon Telemetry)",
-        fontsize=13,
+        "Experiment 01 (Audited): Grayskull e150 & e75 Sustained Thermal, Power & Compute Timeline\n"
+        "(2048×2048 bfloat16 HiFi4 GEMM | Separated Pre/Post-Open Idle | 4 Hz Kernel hwmon Telemetry)",
+        fontsize=12.5,
         fontweight="bold",
         y=0.98,
     )
@@ -103,7 +126,7 @@ def plot_01_thermal_stress() -> None:
     phase_colors = {
         "e150_solo_stress": ("#0284c7", 0.14, "e150 Solo"),
         "e75_solo_stress": ("#ea580c", 0.14, "e75 Solo"),
-        "dual_simultaneous": ("#7c3aed", 0.16, "Dual Simultaneous"),
+        "dual_simultaneous": ("#7c3aed", 0.16, "Dual Lockstep (3:2)"),
     }
 
     for ax in axes:
@@ -113,61 +136,72 @@ def plot_01_thermal_stress() -> None:
                 col, alpha, _ = phase_colors[ph]
                 ax.axvspan(x0, x1, color=col, alpha=alpha)
 
-    # Panel 1: Temperature
     ax = axes[0]
-    ax.plot(t0, temp0, color=C_E150, lw=2.0, label=f"Grayskull e150 (peak {max(temp0):.1f} °C)")
-    ax.plot(t1, temp1, color=C_E75, lw=2.0, label=f"Grayskull e75 (peak {max(temp1):.1f} °C)")
+    all_temps = temp0 + temp1
+    y_hi = max(84.0, (max(all_temps) + 10.0) if all_temps else 84.0)
+    y_lo = min(20.0, (min(all_temps) - 5.0) if all_temps else 20.0)
+    if temp0:
+        ax.plot(t0, temp0, color=C_E150, lw=2.0, label=f"Grayskull e150 (peak {max(temp0):.1f} °C)")
+    if temp1:
+        ax.plot(t1, temp1, color=C_E75, lw=2.0, label=f"Grayskull e75 (peak {max(temp1):.1f} °C)")
     ax.axhline(72.0, color=C_WARN, ls="--", lw=1.2, alpha=0.85, label="Software Guard (72 °C)")
     ax.axhline(75.0, color=C_DANGER, ls=":", lw=1.2, alpha=0.85, label="HW Throttle Limit (75 °C)")
     ax.set_ylabel("ASIC Temp (°C)")
-    ax.set_ylim(20, 84)
+    ax.set_ylim(y_lo, y_hi)
     ax.legend(loc="lower right", ncol=2, fontsize=9)
-    ax.set_title("ASIC Temperature Ramp, Thermal Coupling & Cooldown", loc="left", fontsize=11)
-
+    ax.set_title("ASIC Temperature Ramp & Cooldown", loc="left", fontsize=11)
     for ph, x0, x1 in spans:
         if ph in phase_colors:
             _, _, lbl = phase_colors[ph]
-            ax.text((x0 + x1) / 2, 81.8, lbl, ha="center", va="top", fontsize=9.5, fontweight="bold", color="#f8fafc")
+            ax.text((x0 + x1) / 2, y_hi - 2.0, lbl, ha="center", va="top", fontsize=9.2, fontweight="bold", color="#f8fafc")
 
-    # Panel 2: Power + AICLK
     ax = axes[1]
-    ax.plot(t0, pwr0, color=C_E150, lw=1.8, label=f"e150 Power (peak {max(pwr0):.1f} W)")
-    ax.plot(t1, pwr1, color=C_E75, lw=1.8, label=f"e75 Power (peak {max(pwr1):.1f} W)")
+    if pwr0:
+        ax.plot(tp0, pwr0, color=C_E150, lw=1.8, label=f"e150 Power (peak {max(pwr0):.1f} W)")
+    if pwr1:
+        ax.plot(tp1, pwr1, color=C_E75, lw=1.8, label=f"e75 Power (peak {max(pwr1):.1f} W)")
     ax.set_ylabel("Board Power (W)")
     ax.set_title("Board Power Draw (W) & AICLK P-State Transitions (MHz)", loc="left", fontsize=11)
     ax2 = ax.twinx()
-    ax2.plot(t0, clk0, color=C_E150, lw=1.0, ls=":", alpha=0.7, label="e150 AICLK")
-    ax2.plot(t1, clk1, color=C_E75, lw=1.0, ls=":", alpha=0.7, label="e75 AICLK")
-    ax2.set_ylabel("AICLK (MHz)", color="#94a3b8")
-    ax2.tick_params(axis="y", colors="#94a3b8")
-    ax2.set_ylim(0, 1400)
-    lines1, labels1 = ax.get_legend_handles_labels()
-    lines2, labels2 = ax2.get_legend_handles_labels()
-    ax.legend(lines1 + lines2, labels1 + labels2, loc="upper left", ncol=2, fontsize=8.5)
+    if clk0:
+        ax2.plot(tc0, clk0, color=C_E150, lw=1.0, ls=":", alpha=0.75, label="e150 AICLK")
+    if clk1:
+        ax2.plot(tc1, clk1, color=C_E75, lw=1.0, ls=":", alpha=0.75, label="e75 AICLK")
+    ax2.set_ylabel("AICLK (MHz)", color=C_MUTED)
+    ax2.tick_params(axis="y", colors=C_MUTED)
+    max_clk = max((clk0 + clk1) or [1202.0])
+    ax2.set_ylim(0, max(1400.0, max_clk * 1.15))
+    l1, lb1 = ax.get_legend_handles_labels()
+    l2, lb2 = ax2.get_legend_handles_labels()
+    ax.legend(l1 + l2, lb1 + lb2, loc="upper left", ncol=2, fontsize=8.5)
 
-    # Panel 3: Throughput (plot each active phase separately so idle gaps don't draw flat bridges)
     ax = axes[2]
-    labeled_cards = set()
+    labeled = set()
+    all_tf: List[float] = []
     for ph in ("e150_solo_stress", "e75_solo_stress", "dual_simultaneous"):
         for ct, col, mk in [("e150", C_E150, "o-"), ("e75", C_E75, "s-")]:
-            seg = [r for r in perf if r["phase"] == ph and r["card_type"] == ct]
-            if seg:
-                lbl = f"{ct} Throughput (TFLOP/s)" if ct not in labeled_cards else None
-                labeled_cards.add(ct)
-                ax.plot([float(r["elapsed_s"]) for r in seg], [float(r["window_tflops"]) for r in seg], mk, ms=3.5, color=col, lw=1.7, label=lbl)
-    # Combined dual-card rolling sum
-    dual_p0 = [r for r in perf if r["phase"] == "dual_simultaneous" and r["card_type"] == "e150"]
-    dual_p1 = [r for r in perf if r["phase"] == "dual_simultaneous" and r["card_type"] == "e75"]
-    if dual_p0 and dual_p1:
-        n = min(len(dual_p0), len(dual_p1))
-        dt_comb = [float(dual_p0[i]["elapsed_s"]) for i in range(n)]
-        tf_comb = [float(dual_p0[i]["window_tflops"]) + float(dual_p1[i]["window_tflops"]) for i in range(n)]
-        ax.plot(dt_comb, tf_comb, "^-", ms=4, color=C_DUAL, lw=2.0, label="Dual Combined (TFLOP/s)")
+            seg = [r for r in perf if r.get("phase") == ph and r.get("card_type") == ct]
+            xs, ys = xy_series(seg, "elapsed_s", "window_tflops")
+            if xs:
+                all_tf.extend(ys)
+                lbl = f"{ct} Throughput (TFLOP/s)" if ct not in labeled else None
+                labeled.add(ct)
+                ax.plot(xs, ys, mk, ms=3.5, color=col, lw=1.7, label=lbl)
+    dp0 = [r for r in perf if r.get("phase") == "dual_simultaneous" and r.get("card_type") == "e150"]
+    dp1 = [r for r in perf if r.get("phase") == "dual_simultaneous" and r.get("card_type") == "e75"]
+    x0s, y0s = xy_series(dp0, "elapsed_s", "window_tflops")
+    _, y1s = xy_series(dp1, "elapsed_s", "window_tflops")
+    n = min(len(x0s), len(y1s))
+    if n > 0:
+        comb = [y0s[i] + y1s[i] for i in range(n)]
+        all_tf.extend(comb)
+        ax.plot(x0s[:n], comb, "^-", ms=4, color=C_DUAL, lw=2.0, label="Dual Combined (TFLOP/s)")
 
+    if all_tf:
+        ax.set_ylim(max(0.0, min(all_tf) * 0.75), max(all_tf) * 1.18)
     ax.set_ylabel("Sustained TFLOP/s")
     ax.set_xlabel("Elapsed Time (seconds)")
-    ax.set_ylim(10, 38)
-    ax.set_title("Rolling Sustained GEMM Throughput (2-second windows)", loc="left", fontsize=11)
+    ax.set_title("Rolling Sustained GEMM Throughput (≥2 s windows)", loc="left", fontsize=11)
     ax.legend(loc="upper left", ncol=3, fontsize=9)
 
     plt.tight_layout(rect=[0, 0, 1, 0.94])
@@ -180,44 +214,50 @@ def plot_01_thermal_stress() -> None:
 def plot_02_pcie_roofline() -> None:
     p = DATA_DIR / "02_pcie_roofline_results.json"
     if not p.exists():
-        print("Skipping plot 02 (data missing)")
         return
     d = json.loads(p.read_text())
+    if len(d.get("cards", [])) < 2:
+        return
     c0, c1 = d["cards"][0]["points"], d["cards"][1]["points"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.5))
     fig.suptitle(
-        "Novel Experiment 02: Asymmetric PCIe Roofline — Grayskull e150 (Gen4 ×16) vs e75 (Gen3 ×4)",
-        fontsize=12.5,
+        "Experiment 02 (Audited): PCIe Roofline — Batched vs Single-Shot Compute vs E2E Transfer\n"
+        "(Verified Sysfs Links: e150 Gen4 ×16 vs e75 Gen3 ×4 | No Crossover up to N=4096)",
+        fontsize=12,
         fontweight="bold",
     )
 
     mb0 = [x["tensor_mb"] for x in c0]
     mb1 = [x["tensor_mb"] for x in c1]
-    ax1.plot(mb0, [x["h2d_gbps"] for x in c0], "o-", color=C_E150, lw=2, label="e150 H2D (Gen4 ×16)")
-    ax1.plot(mb0, [x["d2h_gbps"] for x in c0], "o--", color=C_E150, lw=1.6, alpha=0.75, label="e150 D2H (Gen4 ×16)")
-    ax1.plot(mb1, [x["h2d_gbps"] for x in c1], "s-", color=C_E75, lw=2, label="e75 H2D (Gen3 ×4)")
-    ax1.plot(mb1, [x["d2h_gbps"] for x in c1], "s--", color=C_E75, lw=1.6, alpha=0.75, label="e75 D2H (Gen3 ×4)")
+    ax1.plot(mb0, [x["h2d_gbps"] for x in c0], "o-", color=C_E150, lw=2, label="e150 TILE H2D (Gen4 ×16)")
+    ax1.plot(mb0, [x["d2h_gbps"] for x in c0], "o--", color=C_E150, lw=1.5, alpha=0.75, label="e150 TILE D2H (Gen4 ×16)")
+    ax1.plot(mb1, [x["h2d_gbps"] for x in c1], "s-", color=C_E75, lw=2, label="e75 TILE H2D (Gen3 ×4)")
+    ax1.plot(mb1, [x["d2h_gbps"] for x in c1], "s--", color=C_E75, lw=1.5, alpha=0.75, label="e75 TILE D2H (Gen3 ×4)")
     ax1.set_xscale("log")
     ax1.set_xlabel("Tensor Size (MB, log scale)")
-    ax1.set_ylabel("Effective Host-Device Bandwidth (GB/s)")
-    ax1.set_title("H2D & D2H PCIe Transfer Bandwidth", loc="left")
+    ax1.set_ylabel("Median Bandwidth (GB/s)")
+    ax1.set_title("TILE Layout H2D & D2H Transfer Bandwidth", loc="left")
     ax1.grid(True, which="both", ls="--", lw=0.5)
     ax1.legend(fontsize=8.5)
 
     n0 = [x["matrix_n"] for x in c0]
     n1 = [x["matrix_n"] for x in c1]
-    ax2.plot(n0, [x["compute_tflops"] for x in c0], "o-", color=C_E150, lw=2, label="e150 On-Device Compute")
-    ax2.plot(n0, [x["e2e_tflops"] for x in c0], "o--", color=C_E150, lw=1.6, alpha=0.75, label="e150 End-to-End (H2D+GEMM+D2H)")
-    ax2.plot(n1, [x["compute_tflops"] for x in c1], "s-", color=C_E75, lw=2, label="e75 On-Device Compute")
-    ax2.plot(n1, [x["e2e_tflops"] for x in c1], "s--", color=C_E75, lw=1.6, alpha=0.75, label="e75 End-to-End (H2D+GEMM+D2H)")
+    ax2.plot(n0, [x["compute_tflops"] for x in c0], "o-", color=C_E150, lw=2.2, label="e150 Batched Compute (16×)")
+    if "single_shot_tflops" in c0[0]:
+        ax2.plot(n0, [x["single_shot_tflops"] for x in c0], "o:", color=C_E150, lw=1.4, alpha=0.8, label="e150 Single-Shot (sync-bound)")
+    ax2.plot(n0, [x["e2e_tflops"] for x in c0], "o--", color=C_E150, lw=1.3, alpha=0.55, label="e150 E2E (2×H2D+GEMM+D2H)")
+    ax2.plot(n1, [x["compute_tflops"] for x in c1], "s-", color=C_E75, lw=2.2, label="e75 Batched Compute (16×)")
+    if "single_shot_tflops" in c1[0]:
+        ax2.plot(n1, [x["single_shot_tflops"] for x in c1], "s:", color=C_E75, lw=1.4, alpha=0.8, label="e75 Single-Shot (sync-bound)")
+    ax2.plot(n1, [x["e2e_tflops"] for x in c1], "s--", color=C_E75, lw=1.3, alpha=0.55, label="e75 E2E (2×H2D+GEMM+D2H)")
     ax2.set_xlabel("Square GEMM Dimension N (N × N bfloat16)")
     ax2.set_ylabel("Throughput (TFLOP/s)")
-    ax2.set_title("Compute-Bound vs PCIe-Bound Crossover", loc="left")
+    ax2.set_title("Batched vs Single-Shot Compute vs E2E Roofline", loc="left")
     ax2.grid(True, ls="--", lw=0.5)
-    ax2.legend(fontsize=8.5)
+    ax2.legend(fontsize=8.0, loc="upper left")
 
-    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
     out = PLOTS_DIR / "02_pcie_roofline_asymmetry.png"
     fig.savefig(out, dpi=180)
     plt.close(fig)
@@ -227,76 +267,64 @@ def plot_02_pcie_roofline() -> None:
 def plot_03_precision_pareto() -> None:
     p = DATA_DIR / "03_precision_pareto_results.json"
     if not p.exists():
-        print("Skipping plot 03 (data missing)")
         return
     d = json.loads(p.read_text())
+    if len(d.get("cards", [])) < 2:
+        return
     e0, e1 = d["cards"][0]["entries"], d["cards"][1]["entries"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.6))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.8))
     fig.suptitle(
-        "Novel Experiment 03: Grayskull Precision × Math-Fidelity Pareto Frontier (2048×2048 GEMM)",
-        fontsize=12.5,
+        "Experiment 03 (Audited): Precision × Fidelity Pareto (math_approx_mode=False, Randomized, 3 Repeats)\n"
+        "(Board vs Marginal Power Efficiency & Clock-Aware Metrics)",
+        fontsize=12,
         fontweight="bold",
     )
 
-    # Panel 1: Throughput vs Relative L2 Error (log x)
-    ax1.scatter([x["rel_l2_error"] for x in e0], [x["tflops"] for x in e0], s=85, color=C_E150, marker="o", label="Grayskull e150", zorder=4)
-    ax1.scatter([x["rel_l2_error"] for x in e1], [x["tflops"] for x in e1], s=85, color=C_E75, marker="s", label="Grayskull e75", zorder=4)
-    offsets_e0 = {
-        "bf16/LoFi": (6, 6),
-        "bf16/HiFi2": (6, -9),
-        "bf16/HiFi4": (6, 4),
-        "bf8_b/HiFi4": (6, 4),
-        "bf8_b/HiFi2": (6, 4),
-        "bf8_b/LoFi": (6, 4),
-        "bf4_b/HiFi2": (-58, -10),
-        "bf4_b/LoFi": (-54, 6),
-    }
-    offsets_e1 = {
-        "bf16/LoFi": (6, 5),
-        "bf16/HiFi2": (6, -10),
-        "bf16/HiFi4": (6, -6),
-        "bf8_b/HiFi4": (6, -6),
-        "bf8_b/HiFi2": (6, -6),
-        "bf8_b/LoFi": (6, -8),
-        "bf4_b/HiFi2": (-58, -10),
-        "bf4_b/LoFi": (-54, 5),
-    }
+    x0 = [x["rel_l2_error"] for x in e0]
+    y0 = [x["tflops"] for x in e0]
+    x1 = [x["rel_l2_error"] for x in e1]
+    y1 = [x["tflops"] for x in e1]
+    ax1.scatter(x0, y0, s=85, color=C_E150, marker="o", label="Grayskull e150", zorder=4)
+    ax1.scatter(x1, y1, s=85, color=C_E75, marker="s", label="Grayskull e75", zorder=4)
     for x in e0:
         lbl = x["label"].replace("bfloat", "bf")
-        ax1.annotate(lbl, (x["rel_l2_error"], x["tflops"]), textcoords="offset points", xytext=offsets_e0.get(lbl, (5, 4)), fontsize=7.5, color=C_E150)
+        dx = -54 if x["rel_l2_error"] > 0.5 else 6
+        ax1.annotate(lbl, (x["rel_l2_error"], x["tflops"]), textcoords="offset points", xytext=(dx, 5), fontsize=7.5, color=C_E150)
     for x in e1:
         lbl = x["label"].replace("bfloat", "bf")
-        ax1.annotate(lbl, (x["rel_l2_error"], x["tflops"]), textcoords="offset points", xytext=offsets_e1.get(lbl, (5, -10)), fontsize=7.5, color=C_E75)
+        dx = -54 if x["rel_l2_error"] > 0.5 else 6
+        ax1.annotate(lbl, (x["rel_l2_error"], x["tflops"]), textcoords="offset points", xytext=(dx, -10), fontsize=7.5, color=C_E75)
     ax1.set_xscale("log")
-    ax1.set_xlim(0.025, 1.35)
-    ax1.set_ylim(12, 39)
-    ax1.set_xlabel("Relative L2 Error vs FP32 Reference (lower = more accurate)")
-    ax1.set_ylabel("Sustained Throughput (TFLOP/s)")
+    all_x = [v for v in x0 + x1 if v > 0]
+    all_y = y0 + y1
+    ax1.set_xlim(min(all_x) * 0.7, max(all_x) * 1.45)
+    ax1.set_ylim(min(all_y) * 0.85, max(all_y) * 1.12)
+    ax1.set_xlabel("Relative L2 Error vs FP64 Reference (lower = more accurate)")
+    ax1.set_ylabel("Median Sustained Throughput (TFLOP/s)")
     ax1.set_title("Speed vs Accuracy Pareto Frontier", loc="left")
     ax1.grid(True, which="both", ls="--", lw=0.5)
     ax1.legend(loc="upper left")
 
-    # Panel 2: Grouped bar chart of TFLOP/s per Watt
     labels = [x["label"].replace("bfloat", "bf") for x in e0]
     idx = np.arange(len(labels))
-    w = 0.36
-    tfw0 = [x["tflops_per_watt"] for x in e0]
-    tfw1 = [x["tflops_per_watt"] for x in e1]
-    b0 = ax2.bar(idx - w / 2, tfw0, w, color=C_E150, label="e150 (TFLOP/s / W)")
-    b1 = ax2.bar(idx + w / 2, tfw1, w, color=C_E75, label="e75 (TFLOP/s / W)")
+    w = 0.2
+    bw0 = [x["tflops_per_watt"] for x in e0]
+    bw1 = [x["tflops_per_watt"] for x in e1]
+    mw0 = [x.get("tflops_per_marginal_watt", 0.0) for x in e0]
+    mw1 = [x.get("tflops_per_marginal_watt", 0.0) for x in e1]
+    ax2.bar(idx - 1.5 * w, bw0, w, color=C_E150, alpha=0.55, label="e150 Board TF/W")
+    ax2.bar(idx - 0.5 * w, mw0, w, color=C_E150, label="e150 Marginal TF/W")
+    ax2.bar(idx + 0.5 * w, bw1, w, color=C_E75, alpha=0.55, label="e75 Board TF/W")
+    ax2.bar(idx + 1.5 * w, mw1, w, color=C_E75, label="e75 Marginal TF/W")
     ax2.set_xticks(idx)
     ax2.set_xticklabels(labels, rotation=28, ha="right", fontsize=8.5)
     ax2.set_ylabel("Energy Efficiency (TFLOP/s per Watt)")
-    ax2.set_title("Compute Energy Efficiency by Format & Fidelity", loc="left")
+    ax2.set_title("Total Board vs Marginal (Active − Idle Floor) Efficiency", loc="left")
     ax2.grid(True, axis="y", ls="--", lw=0.5)
-    ax2.legend()
-    for bars in (b0, b1):
-        for bar in bars:
-            h = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.015, f"{h:.2f}", ha="center", va="bottom", fontsize=7)
+    ax2.legend(fontsize=8.0, ncol=2)
 
-    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
     out = PLOTS_DIR / "03_precision_fidelity_pareto.png"
     fig.savefig(out, dpi=180)
     plt.close(fig)
@@ -306,43 +334,57 @@ def plot_03_precision_pareto() -> None:
 def plot_04_sdc_determinism() -> None:
     p = DATA_DIR / "04_sdc_determinism_results.json"
     if not p.exists():
-        print("Skipping plot 04 (data missing)")
         return
     d = json.loads(p.read_text())
+    if len(d.get("cards", [])) < 2:
+        return
     c0, c1 = d["cards"][0], d["cards"][1]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.4))
     fig.suptitle(
-        "Novel Experiment 04: Silent Data Corruption (SDC) & Thermal Drift Determinism Torture\n"
-        "(SHA-256 Bit-Exact Raw bfloat16 Verification across FPU+SFPU Chain Under Load)",
+        "Experiment 04 (Audited): Thermal Self-Consistency & Bit-Exact SHA-256 Torture\n"
+        "(Exact FP32 Reference Match + Multi-Pattern Checks + Continuous FPU/SFPU Chain)",
         fontsize=12,
         fontweight="bold",
     )
 
+    all_pcc: List[float] = []
+    any_bad = False
     for card, col, marker in [(c0, C_E150, "o"), (c1, C_E75, "s")]:
-        cps = card["checkpoints"]
-        ts = [x["elapsed_s"] for x in cps]
-        temps = [x["temp_c"] for x in cps]
-        ok = [x["bit_exact_match"] for x in cps]
+        cps = card.get("checkpoints", [])
+        if not cps:
+            continue
+        ts = [x["elapsed_s"] for x in cps if x.get("temp_c") is not None]
+        temps = [x["temp_c"] for x in cps if x.get("temp_c") is not None]
+        ok = [x["bit_exact_match"] for x in cps if x.get("temp_c") is not None]
+        pccs = [x["pcc_vs_fp32"] for x in cps if x.get("temp_c") is not None]
+        all_pcc.extend(pccs)
+
         ax1.plot(ts, temps, color=col, lw=1.8, alpha=0.95, zorder=4, label=f"{card['card_type']} ({card['total_checkpoints']} checks, {card['bit_mismatches']} SDCs)")
         step = max(1, len(ts) // 45)
         ax1.scatter([ts[i] for i in range(0, len(ts), step) if ok[i]], [temps[i] for i in range(0, len(ts), step) if ok[i]], color=C_GOOD, edgecolor="#0f172a", lw=0.4, s=26, marker=marker, zorder=5)
-        bad_t = [ts[i] for i in range(len(ts)) if not ok[i]]
-        if bad_t:
-            ax1.scatter(bad_t, [temps[i] for i in range(len(ts)) if not ok[i]], color=C_DANGER, s=60, marker="x", zorder=6)
+        bad_idx = [i for i in range(len(ts)) if not ok[i]]
+        if bad_idx:
+            any_bad = True
+            ax1.scatter([ts[i] for i in bad_idx], [temps[i] for i in bad_idx], color=C_DANGER, s=65, marker="x", zorder=6)
 
-        ax2.plot(temps[::step], [x["pcc_vs_fp32"] for x in cps][::step], marker=marker, ms=4, lw=1.8, color=col, label=f"{card['card_type']} PCC vs FP32 (SHA256={card['golden_sha256_prefix'][:8]}...)")
+        ax2.plot(temps[::step], pccs[::step], marker=marker, ms=4, lw=1.8, color=col, label=f"{card['card_type']} PCC vs FP32 (SHA256={card['golden_sha256_prefix'][:8]}...)")
 
+    # Always include explicit legend entries for pass & fail markers (audit #25)
+    ax1.scatter([], [], color=C_GOOD, s=30, marker="o", label="Bit-Exact Match (sampled)")
+    ax1.scatter([], [], color=C_DANGER, s=55, marker="x", label="SDC Mismatch" + (" (observed)" if any_bad else " (0 observed)"))
     ax1.axhline(72.0, color=C_WARN, ls="--", lw=1.1, label="72 °C Guard")
     ax1.set_xlabel("Torture Elapsed Time (s)")
     ax1.set_ylabel("ASIC Temperature (°C)")
-    ax1.set_title("Silicon Thermal Ramp & Bit-Exact Checkpoints (Green = Exact)", loc="left")
+    ax1.set_title("Silicon Thermal Ramp & SHA-256 Checkpoints", loc="left")
     ax1.grid(True, ls="--", lw=0.5)
-    ax1.legend(fontsize=8.5)
+    ax1.legend(fontsize=8.0, loc="center right")
 
     ax2.set_xlabel("ASIC Temperature at Checkpoint (°C)")
     ax2.set_ylabel("PCC vs FP32 Golden Reference")
-    ax2.set_ylim(0.998, 1.0002)
+    if all_pcc:
+        lo = min(0.998, min(all_pcc) - 0.005)
+        ax2.set_ylim(lo, 1.0003)
     ax2.set_title("Numerical Stability vs Silicon Temperature", loc="left")
     ax2.grid(True, ls="--", lw=0.5)
     ax2.legend(fontsize=8.5)
@@ -357,55 +399,393 @@ def plot_04_sdc_determinism() -> None:
 def plot_05_dual_pipeline() -> None:
     p = DATA_DIR / "05_dual_pipeline_results.json"
     if not p.exists():
-        print("Skipping plot 05 (data missing)")
         return
     d = json.loads(p.read_text())
-    pipes = d["pipelines"]
-    dps = d["data_parallel_splits"]
+    pipes = d.get("pipelines", [])
+    dps = d.get("data_parallel_splits", [])
+    if not pipes or not dps:
+        return
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.4))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.6))
     fig.suptitle(
-        "Novel Experiment 05: Heterogeneous Dual-Card Pipeline & Asymmetric Load Balancing (e150 + e75)",
-        fontsize=12.5,
+        "Experiment 05 (Audited): Serial Two-Stage Breakdown & Multi-Repeat DP Split Scaling\n"
+        "(Separated H2D/Compute/Handoff/D2H Timers | 3 × 4s Sustained DP Windows)",
+        fontsize=12,
         fontweight="bold",
     )
 
-    # Panel 1: Stacked latency bar for 2-stage pipeline
-    p_labels = ["e150 (6L) → e75 (4L)\n(Matched)", "e75 (6L) → e150 (4L)\n(Inverted)"]
-    s1 = [x["avg_stage1_ms"] for x in pipes]
-    ho = [x["avg_handoff_ms"] for x in pipes]
-    s2 = [x["avg_stage2_ms"] for x in pipes]
+    p_labels = ["e150 (6L) → e75 (4L)\n(Serial)", "e75 (6L) → e150 (4L)\n(Serial Inverted)"]
     idx = np.arange(len(p_labels))
-    ax1.bar(idx, s1, 0.45, color=C_E150, label="Stage 1 (6 layers)")
-    ax1.bar(idx, ho, 0.45, bottom=s1, color=C_WARN, label="Host PCIe Handoff")
-    ax1.bar(idx, s2, 0.45, bottom=[a + b for a, b in zip(s1, ho)], color=C_E75, label="Stage 2 (4 layers)")
+    h2d = [x.get("input_h2d_ms", 0.0) for x in pipes]
+    s1 = [x.get("stage1_compute_ms", 0.0) for x in pipes]
+    ho = [x.get("handoff_ms", 0.0) for x in pipes]
+    s2 = [x.get("stage2_compute_ms", 0.0) for x in pipes]
+    d2h = [x.get("output_d2h_ms", 0.0) for x in pipes]
+
+    b = np.zeros(len(pipes))
+    for vals, col, lbl in [
+        (h2d, "#64748b", "Input H2D"),
+        (s1, C_E150, "Stage 1 Compute"),
+        (ho, C_WARN, "Host PCIe Handoff"),
+        (s2, C_E75, "Stage 2 Compute"),
+        (d2h, "#94a3b8", "Output D2H"),
+    ]:
+        ax1.bar(idx, vals, 0.45, bottom=b, color=col, label=lbl)
+        b = b + np.array(vals)
     for i, x in enumerate(pipes):
-        tot = s1[i] + ho[i] + s2[i]
-        ax1.text(i, tot + 1.2, f"{tot:.1f} ms\n({x['effective_tflops']:.2f} TF)", ha="center", va="bottom", fontsize=9, fontweight="bold")
+        ax1.text(i, b[i] + 0.6, f"{b[i]:.1f} ms\n({x['effective_tflops']:.2f} TF)", ha="center", va="bottom", fontsize=9, fontweight="bold")
     ax1.set_xticks(idx)
     ax1.set_xticklabels(p_labels)
-    ax1.set_ylabel("Step Latency (ms)")
-    ax1.set_ylim(0, max([a + b + c for a, b, c in zip(s1, ho, s2)]) * 1.42)
-    ax1.set_title("10-Layer MLP Pipeline Placement & Handoff Overhead", loc="left")
+    ax1.set_ylabel("Median Step Latency (ms)")
+    ax1.set_ylim(0, max(b) * 1.42)
+    ax1.set_title("Serial Two-Stage Latency Decomposition (No Overlap)", loc="left")
     ax1.grid(True, axis="y", ls="--", lw=0.5)
-    ax1.legend(loc="upper center", ncol=3, fontsize=8.0)
+    ax1.legend(loc="upper center", ncol=3, fontsize=7.8)
 
-    # Panel 2: Data-parallel asymmetric split throughput
     dp_labels = ["e150 only\n(10:0)", "e75 only\n(0:10)", "Naive\n(5:5)", "Matched\n(6:4)", "Skewed\n(7:3)"]
     dp_tf = [x["combined_tflops"] for x in dps]
-    dp_cols = [C_E150, C_E75, "#94a3b8", C_GOOD, C_DUAL]
-    bars = ax2.bar(np.arange(len(dp_labels)), dp_tf, 0.55, color=dp_cols)
-    for bar, val in zip(bars, dp_tf):
-        ax2.text(bar.get_x() + bar.get_width() / 2, val + 0.6, f"{val:.2f}\nTF/s", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    err_lo = [max(0.0, x["combined_tflops"] - x.get("tflops_stats", {}).get("min", x["combined_tflops"])) for x in dps]
+    err_hi = [max(0.0, x.get("tflops_stats", {}).get("max", x["combined_tflops"]) - x["combined_tflops"]) for x in dps]
+    dp_cols = [C_E150, C_E75, C_MUTED, C_GOOD, C_DUAL]
+    bars = ax2.bar(np.arange(len(dp_labels)), dp_tf, 0.55, color=dp_cols, yerr=[err_lo, err_hi], capsize=4, error_kw={"ecolor": "#f8fafc", "lw": 1.2})
+    for bar, val, eh in zip(bars, dp_tf, err_hi):
+        ax2.text(bar.get_x() + bar.get_width() / 2, val + eh + 0.7, f"{val:.2f}\nTF/s", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
     ax2.set_xticks(np.arange(len(dp_labels)))
     ax2.set_xticklabels(dp_labels)
-    ax2.set_ylabel("Combined Sustained Throughput (TFLOP/s)")
-    ax2.set_ylim(0, max(dp_tf) * 1.22)
-    ax2.set_title("Heterogeneous Data-Parallel Batch Split Scaling (2048×2048)", loc="left")
+    ax2.set_ylabel("Median Combined Throughput (TFLOP/s)")
+    ax2.set_ylim(0, max(dp_tf) * 1.25)
+    ax2.set_title("Data-Parallel Split Scaling (3 × 4s Windows, Min-Max Bars)", loc="left")
     ax2.grid(True, axis="y", ls="--", lw=0.5)
 
-    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
     out = PLOTS_DIR / "05_dual_card_pipeline_coupling.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_06_pcie_layout_isolation() -> None:
+    p = DATA_DIR / "06_pcie_layout_results.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    if len(d.get("cards", [])) < 2:
+        return
+    c0, c1 = d["cards"][0]["points"], d["cards"][1]["points"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.5))
+    fig.suptitle(
+        "Experiment 06: PCIe Layout Isolation — ROW_MAJOR vs TILE Transfer Bandwidth & Crossover Ratio\n"
+        "(Direct Test of Audit #8 & #9: Is Host Tilization the Bottleneck?)",
+        fontsize=12,
+        fontweight="bold",
+    )
+
+    mb0 = [x["tensor_mb"] for x in c0]
+    mb1 = [x["tensor_mb"] for x in c1]
+    ax1.plot(mb0, [x["ROW_MAJOR_bfloat16_h2d_gbps"]["median"] for x in c0], "o-", color=C_E150, lw=2.2, label="e150 ROW_MAJOR H2D")
+    ax1.plot(mb0, [x["TILE_bfloat16_h2d_gbps"]["median"] for x in c0], "o--", color=C_E150, lw=1.6, alpha=0.75, label="e150 TILE H2D")
+    ax1.plot(mb0, [x["ROW_MAJOR_bfloat16_d2h_gbps"]["median"] for x in c0], "o:", color=C_GOOD, lw=1.6, label="e150 ROW_MAJOR D2H")
+    ax1.plot(mb1, [x["ROW_MAJOR_bfloat16_h2d_gbps"]["median"] for x in c1], "s-", color=C_E75, lw=2.2, label="e75 ROW_MAJOR H2D")
+    ax1.plot(mb1, [x["TILE_bfloat16_h2d_gbps"]["median"] for x in c1], "s--", color=C_E75, lw=1.6, alpha=0.75, label="e75 TILE H2D")
+    ax1.plot(mb1, [x["ROW_MAJOR_bfloat16_d2h_gbps"]["median"] for x in c1], "s:", color=C_WARN, lw=1.6, label="e75 ROW_MAJOR D2H")
+    ax1.set_xscale("log")
+    ax1.set_xlabel("Tensor Size (MB, log scale)")
+    ax1.set_ylabel("Median Bandwidth (GB/s)")
+    ax1.set_title("ROW_MAJOR vs TILE Layout Bandwidth (7 Repeats)", loc="left")
+    ax1.grid(True, which="both", ls="--", lw=0.5)
+    ax1.legend(fontsize=8.0, ncol=2)
+
+    n0 = [x["matrix_n"] for x in c0]
+    r0 = [x["xfer_over_compute_ratio"] for x in c0]
+    r1 = [x["xfer_over_compute_ratio"] for x in c1]
+    ax2.plot(n0, r0, "o-", color=C_E150, lw=2.2, label="e150 (Best Layout Xfer / Batched Compute)")
+    ax2.plot(n0, r1, "s-", color=C_E75, lw=2.2, label="e75 (Best Layout Xfer / Batched Compute)")
+    ax2.axhline(1.0, color=C_GOOD, ls="--", lw=1.3, label="Crossover = 1.0 (below = compute-bound)")
+    ax2.set_yscale("log")
+    ax2.set_xlabel("Square GEMM Dimension N")
+    ax2.set_ylabel("Transfer Time / Batched Compute Time (log)")
+    ax2.set_title("Transfer-to-Compute Ratio (>1 = Host/PCIe-Bound)", loc="left")
+    ax2.grid(True, which="both", ls="--", lw=0.5)
+    ax2.legend(fontsize=8.5)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
+    out = PLOTS_DIR / "06_pcie_layout_isolation.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_07_accuracy_confound_isolation() -> None:
+    p = DATA_DIR / "07_accuracy_isolation_results.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    if not d.get("cards"):
+        return
+    pts = d["cards"][0]["points"]  # e150 (deterministic across both SKUs)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.6))
+    fig.suptitle(
+        "Experiment 07: Decoupling the bf16/HiFi4 vs LoFi Accuracy Confounds (Audit #6)\n"
+        "(Single-Factor Sweep: Fidelity × Approx Mode, Input vs Output Dtype, Original vs Quantized-Input FP64 Ref)",
+        fontsize=11.8,
+        fontweight="bold",
+    )
+
+    # Panel 1: Factor A (fidelity x approx_mode) for both distributions
+    fa = [x for x in pts if x.get("factor") == "A"]
+    fids = ["HiFi4", "HiFi2", "LoFi"]
+    idx = np.arange(len(fids))
+    w = 0.2
+    for j, (dist, approx, col, lbl) in enumerate([
+        ("normal_0.05", False, C_E150, "N(0,0.05) approx=False"),
+        ("normal_0.05", True, "#0284c7", "N(0,0.05) approx=True"),
+        ("uniform_pm1", False, C_E75, "U(-1,1) approx=False"),
+        ("uniform_pm1", True, "#c2410c", "U(-1,1) approx=True"),
+    ]):
+        vals = []
+        for fn in fids:
+            m = [x["vs_quantized_inputs"]["rel_l2"]["median"] for x in fa if x["dist"] == dist and x["approx_mode"] == approx and x["fidelity"] == fn]
+            vals.append(m[0] if m else 0.0)
+        bars = ax1.bar(idx + (j - 1.5) * w, vals, w, color=col, label=lbl)
+        for bar, v in zip(bars, vals):
+            ax1.text(bar.get_x() + bar.get_width() / 2, v + 0.001, f"{v:.3f}", ha="center", va="bottom", fontsize=7.0, rotation=45)
+    ax1.set_xticks(idx)
+    ax1.set_xticklabels(fids)
+    ax1.set_ylabel("Median Relative L2 Error vs Quantized-Input FP64")
+    ax1.set_title("Factor A: Math Fidelity × Approx Mode (bf16 in/out)", loc="left")
+    ax1.set_ylim(0, max([x["vs_quantized_inputs"]["rel_l2"]["median"] for x in fa] or [0.05]) * 1.35)
+    ax1.grid(True, axis="y", ls="--", lw=0.5)
+    ax1.legend(fontsize=8.0, ncol=2)
+
+    # Panel 2: Factors B (input dtype) & C (output dtype) on normal_0.05
+    fb = [x for x in pts if x.get("factor") == "B" and x.get("dist") == "normal_0.05"]
+    fc = [x for x in pts if x.get("factor") == "C" and x.get("dist") == "normal_0.05"]
+    labels = [f"in={x['in_dtype']}\nout=bf16" for x in fb] + [f"in=bf16\nout={x['out_dtype']}" for x in fc]
+    orig_v = [x["vs_original_inputs"]["rel_l2"]["median"] for x in fb + fc]
+    quant_v = [x["vs_quantized_inputs"]["rel_l2"]["median"] for x in fb + fc]
+    x2 = np.arange(len(labels))
+    ax2.bar(x2 - 0.18, orig_v, 0.36, color=C_DUAL, label="vs Original Host Inputs (FP64)")
+    ax2.bar(x2 + 0.18, quant_v, 0.36, color=C_GOOD, label="vs Device-Quantized Inputs (FP64)")
+    ax2.set_yscale("log")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(labels, fontsize=8.0)
+    ax2.set_ylabel("Relative L2 Error (log scale)")
+    ax2.set_title("Factors B & C: Input Quantization vs Output Quantization (N(0,0.05))", loc="left")
+    ax2.grid(True, which="both", axis="y", ls="--", lw=0.5)
+    ax2.legend(fontsize=8.5)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
+    out = PLOTS_DIR / "07_accuracy_confound_isolation.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_08_free_running_scaling() -> None:
+    p = DATA_DIR / "08_free_running_scaling_results.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    amort = d.get("amortization", {})
+    summ = d.get("summary", {})
+    if not amort:
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.5))
+    fig.suptitle(
+        "Experiment 08: Dispatch Amortization & Free-Running Threaded vs Lockstep Dual Scaling (Audit #3, #4)",
+        fontsize=12.2,
+        fontweight="bold",
+    )
+
+    batches = sorted([int(k) for k in amort.get("e150", {}).keys()])
+    for ct, col, mk in [("e150", C_E150, "o-"), ("e75", C_E75, "s-")]:
+        ys = [amort[ct][str(b)]["median"] for b in batches]
+        lo = [max(0.0, ys[i] - amort[ct][str(b)]["min"]) for i, b in enumerate(batches)]
+        hi = [max(0.0, amort[ct][str(b)]["max"] - ys[i]) for i, b in enumerate(batches)]
+        ax1.errorbar(batches, ys, yerr=[lo, hi], fmt=mk, color=col, lw=2.0, capsize=3, label=f"Grayskull {ct}")
+    ax1.set_xscale("log", base=2)
+    ax1.set_xticks(batches)
+    ax1.set_xticklabels([str(b) for b in batches])
+    ax1.set_xlabel("GEMMs Dispatched per synchronize_device() (log2)")
+    ax1.set_ylabel("Median Throughput (TFLOP/s)")
+    ax1.set_title("Part 1: Host Launch/Sync Amortization Curve (N=2048)", loc="left")
+    ax1.grid(True, ls="--", lw=0.5)
+    ax1.legend()
+
+    # Panel 2: Solo Sum vs Free-Running Dual vs Lockstep Dual
+    cats, v_e150, v_e75, notes = [], [], [], []
+    if "solo_sum_tflops" in summ:
+        # Derive solo medians from runs
+        runs = d.get("runs", {})
+        s0 = np.median([r["e150"] for r in runs.get("solo_e150", []) if isinstance(r.get("e150"), (int, float))])
+        s1 = np.median([r["e75"] for r in runs.get("solo_e75", []) if isinstance(r.get("e75"), (int, float))])
+        cats.append("Solo Sum\n(Ideal 100%)")
+        v_e150.append(float(s0))
+        v_e75.append(float(s1))
+        notes.append(f"{s0 + s1:.2f} TF\n(100.0%)")
+    for key, label in [("free_dual", "Free-Running\n(Per-Card Threads)"), ("lockstep_dual", "Lockstep\n(3:2 Sync)")]:
+        if key in summ:
+            m0 = summ[key]["e150_tflops"]["median"]
+            m1 = summ[key]["e75_tflops"]["median"]
+            sc = summ[key]["scaling_vs_solo_sum"] * 100.0
+            cats.append(label)
+            v_e150.append(m0)
+            v_e75.append(m1)
+            notes.append(f"{m0 + m1:.2f} TF\n({sc:.1f}%)")
+    if cats:
+        idx = np.arange(len(cats))
+        ax2.bar(idx, v_e150, 0.5, color=C_E150, label="e150 contribution")
+        ax2.bar(idx, v_e75, 0.5, bottom=v_e150, color=C_E75, label="e75 contribution")
+        for i, note in enumerate(notes):
+            ax2.text(i, v_e150[i] + v_e75[i] + 0.8, note, ha="center", va="bottom", fontsize=9, fontweight="bold")
+        ax2.set_xticks(idx)
+        ax2.set_xticklabels(cats)
+        ax2.set_ylim(0, max([a + b for a, b in zip(v_e150, v_e75)]) * 1.36)
+        ax2.set_ylabel("Combined Throughput (TFLOP/s)")
+        ax2.set_title("Part 2 & 3: Free-Running vs Lockstep Dual Scaling", loc="left")
+        ax2.grid(True, axis="y", ls="--", lw=0.5)
+        ax2.legend(loc="upper center", ncol=2, fontsize=8.5)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    out = PLOTS_DIR / "08_free_running_dual_scaling.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_09_overlapped_pipeline() -> None:
+    p = DATA_DIR / "09_overlapped_pipeline_results.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    dec = d.get("decomposition", {})
+    runs = d.get("runs", {})
+    if not dec or not runs:
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.6))
+    fig.suptitle(
+        "Experiment 09: Clean Compute vs I/O Decomposition & True Overlapped Micro-Batch Pipeline (Audit #1, #2)",
+        fontsize=12,
+        fontweight="bold",
+    )
+
+    # Panel 1: Pure resident compute (4L, 5L, 6L) vs H2D & D2H I/O
+    metrics_k = ["compute_ms_4L", "compute_ms_5L", "compute_ms_6L", "h2d_ms", "d2h_ms"]
+    m_lbls = ["4L Compute\n(resident)", "5L Compute\n(resident)", "6L Compute\n(resident)", "Input H2D\n(1024×1536)", "Output D2H\n(1024×1536)"]
+    def get_m(card_name: str, k: str) -> float:
+        if k in ("h2d_ms", "d2h_ms"):
+            return float(dec[card_name]["io"][k])
+        return float(dec[card_name][k])
+    v0 = [get_m("e150", k) for k in metrics_k]
+    v1 = [get_m("e75", k) for k in metrics_k]
+    idx = np.arange(len(metrics_k))
+    w = 0.36
+    b0 = ax1.bar(idx - w / 2, v0, w, color=C_E150, label="Grayskull e150")
+    b1 = ax1.bar(idx + w / 2, v1, w, color=C_E75, label="Grayskull e75")
+    for bars in (b0, b1):
+        for bar in bars:
+            h = bar.get_height()
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.12, f"{h:.2f}", ha="center", va="bottom", fontsize=7.5)
+    ax1.set_xticks(idx)
+    ax1.set_xticklabels(m_lbls, fontsize=8.5)
+    ax1.set_ylabel("Median Time (ms)")
+    ax1.set_ylim(0, max(v0 + v1) * 1.22)
+    ax1.set_title("Part 1: Pure Resident Stage Compute vs Host I/O", loc="left")
+    ax1.grid(True, axis="y", ls="--", lw=0.5)
+    ax1.legend()
+
+    # Panel 2: Serial vs Overlapped micro-batches/sec across all 6 configs
+    keys = [
+        "e150_6L->e75_4L", "e150_5L->e75_5L", "e150_4L->e75_6L",
+        "e75_6L->e150_4L", "e75_5L->e150_5L", "e75_4L->e150_6L",
+    ]
+    keys = [k for k in keys if k in runs]
+    ser = [runs[k]["serial"].get("median", 0.0) for k in keys]
+    ovl = [runs[k]["overlapped"].get("median", 0.0) for k in keys]
+    idx2 = np.arange(len(keys))
+    ax2.bar(idx2 - w / 2, ser, w, color=C_MUTED, label="Serial (non-overlapped)")
+    ax2.bar(idx2 + w / 2, ovl, w, color=C_GOOD, label="Overlapped (3-thread pipeline)")
+    for i, (sv, ov) in enumerate(zip(ser, ovl)):
+        if ov > 0 and sv > 0:
+            ax2.text(i + w / 2, ov + 1.5, f"{ov:.1f}\n({ov/sv:.2f}×)", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=C_GOOD)
+    ax2.set_xticks(idx2)
+    ax2.set_xticklabels([k.replace("->", "\n→ ") for k in keys], fontsize=8.0)
+    ax2.set_ylabel("Throughput (micro-batches / sec)")
+    ax2.set_ylim(0, max(ser + ovl) * 1.28)
+    ax2.set_title("Part 2: Serial vs Overlapped Pipeline Throughput (24 micro-batches)", loc="left")
+    ax2.grid(True, axis="y", ls="--", lw=0.5)
+    ax2.legend()
+
+    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    out = PLOTS_DIR / "09_overlapped_pipeline.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_10_marginal_efficiency() -> None:
+    p = DATA_DIR / "10_marginal_efficiency_results.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    summ = d.get("summary", {})
+    if not summ:
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.6))
+    fig.suptitle(
+        "Experiment 10: True 3-State Idle Floor, Marginal Power & Clock-Normalized Efficiency (Audit #5, #7)\n"
+        "(math_approx_mode=False, Randomized Config Order, 3 × 10s Windows, Common Thermal Start)",
+        fontsize=11.8,
+        fontweight="bold",
+    )
+
+    # Panel 1: 3-state idle floors
+    states = [("idle_a_before_open", "Before Open\n(250 MHz)"), ("idle_b_after_open", "After Open\n(Settled 30s)"), ("idle_c_after_stress", "After Stress\n(Cooldown 20s)")]
+    w = 0.35
+    idx = np.arange(len(states))
+    p0 = [float((d.get(k, {}).get("0", {}) or {}).get("power_w") or 0.0) for k, _ in states]
+    p1 = [float((d.get(k, {}).get("1", {}) or {}).get("power_w") or 0.0) for k, _ in states]
+    b0 = ax1.bar(idx - w / 2, p0, w, color=C_E150, label="Grayskull e150")
+    b1 = ax1.bar(idx + w / 2, p1, w, color=C_E75, label="Grayskull e75")
+    for bars in (b0, b1):
+        for bar in bars:
+            h = bar.get_height()
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.0, f"{h:.1f} W", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    ax1.set_xticks(idx)
+    ax1.set_xticklabels([lbl for _, lbl in states])
+    ax1.set_ylabel("Mean Idle Board Power (W)")
+    ax1.set_ylim(0, max(p0 + p1) * 1.25)
+    ax1.set_title("Part 1: 3-State Idle Power Floor Characterization", loc="left")
+    ax1.grid(True, axis="y", ls="--", lw=0.5)
+    ax1.legend()
+
+    # Panel 2: Clock-normalized TFLOP/s per GHz and Marginal TFLOP/s per Watt
+    cfgs = list(summ.get("0", {}).keys())
+    idx2 = np.arange(len(cfgs))
+    w2 = 0.2
+    tfw0 = [summ["0"][c]["tflops_per_board_w"]["median"] for c in cfgs]
+    tmw0 = [summ["0"][c]["tflops_per_marginal_w"]["median"] for c in cfgs]
+    tfw1 = [summ["1"][c]["tflops_per_board_w"]["median"] for c in cfgs]
+    tmw1 = [summ["1"][c]["tflops_per_marginal_w"]["median"] for c in cfgs]
+    ax2.bar(idx2 - 1.5 * w2, tfw0, w2, color=C_E150, alpha=0.5, label="e150 Board TF/W")
+    ax2.bar(idx2 - 0.5 * w2, tmw0, w2, color=C_E150, label="e150 Marginal TF/W")
+    ax2.bar(idx2 + 0.5 * w2, tfw1, w2, color=C_E75, alpha=0.5, label="e75 Board TF/W")
+    ax2.bar(idx2 + 1.5 * w2, tmw1, w2, color=C_E75, label="e75 Marginal TF/W")
+    ax2.set_xticks(idx2)
+    ax2.set_xticklabels([c.replace("bfloat", "bf") for c in cfgs], rotation=22, ha="right", fontsize=8.5)
+    ax2.set_ylabel("TFLOP/s per Watt")
+    ax2.set_ylim(0, max(tfw0 + tmw0 + tfw1 + tmw1) * 1.25)
+    ax2.set_title("Part 2: Board vs Marginal Power Efficiency (Active − Idle Floor)", loc="left")
+    ax2.grid(True, axis="y", ls="--", lw=0.5)
+    ax2.legend(fontsize=8.0, ncol=2)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
+    out = PLOTS_DIR / "10_idle_floor_and_marginal_efficiency.png"
     fig.savefig(out, dpi=180)
     plt.close(fig)
     print("Wrote", out)
@@ -418,6 +798,11 @@ def main() -> int:
     plot_03_precision_pareto()
     plot_04_sdc_determinism()
     plot_05_dual_pipeline()
+    plot_06_pcie_layout_isolation()
+    plot_07_accuracy_confound_isolation()
+    plot_08_free_running_scaling()
+    plot_09_overlapped_pipeline()
+    plot_10_marginal_efficiency()
     return 0
 
 

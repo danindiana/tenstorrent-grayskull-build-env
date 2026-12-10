@@ -1,0 +1,655 @@
+{
+  "experiment": "10_idle_floor_and_marginal_efficiency",
+  "aborted": null,
+  "idle_a_before_open": {
+    "0": {
+      "power_w": 16.0,
+      "temp_c": 34.129599999999996,
+      "aiclk_mhz": 250.0
+    },
+    "1": {
+      "power_w": 20.05,
+      "temp_c": 56.56800000000002,
+      "aiclk_mhz": 250.0
+    }
+  },
+  "idle_b_after_open": {
+    "0": {
+      "power_w": 44.0,
+      "temp_c": 36.198184873949586,
+      "aiclk_mhz": 1202.0
+    },
+    "1": {
+      "power_w": 29.0,
+      "temp_c": 56.64591596638659,
+      "aiclk_mhz": 1000.0
+    }
+  },
+  "summary": {
+    "0": {
+      "bfloat8_b/HiFi2": {
+        "tflops": {
+          "n": 3,
+          "median": 31.4449,
+          "min": 31.1762,
+          "max": 31.5593,
+          "stdev": 0.1606
+        },
+        "power_w": {
+          "n": 3,
+          "median": 94.9643,
+          "min": 93.88,
+          "max": 95.1429,
+          "stdev": 0.558
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 50.9643,
+          "min": 49.88,
+          "max": 51.1429,
+          "stdev": 0.558
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 1202.0,
+          "min": 1202.0,
+          "max": 1202.0,
+          "stdev": 0.0
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 26.1605,
+          "min": 25.9369,
+          "max": 26.2557,
+          "stdev": 0.1336
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.3317,
+          "min": 0.3311,
+          "max": 0.3321,
+          "stdev": 0.0004
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 0.6171,
+          "min": 0.617,
+          "max": 0.625,
+          "stdev": 0.0038
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 43.9017,
+          "min": 41.4362,
+          "max": 44.0914,
+          "stdev": 1.2095
+        }
+      },
+      "bfloat16/LoFi": {
+        "tflops": {
+          "n": 3,
+          "median": 22.7472,
+          "min": 22.6705,
+          "max": 22.7753,
+          "stdev": 0.0443
+        },
+        "power_w": {
+          "n": 3,
+          "median": 79.9524,
+          "min": 79.7826,
+          "max": 80.0,
+          "stdev": 0.0933
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 35.9524,
+          "min": 35.7826,
+          "max": 36.0,
+          "stdev": 0.0933
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 1202.0,
+          "min": 1202.0,
+          "max": 1202.0,
+          "stdev": 0.0
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 18.9245,
+          "min": 18.8606,
+          "max": 18.9478,
+          "stdev": 0.0369
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.2849,
+          "min": 0.2834,
+          "max": 0.2851,
+          "stdev": 0.0008
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 0.6335,
+          "min": 0.6297,
+          "max": 0.6357,
+          "stdev": 0.0025
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 42.1593,
+          "min": 41.9352,
+          "max": 42.1965,
+          "stdev": 0.1154
+        }
+      },
+      "bfloat8_b/LoFi": {
+        "tflops": {
+          "n": 3,
+          "median": 33.8342,
+          "min": 33.8195,
+          "max": 33.8957,
+          "stdev": 0.033
+        },
+        "power_w": {
+          "n": 3,
+          "median": 83.0,
+          "min": 83.0,
+          "max": 83.0,
+          "stdev": 0.0
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 39.0,
+          "min": 39.0,
+          "max": 39.0,
+          "stdev": 0.0
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 1202.0,
+          "min": 1202.0,
+          "max": 1202.0,
+          "stdev": 0.0
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 28.1482,
+          "min": 28.136,
+          "max": 28.1995,
+          "stdev": 0.0275
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.4076,
+          "min": 0.4075,
+          "max": 0.4084,
+          "stdev": 0.0004
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 0.8675,
+          "min": 0.8672,
+          "max": 0.8691,
+          "stdev": 0.0008
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 42.4849,
+          "min": 42.3605,
+          "max": 42.812,
+          "stdev": 0.1904
+        }
+      },
+      "bfloat16/HiFi4": {
+        "tflops": {
+          "n": 3,
+          "median": 21.048,
+          "min": 21.0364,
+          "max": 21.0662,
+          "stdev": 0.0123
+        },
+        "power_w": {
+          "n": 3,
+          "median": 110.8182,
+          "min": 110.7059,
+          "max": 110.875,
+          "stdev": 0.0703
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 66.8182,
+          "min": 66.7059,
+          "max": 66.875,
+          "stdev": 0.0703
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 1202.0,
+          "min": 1202.0,
+          "max": 1202.0,
+          "stdev": 0.0
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 17.5108,
+          "min": 17.5011,
+          "max": 17.526,
+          "stdev": 0.0102
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.1901,
+          "min": 0.1897,
+          "max": 0.1901,
+          "stdev": 0.0002
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 0.3153,
+          "min": 0.3146,
+          "max": 0.3155,
+          "stdev": 0.0004
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 45.248,
+          "min": 44.8264,
+          "max": 45.5013,
+          "stdev": 0.2784
+        }
+      },
+      "bfloat4_b/LoFi": {
+        "tflops": {
+          "n": 3,
+          "median": 39.572,
+          "min": 39.5597,
+          "max": 39.7852,
+          "stdev": 0.1035
+        },
+        "power_w": {
+          "n": 3,
+          "median": 77.0,
+          "min": 77.0,
+          "max": 77.0,
+          "stdev": 0.0
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 33.0,
+          "min": 33.0,
+          "max": 33.0,
+          "stdev": 0.0
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 1202.0,
+          "min": 1202.0,
+          "max": 1202.0,
+          "stdev": 0.0
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 32.9218,
+          "min": 32.9116,
+          "max": 33.0992,
+          "stdev": 0.0861
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.5139,
+          "min": 0.5138,
+          "max": 0.5167,
+          "stdev": 0.0013
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 1.1992,
+          "min": 1.1988,
+          "max": 1.2056,
+          "stdev": 0.0031
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 42.371,
+          "min": 42.0352,
+          "max": 42.384,
+          "stdev": 0.1615
+        }
+      }
+    },
+    "1": {
+      "bfloat16/LoFi": {
+        "tflops": {
+          "n": 3,
+          "median": 19.06,
+          "min": 19.0594,
+          "max": 19.0895,
+          "stdev": 0.0141
+        },
+        "power_w": {
+          "n": 3,
+          "median": 52.6552,
+          "min": 52.6207,
+          "max": 53.5758,
+          "stdev": 0.4423
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 23.6552,
+          "min": 23.6207,
+          "max": 24.5758,
+          "stdev": 0.4423
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 943.8788,
+          "min": 934.5172,
+          "max": 948.5517,
+          "stdev": 5.8352
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 20.1927,
+          "min": 20.1249,
+          "max": 20.3955,
+          "stdev": 0.115
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.3622,
+          "min": 0.3557,
+          "max": 0.3625,
+          "stdev": 0.0031
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 0.8069,
+          "min": 0.7755,
+          "max": 0.807,
+          "stdev": 0.0148
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 60.9862,
+          "min": 59.7473,
+          "max": 61.1332,
+          "stdev": 0.6216
+        }
+      },
+      "bfloat8_b/HiFi2": {
+        "tflops": {
+          "n": 3,
+          "median": 24.618,
+          "min": 24.4506,
+          "max": 24.669,
+          "stdev": 0.0933
+        },
+        "power_w": {
+          "n": 3,
+          "median": 55.8182,
+          "min": 55.5294,
+          "max": 56.0,
+          "stdev": 0.1938
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 26.8182,
+          "min": 26.5294,
+          "max": 27.0,
+          "stdev": 0.1938
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 772.8529,
+          "min": 764.2121,
+          "max": 784.4516,
+          "stdev": 8.2921
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 31.8534,
+          "min": 31.4474,
+          "max": 31.9945,
+          "stdev": 0.2319
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.4405,
+          "min": 0.438,
+          "max": 0.4433,
+          "stdev": 0.0022
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 0.9137,
+          "min": 0.9117,
+          "max": 0.928,
+          "stdev": 0.0072
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 61.376,
+          "min": 61.1262,
+          "max": 62.2856,
+          "stdev": 0.4982
+        }
+      },
+      "bfloat4_b/LoFi": {
+        "tflops": {
+          "n": 3,
+          "median": 32.902,
+          "min": 32.8894,
+          "max": 32.9284,
+          "stdev": 0.0163
+        },
+        "power_w": {
+          "n": 3,
+          "median": 54.375,
+          "min": 54.3214,
+          "max": 54.8571,
+          "stdev": 0.2409
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 25.375,
+          "min": 25.3214,
+          "max": 25.8571,
+          "stdev": 0.2409
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 987.2143,
+          "min": 987.0476,
+          "max": 987.6875,
+          "stdev": 0.271
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 33.3281,
+          "min": 33.2994,
+          "max": 33.3605,
+          "stdev": 0.025
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.6049,
+          "min": 0.6003,
+          "max": 0.6057,
+          "stdev": 0.0024
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 1.2961,
+          "min": 1.2735,
+          "max": 1.2994,
+          "stdev": 0.0115
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 61.1543,
+          "min": 61.1505,
+          "max": 61.266,
+          "stdev": 0.0536
+        }
+      },
+      "bfloat16/HiFi4": {
+        "tflops": {
+          "n": 3,
+          "median": 13.5511,
+          "min": 13.5296,
+          "max": 13.562,
+          "stdev": 0.0134
+        },
+        "power_w": {
+          "n": 3,
+          "median": 56.0909,
+          "min": 55.8387,
+          "max": 56.6786,
+          "stdev": 0.3519
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 27.0909,
+          "min": 26.8387,
+          "max": 27.6786,
+          "stdev": 0.3519
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 646.3214,
+          "min": 644.2727,
+          "max": 651.4839,
+          "stdev": 3.034
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 20.9665,
+          "min": 20.7674,
+          "max": 21.05,
+          "stdev": 0.1186
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.2418,
+          "min": 0.2391,
+          "max": 0.2423,
+          "stdev": 0.0014
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 0.5006,
+          "min": 0.4896,
+          "max": 0.5041,
+          "stdev": 0.0062
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 61.0188,
+          "min": 60.8902,
+          "max": 61.1177,
+          "stdev": 0.0932
+        }
+      },
+      "bfloat8_b/LoFi": {
+        "tflops": {
+          "n": 3,
+          "median": 28.1841,
+          "min": 28.0885,
+          "max": 28.2208,
+          "stdev": 0.0558
+        },
+        "power_w": {
+          "n": 3,
+          "median": 55.1071,
+          "min": 54.9286,
+          "max": 55.129,
+          "stdev": 0.0898
+        },
+        "marginal_power_w": {
+          "n": 3,
+          "median": 26.1071,
+          "min": 25.9286,
+          "max": 26.129,
+          "stdev": 0.0898
+        },
+        "aiclk_mhz": {
+          "n": 3,
+          "median": 943.0968,
+          "min": 939.8571,
+          "max": 946.0,
+          "stdev": 2.5091
+        },
+        "tflops_per_ghz": {
+          "n": 3,
+          "median": 29.8847,
+          "min": 29.8317,
+          "max": 29.8859,
+          "stdev": 0.0253
+        },
+        "tflops_per_board_w": {
+          "n": 3,
+          "median": 0.5112,
+          "min": 0.5097,
+          "max": 0.5138,
+          "stdev": 0.0017
+        },
+        "tflops_per_marginal_w": {
+          "n": 3,
+          "median": 1.0787,
+          "min": 1.0759,
+          "max": 1.0884,
+          "stdev": 0.0054
+        },
+        "temp_c": {
+          "n": 3,
+          "median": 61.2731,
+          "min": 60.8392,
+          "max": 61.5817,
+          "stdev": 0.3046
+        }
+      }
+    }
+  },
+  "idle_c_after_stress": {
+    "0": {
+      "power_w": 52.0,
+      "temp_c": 36.3632,
+      "aiclk_mhz": 1202.0
+    },
+    "1": {
+      "power_w": 38.525,
+      "temp_c": 60.07840000000001,
+      "aiclk_mhz": 1000.0
+    }
+  },
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": "v0.55.0",
+    "git_commit": "25a8617",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
+  }
+}

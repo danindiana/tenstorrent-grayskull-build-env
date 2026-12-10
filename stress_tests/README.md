@@ -1,125 +1,107 @@
-# Tenstorrent Grayskull (e150 + e75) Stress Tests & Novel Hardware Experiments
+# Tenstorrent Grayskull (e150 + e75) Stress Tests & Hardware Experiments
 
 Empirical characterization of two end-of-life Tenstorrent **Grayskull** accelerators running side-by-side in the same Ubuntu 22.04 host (`tt-metal v0.55.0`, `TT-KMD 1.33`, `TT-Firmware 80.17.0.0`):
 
-- **Device 0 — Grayskull e150 (`1e52:0003`):** `12×9` (108 worker cores), `1202 MHz` fmax, `170 W` TDP limit, `3700 MHz` DRAM, **PCIe Gen4 ×16**
-- **Device 1 — Grayskull e75 (`1e52:0007`):** `11×8` (88 worker cores), `1000 MHz` fmax, `56 W` TDP limit, `3200 MHz` DRAM, **PCIe Gen3 ×4**
+- **Device 0 — Grayskull e150 (`1e52:0003`):** `12×9` (108 worker cores), `1202 MHz` fmax, `170 W` TDP limit, `3700 MHz` DRAM, **PCIe Gen4 ×16** (`16.0 GT/s ×16` verified via sysfs)
+- **Device 1 — Grayskull e75 (`1e52:0007`):** `11×8` (88 worker cores), `1000 MHz` fmax, `56 W` TDP limit, `3200 MHz` DRAM, **PCIe Gen3 ×4** (`8.0 GT/s ×4` negotiated on a `16.0 GT/s ×16`-capable card — slot-limited)
 
-All telemetry is sampled lock-free at **4 Hz** directly from the Linux kernel's `tenstorrent` `hwmon` and sysfs interfaces (`temp1_input`, `power1_input`, `curr1_input`, `in0_input`, `tt_aiclk`) via [`telemetry.py`](telemetry.py), protected by a software thermal guard at **72.0 °C** (hardware throttle is `75 °C`, trip is `83 °C`).
+All telemetry is sampled lock-free from the Linux kernel's `tenstorrent` `hwmon` and sysfs interfaces (`temp1_input`, `power1_input`, `curr1_input`, `in0_input`, `tt_aiclk`) via [`telemetry.py`](telemetry.py), protected by a fail-closed thermal guard at **72.0 °C** (hardware throttle `75 °C`, trip `83 °C`). Every script verifies live `sysfs ↔ ttnn` core-grid mapping before running.
+
+> **Audit Trail:** All results below reflect the **Audit-1 hardened re-run** of Experiments `01`–`05` plus the five Audit-1 follow-up experiments `06`–`10` (see [`audit.md`](audit.md)). A second peer-review pass ([`audit2.md`](audit2.md)) is also tracked in this folder and its targeted validation experiments (`11`–`15`) follow immediately.
 
 ---
 
-## Experiment 01 — Sustained Thermal, Power & Dual-Card Compute Stress
+## Experiment 01 — Sustained Thermal, Power & Lockstep Dual-Card Stress
 
 **Script:** [`01_sustained_thermal_stress.py`](01_sustained_thermal_stress.py)  
-**Workload:** Back-to-back `2048×2048` `bfloat16` `HiFi4` GEMMs with program caching across 7 phases: 10s idle baseline → 60s `e150` solo → 20s cooldown → 60s `e75` solo → 20s cooldown → 60s **dual-card simultaneous** → 25s cooldown.
+**Workload:** `2048×2048` `bfloat16` `HiFi4` GEMMs (common seed, program cache enabled) across cleanly separated pre-open idle (250 MHz), `device_init`, post-open idle (1202/1000 MHz), 60s `e150` solo, 20s cooldown, 60s `e75` solo, 20s cooldown, 60s **3:2 lockstep dual-card**, and 25s cooldown.
 
 ![Sustained Thermal, Power & Compute Stress Timeline](plots/01_thermal_power_throughput_timeline.png)
 
-### Key Findings
+| Phase | Card | GEMMs | Sustained TFLOP/s | Avg / Peak Power | Peak Temp | AICLK (min–max, avg) |
+|---|---|---:|---:|---:|---:|---|
+| `baseline_idle_pre_open` (10s) | e150 / e75 | — | — | `15.0 W` / `16.0 W` | `29.6 °C` / `38.9 °C` | `250 MHz` / `250 MHz` |
+| `idle_post_open` (10s) | e150 / e75 | — | — | `43.0 W` / `25.0 W` | `33.0 °C` / `40.6 °C` | `1202 MHz` / `1000 MHz` |
+| `e150_solo_stress` (60s) | **e150** | 72,948 | **20.89 TF/s** | `109.5 W` / `112.0 W` | `46.0 °C` | `1202 MHz` (locked) |
+| `e75_solo_stress` (60s) | **e75** | 48,000 | **13.74 TF/s** | `56.1 W` / `60.0 W` | `60.8 °C` | `582–1000 MHz` (avg `668 MHz`) |
+| `dual_simultaneous` (60s, lockstep 3:2) | **e150 + e75** | 69,483 + 46,322 | **33.16 TF/s** (`19.90 + 13.26`) | `106.7 W` + `56.0 W` | `45.4 °C` / `67.0 °C` | `1202 MHz` / `568–1000 MHz` (avg `664 MHz`) |
+| `final_cooldown` (25s) | e150 / e75 | — | — | `53.6 W` / `40.8 W` | `43.1 °C` / `66.1 °C` | `1202 MHz` / `1000 MHz` |
 
-| Phase | Card | GEMMs Executed | Sustained TFLOP/s | Avg / Peak Power | Efficiency | Peak Temp | AICLK Behavior |
-|---|---|---:|---:|---:|---:|---:|---|
-| `e150_solo_stress` (60s) | **e150** | 72,572 | **20.78 TF/s** | `109.5 W` / `112.0 W` | `0.190 TF/W` | `45.4 °C` | Locked at `1202 MHz` |
-| `e75_solo_stress` (60s) | **e75** | 48,040 | **13.75 TF/s** | `56.4 W` / `60.0 W` | **`0.244 TF/W`** | `60.7 °C` | TDP-throttled (`~700–891 MHz`) |
-| `dual_simultaneous` (60s) | **e150 + e75** | 69,702 + 46,468 | **33.26 TF/s** (`19.96 + 13.31`) | `107.4 W` + `55.9 W` | `0.204 TF/W` | `45.7 °C` / `66.6 °C` | `e150` @ `1202 MHz`, `e75` @ `~650–830 MHz` |
-
-1. **96.3% Dual-Card Scaling:** Running both cards simultaneously delivered **33.26 TFLOP/s** vs `20.78 + 13.75 = 34.53 TFLOP/s` ideal sum (`96.3%` scaling efficiency) with zero thermal guard trips.
-2. **Sharp Thermal & Power-Delivery Asymmetry:** The `e150` ran at `109.5 W` (`129 A` peak) and held `1202 MHz` rock-solid while staying remarkably cool (`45.7 °C` peak). The `e75` immediately saturated its `56 W` TDP firmware cap (`56.4 W` avg / `60 W` peak), causing ARC dynamic PPM to modulate AICLK down to `650–891 MHz` as ASIC temperature climbed to `66.6 °C`.
-3. **e75 Wins on Energy Efficiency:** Despite TDP throttling, the `e75` delivered **+28.4% higher compute per Watt** than the `e150` (`0.244` vs `0.190 TFLOP/s/W` at `bf16/HiFi4`) because it operates lower on the voltage/frequency curve.
-4. **Chassis Thermal Coupling:** During `e150_solo_stress`, the idle `e75` warmed from `38.7 °C` to `46.9 °C` due to active-clock idle draw (`25–26 W` at `1000 MHz`) combined with warm chassis exhaust from the `e150`.
+- **95.8% Lockstep Scaling:** `33.16 / (20.89 + 13.74) = 95.8%` under single-thread `3:2` lockstep dispatch (see Experiment 08 for threaded vs lockstep comparison).
+- **Power-Capped e75 vs Unthrottled e150:** The `e150` stays locked at `1202 MHz` (`~110 W`, `46 °C` peak), while every sustained `e75` number is power-capped at `~56 W` (`~665 MHz` average AICLK, `67.0 °C` peak).
+- **Post-Stress Idle Elevation:** Both cards idle notably higher after stress (`53.6 W` vs `43.0 W` on `e150`; `40.8 W` vs `25.0 W` on `e75`) — investigated directly in Experiment 10 and Audit-2 Experiment 13.
 
 ---
 
-## Novel Experiment 02 — Asymmetric PCIe Roofline (`Gen4 ×16` vs `Gen3 ×4`)
+## Experiment 02 & Experiment 06 — Asymmetric PCIe Roofline & Layout Isolation
 
-**Script:** [`02_pcie_roofline_asymmetry.py`](02_pcie_roofline_asymmetry.py)  
-**Hypothesis:** Because the `e150` sits on a direct CPU `PCIe Gen4 ×16` slot (~32 GB/s theoretical) while the `e75` sits on a chipset-routed `PCIe Gen3 ×4` slot (~4 GB/s theoretical), host transfers should differ dramatically.
+**Scripts:** [`02_pcie_roofline_asymmetry.py`](02_pcie_roofline_asymmetry.py) · [`06_pcie_layout_isolation.py`](06_pcie_layout_isolation.py)
 
 ![Asymmetric PCIe Roofline](plots/02_pcie_roofline_asymmetry.png)
+![PCIe Layout Isolation](plots/06_pcie_layout_isolation.png)
 
-### Key Findings
-- **Surprising Bottleneck Discovery — Host CPU Tilization Dominates PCIe:** Across `128×128` (32 KB) to `4096×4096` (32 MB), `ttnn.from_torch` H2D peaks at only **`0.73 GB/s` (e150)** and **`0.50 GB/s` (e75)**, while `ttnn.to_torch` D2H peaks at **`1.57 GB/s` (e150)** and **`1.29 GB/s` (e75)**.
-- The `e150`'s 8× wider/faster PCIe link only yields a `~1.2–1.5×` transfer speedup because CPU-side `ROW_MAJOR ↔ TILE_LAYOUT` swizzling and single host memory channel allocation bottleneck transfers well before either PCIe link saturates.
-- **Keep Tensors Resident On-Device:** At `4096×4096`, on-device compute reaches **`19.13 TFLOP/s` (e150)** and **`8.08 TFLOP/s` (e75)**, whereas single-shot end-to-end (`2× H2D + GEMM + D2H`) drops to `0.81` and `0.69 TFLOP/s` (`~4.2%` compute time fraction). Persistent weights and multi-layer on-device graphs are essential on Grayskull.
-
----
-
-## Novel Experiment 03 — Precision × Math-Fidelity Pareto Frontier
-
-**Script:** [`03_precision_fidelity_pareto.py`](03_precision_fidelity_pareto.py)  
-**Workload:** Sweeps Grayskull's native block-floating-point formats (`bfloat16`, `bfloat8_b`, `bfloat4_b`) across Tensix math fidelities (`HiFi4`, `HiFi2`, `LoFi`) on `2048×2048` GEMMs for 8 seconds per configuration, measuring sustained TFLOP/s, accuracy vs FP32 reference, and Watts.
-
-![Precision x Fidelity Pareto Frontier](plots/03_precision_fidelity_pareto.png)
-
-### Key Findings
-
-| Format / Fidelity | e150 TFLOP/s | e150 Power / Eff | e75 TFLOP/s | e75 Power / Eff | PCC vs FP32 | Rel L2 Error |
-|---|---:|---|---:|---|---:|---:|
-| `bfloat16 / HiFi4` | `19.30` | `103.6 W` (`0.19 TF/W`) | `13.45` | `56.0 W` (`0.24 TF/W`) | `0.999321` | `0.0542` |
-| `bfloat16 / HiFi2` | `20.63` | `87.6 W` (`0.24 TF/W`) | `16.49` | `52.4 W` (`0.31 TF/W`) | `0.999542` | `0.0333` |
-| `bfloat16 / LoFi` | `21.48` | `77.6 W` (`0.28 TF/W`) | `17.43` | `53.4 W` (`0.33 TF/W`) | **`0.999630`** | **`0.0318`** |
-| `bfloat8_b / HiFi4` | `26.12` | `108.4 W` (`0.24 TF/W`) | `16.97` | `54.5 W` (`0.31 TF/W`) | `0.984389` | `0.2297` |
-| `bfloat8_b / HiFi2` | `28.43` | `90.1 W` (`0.32 TF/W`) | `22.71` | `55.8 W` (`0.41 TF/W`) | `0.983030` | `0.2439` |
-| **`bfloat8_b / LoFi`** | **`30.80`** | **`79.7 W` (`0.39 TF/W`)** | **`25.23`** | **`54.0 W` (`0.47 TF/W`)** | `0.981704` | `0.2583` |
-| `bfloat4_b / HiFi2` | `33.36` | `84.5 W` (`0.39 TF/W`) | `26.71` | `55.9 W` (`0.48 TF/W`) | `0.407295` | `0.9338` |
-| `bfloat4_b / LoFi` | **`35.91`** | **`73.7 W` (`0.49 TF/W`)** | **`29.13`** | **`53.1 W` (`0.55 TF/W`)** | `0.407295` | `0.9338` |
-
-- **Sweet Spots:**
-  - High accuracy: **`bfloat16 / LoFi`** delivers higher speed, ~25% lower wattage on `e150`, and `PCC = 0.99963` vs FP32!
-  - Best speed-accuracy-power trade-off: **`bfloat8_b / LoFi`** jumps to **`30.80 TFLOP/s` (`e150`)** and **`25.23 TFLOP/s` (`e75`)** (`0.47 TF/W` on `e75`) while retaining `PCC > 0.981`.
-  - Raw peak: **`bfloat4_b / LoFi`** hits **`35.91 TFLOP/s`** on `e150` and **`0.55 TFLOP/s/W`** on `e75`, though 4-bit block quantization loses accuracy on uncalibrated Gaussian inputs (`PCC = 0.407`).
-- **e75 Leads in Efficiency Across Every Single Format:** The `e75` beats the `e150` in `TFLOP/s per Watt` on all 8 configurations (`+13%` to `+31%`).
+- **Host Tilization Bottleneck Confirmed (Exp 06):** Stripping away `TILE_LAYOUT` host swizzling (`ROW_MAJOR` vs `TILE`, 7 repeats) boosts `e150` H2D **5.0×** (`2.79` vs `0.56 GB/s` at `N=2048`) and D2H **9.3×** (`7.64` vs `0.82 GB/s` at `N=1024`).
+- **True PCIe Slot Asymmetry Exposed:** With `ROW_MAJOR`, the `e150` (`Gen4 ×16`) reaches `2.79 GB/s` H2D vs `0.98 GB/s` on the slot-limited `e75` (`Gen3 ×4`) — a **2.8×** gap matching the narrower PCIe slot.
+- **No Single-GEMM Crossover up to `N=4096`:** Even using best-layout transfers and batched compute (`16 GEMMs/sync`), transfer time remains **`9.5–15.1×`** compute time on `e150` and **`13.2–23.1×`** on `e75`. *(Note: Batched `e150` readings above `30 TF/s` at `N >= 3072` in `02`/`06` are flagged by `audit2.md` #1 for direct validation in Experiment 11 before being cited as sustained compute.)*
 
 ---
 
-## Novel Experiment 04 — Silent Data Corruption (SDC) & Thermal Determinism Torture
+## Experiment 03 & Experiment 07 — Precision × Fidelity Pareto & Accuracy Confound Isolation
 
-**Script:** [`04_thermal_sdc_determinism.py`](04_thermal_sdc_determinism.py)  
-**Workload:** Interleaves intense `2048×2048` heater GEMMs with a full FPU + SFPU transcendental MLP chain (`matmul → gelu → matmul → sin(y) + 0.1*exp(y)`) for 45 seconds per card, computing **SHA-256 over the raw `bfloat16` output bytes** at every checkpoint and comparing against the cold-start golden hash and FP32 reference.
+**Scripts:** [`03_precision_fidelity_pareto.py`](03_precision_fidelity_pareto.py) · [`07_accuracy_confound_isolation.py`](07_accuracy_confound_isolation.py)
+
+![Precision x Fidelity Pareto](plots/03_precision_fidelity_pareto.png)
+![Accuracy Confound Isolation](plots/07_accuracy_confound_isolation.png)
+
+- **Output Dtype Dominates `bfloat4_b` Error (Exp 07):** Decoupling input vs output dtypes at `N=1024` showed that `bf4_b` **inputs** with `bf16` **output** incur only `16.6%` relative L2 error (`3.2%` vs quantized inputs), whereas `bf4_b` **output** alone causes `86%` error (`PCC ~ 0.41`). Use `bf16`/`bf8_b` outputs when using `bf4_b` weights!
+- **Non-Monotonic Fidelity & No-Op `math_approx_mode` (Exp 07):** With `bf16` in/out at `N=1024` (identical on both cards), rel-L2 is `HiFi4 = 3.36%`, `HiFi2 = 2.25%`, `LoFi = 3.56%`, and `math_approx_mode` (`True` vs `False`) produces zero change. `fp32_dest_acc_en` is also a no-op on Grayskull hardware.
+
+---
+
+## Experiment 04 — Thermal Self-Consistency & Bit-Exact SHA-256 Torture
+
+**Script:** [`04_thermal_sdc_determinism.py`](04_thermal_sdc_determinism.py)
 
 ![Thermal SDC & Determinism Torture](plots/04_thermal_sdc_determinism.png)
 
-### Key Findings
-- **Zero Silent Data Corruptions Across 5,945 Checkpoints & 47,560 Heater GEMMs:**
-  - **e150:** `3,263` SHA-256 checkpoints + `26,104` heater GEMMs (`35.1 °C → 41.3 °C`) — **0 bit mismatches, 0 NaN/Inf** (`SHA-256 = 832c77c71a5144e9...`, `PCC = 0.999351`).
-  - **e75:** `2,682` SHA-256 checkpoints + `21,456` heater GEMMs (`59.9 °C → 65.8 °C`) — **0 bit mismatches, 0 NaN/Inf** (`SHA-256 = 832c77c71a5144e9...`, `PCC = 0.999351`).
-- **Cross-SKU Bit-Exact Determinism:** Both cards produced the **exact same SHA-256 hash (`832c77c71a5144e9...`)** bit-for-bit despite differing core grids (`12×9` vs `11×8`), clocks (`1202` vs `1000 MHz`), and a ~25 °C temperature spread — confirming rock-solid silicon health on both aging Grayskull boards.
+- Both cards ran 45 seconds of continuous `2048×2048` heater GEMMs interleaved with an FPU+SFPU transcendental MLP chain (`matmul → gelu → matmul → sin + 0.1*exp`) with an exact unclamped FP32 reference: **0 bit mismatches and 0 NaN/Inf** across thousands of SHA-256 checkpoints, with **bit-identical SHA-256 hashes across both SKUs**.
+- *(Caveat from `audit2.md`: this is a thermal self-consistency check on warm-started silicon, and the `e75` begins near its ~58–60 °C post-open equilibrium rather than ambient cold.)*
 
 ---
 
-## Novel Experiment 05 — Heterogeneous Dual-Card Pipeline & Asymmetric Load Balancing
+## Experiment 05, 08 & 09 — Dual-Card Scaling, GIL Serialization & Overlapped Pipelining
 
-**Script:** [`05_dual_card_heterogeneous_pipeline.py`](05_dual_card_heterogeneous_pipeline.py)  
-**Workload:** Uses `ttnn.CreateDevices([0, 1])` to drive both cards simultaneously in two modes:
-1. A **10-layer MLP pipeline** split `6 layers → 4 layers` across `e150 → e75` (matched) vs `e75 → e150` (inverted).
-2. **Heterogeneous data-parallel scheduling** across 120 `2048×2048` `HiFi2` GEMMs comparing solo cards, naive `5:5` splitting, compute-matched `6:4` splitting (matching `(108×1202)/(88×1000) ≈ 1.48`), and over-skewed `7:3`.
+**Scripts:** [`05_dual_card_heterogeneous_pipeline.py`](05_dual_card_heterogeneous_pipeline.py) · [`08_free_running_dual_scaling.py`](08_free_running_dual_scaling.py) · [`09_overlapped_pipeline.py`](09_overlapped_pipeline.py)
 
-![Heterogeneous Dual-Card Pipeline & Load Balancing](plots/05_dual_card_pipeline_coupling.png)
+![Serial Pipeline & DP Splits](plots/05_dual_card_pipeline_coupling.png)
+![Free-Running Threaded vs Lockstep Dual Scaling](plots/08_free_running_dual_scaling.png)
+![Overlapped Micro-Batch Pipeline](plots/09_overlapped_pipeline.png)
 
-### Key Findings
-- **Pipeline Handoff Overhead:** Because Grayskull e75/e150 cards have no chip-to-chip Ethernet links, inter-card tensor handoff crosses host RAM (`6.5–8.0 ms` per `1024×1536` activation handoff — ~34–42% of step time). Placing the heavier 6-layer stage on `e150` balances stage compute (`6.22 ms` vs `4.82 ms`) much better than inverted placement (`9.27 ms` vs `3.52 ms`).
-- **Asymmetric Data-Parallel Scaling Peak at `6:4`:**
-  - `e150` only (`10:0`): `22.35 TFLOP/s`
-  - `e75` only (`0:10`): `17.76 TFLOP/s`
-  - Naive `5:5` split: `33.38 TFLOP/s` (straggler-limited by `e75`)
-  - **Proportional `6:4` split:** **`36.61 TFLOP/s`** (**+9.7% faster than naive `5:5`**, **1.64× faster than `e150` alone**, and **91.3% of the theoretical sum** of both heterogeneous cards!)
-  - Over-skewed `7:3` split: `31.15 TFLOP/s` (straggler-limited by `e150`)
+- **Multi-Repeat Asymmetric DP Optimum Confirmed (Exp 05, 3 × 4s windows):** Solo medians are `22.47 TF/s` (`e150`, stdev `0.07`) and `17.21 TF/s` (`e75`, stdev `0.11`, empirical ratio `1.31×`). Proportional `6:4` dispatch reaches **`36.67 TF/s`** (min `36.41`, max `36.76`) vs **`33.66 TF/s`** naive `5:5` (**+8.9%**, well outside variance) and `31.54 TF/s` skewed `7:3`.
+- **Single-Interpreter Python Threading Serializes Both Cards (Exp 08 & 09):**
+  - In Exp 08, single-thread `3:2` async lockstep achieved **`33.77 TF/s` (`97.9%` scaling vs `34.48 TF/s` solo sum)**, whereas two free-running Python threads dropped to **`18.28 TF/s` (`53.0%`)** due to Python GIL contention inside `ttnn` C++ calls!
+  - In Exp 09, clean resident compute (`e150 6L = 2.38 ms`, `e75 4L = 2.34 ms`) was dwarfed by host I/O (`H2D = 4.65–5.90 ms`, `D2H = 2.27–2.41 ms`), and 3-thread "overlapped" execution gave **1.00× (zero speedup)** over serial (`52.8` vs `52.7 micro-batches/s`) for the same GIL reason. True process-level dual scaling is tested next in Experiment 14.
 
 ---
 
-## Re-Running the Suite & Regenerating Plots
+## Experiment 10 — 3-State Idle Floor, Marginal Power & Clock-Normalized Efficiency
+
+**Script:** [`10_idle_floor_and_marginal_efficiency.py`](10_idle_floor_and_marginal_efficiency.py)
+
+![Idle Floor & Marginal Efficiency](plots/10_idle_floor_and_marginal_efficiency.png)
+
+- **3-State Idle Floors:**
+  - `e150`: `16.0 W` (pre-open @ 250 MHz) → `44.0 W` (post-open @ 1202 MHz, `36.2 °C`) → `52.0 W` (post-stress @ 1202 MHz, `36.4 °C`) — a **+8.0 W** offset at essentially identical temperature!
+  - `e75`: `20.1 W` (pre-open @ 250 MHz) → `29.0 W` (post-open @ 1000 MHz, `56.6 °C`) → `38.5 W` (post-stress @ 1000 MHz, `60.1 °C`).
+- **Clock-Normalized & Marginal Efficiency (3 × 10s windows, `math_approx_mode=False`):**
+  - At `bfloat4_b / LoFi`, `e150` hits **`39.57 TF/s`** (`1202 MHz`, `32.9 TF/GHz`, `0.514` board TF/W, `1.199` marginal TF/W) and `e75` hits **`32.90 TF/s`** (`987 MHz`, `33.3 TF/GHz`, `0.605` board TF/W, `1.296` marginal TF/W).
+  - At `bfloat16 / HiFi4`, `e75` throttles to `646 MHz` (`13.55 TF/s`) while achieving `21.0 TF/GHz` vs `e150`'s `17.5 TF/GHz` at `1202 MHz` (`21.05 TF/s`) — consistent with higher DRAM-to-AICLK ratio when `e75` clocks down.
+
+---
+
+## Running the Suite
 
 ```bash
 source ../env.sh
-
-# Run individual experiments (or all sequentially)
-python3 01_sustained_thermal_stress.py
-python3 02_pcie_roofline_asymmetry.py
-python3 03_precision_fidelity_pareto.py
-python3 04_thermal_sdc_determinism.py
-python3 05_dual_card_heterogeneous_pipeline.py
-
-# Regenerate all 5 high-DPI PNG charts from data/
-python3 plot_results.py
+./run_all.sh
 ```

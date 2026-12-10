@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Novel Experiment 03: Precision x Math-Fidelity Throughput / Accuracy / Power Pareto Frontier.
+"""Novel Experiment 03 (Audited): Precision x Math-Fidelity Pareto Frontier.
 
-Sweeps Grayskull's native block-floating-point formats (bfloat16, bfloat8_b, bfloat4_b)
-and Tensix math fidelities (HiFi4, HiFi2, LoFi) on both e150 and e75 at N=2048 GEMM,
-measuring:
-  - Sustained TFLOP/s
-  - Numerical accuracy vs FP32 reference (PCC & mean relative error)
-  - Steady-state board power (W), efficiency (TFLOP/s per Watt), and temperature (C)
+Implements audit fixes (#6, #7, #15, #21, #22):
+  - Fixes math_approx_mode=False across ALL fidelities (eliminates LoFi approx confound)
+  - Samples power, AICLK, and temperature from the background 4Hz recorder rows (no hot-loop sysfs reads)
+  - Measures post-open idle floor first and reports board power, marginal power, AICLK,
+    TFLOP/s per GHz, TFLOP/s per board Watt, and TFLOP/s per marginal Watt
+  - Randomizes config order and runs 3 repeats per config (reporting medians & spread)
+  - See Experiment 07 for full single-factor accuracy confound isolation
 """
 
 from __future__ import annotations
 
-import json
+import random
 import sys
 import time
 from pathlib import Path
@@ -21,14 +22,25 @@ import torch
 import ttnn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from telemetry import TelemetryRecorder, sample_device
+from stress_common import (
+    ThermalAbort,
+    check_guard,
+    make_recorder,
+    save_json,
+    summarize,
+    verify_device_mapping,
+    wait_until_below,
+    window_mean,
+)
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
 MATRIX_N = 2048
 FLOPS = 2.0 * MATRIX_N * MATRIX_N * MATRIX_N
+REPEATS = 3
+WINDOW_S = 6.0
+START_TEMP_C = {0: 42.0, 1: 60.0}
 
 
-def sweep_card(dev, device_id: int, label: str, recorder: TelemetryRecorder) -> Dict[str, object]:
+def sweep_card(dev, device_id: int, label: str, idle_floor_w: float, recorder) -> Dict[str, object]:
     configs: List[Tuple[str, object, str, object]] = [
         ("bfloat16", ttnn.bfloat16, "HiFi4", ttnn.MathFidelity.HiFi4),
         ("bfloat16", ttnn.bfloat16, "HiFi2", ttnn.MathFidelity.HiFi2),
@@ -41,104 +53,171 @@ def sweep_card(dev, device_id: int, label: str, recorder: TelemetryRecorder) -> 
     ]
 
     torch.manual_seed(777)
-    # Scaled normal inputs so outputs remain well-conditioned across bfp4/bfp8/bf16
     a_fp32 = torch.randn((MATRIX_N, MATRIX_N), dtype=torch.float32) * 0.05
     b_fp32 = torch.randn((MATRIX_N, MATRIX_N), dtype=torch.float32) * 0.05
-    ref_fp32 = a_fp32 @ b_fp32
-    ref_flat = ref_fp32.flatten()
+    ref_flat = (a_fp32.double() @ b_fp32.double()).flatten()
 
-    dev_path = [d for d in recorder.devices if d.device_id == device_id][0]
-    entries: List[Dict[str, object]] = []
+    # Randomized schedule across repeats to prevent monotonic thermal drift bias
+    rng = random.Random(300 + device_id)
+    plan = [c for _ in range(REPEATS) for c in rng.sample(configs, len(configs))]
+    runs_by_label: Dict[str, List[Dict[str, float]]] = {}
+    acc_by_label: Dict[str, Tuple[float, float]] = {}
 
-    for dt_name, dt_val, fid_name, fid_val in configs:
-        if recorder.thermal_tripped:
-            break
-        phase = f"{label}_{dt_name}_{fid_name}"
-        recorder.set_phase(phase)
-        compute_cfg = ttnn.init_device_compute_kernel_config(
-            dev.arch(), math_fidelity=fid_val, math_approx_mode=(fid_name == "LoFi")
-        )
-        a_tt = ttnn.from_torch(a_fp32, dtype=dt_val, layout=ttnn.TILE_LAYOUT, device=dev)
-        b_tt = ttnn.from_torch(b_fp32, dtype=dt_val, layout=ttnn.TILE_LAYOUT, device=dev)
+    recorder.set_watch_devices([device_id])
+    try:
+        for dt_name, dt_val, fid_name, fid_val in plan:
+            check_guard(recorder)
+            cfg_label = f"{dt_name}/{fid_name}"
+            recorder.set_phase(f"cool_{label}")
+            wait_until_below(recorder, START_TEMP_C[device_id], timeout_s=60.0, device_id=device_id)
+            recorder.set_phase(f"{label}_{dt_name}_{fid_name}")
 
-        # Warmup + accuracy measurement
-        c_tt = ttnn.matmul(a_tt, b_tt, compute_kernel_config=compute_cfg, dtype=dt_val)
-        ttnn.synchronize_device(dev)
-        c_out = ttnn.to_torch(c_tt).float().flatten()
-        c_tt.deallocate(True)
+            compute_cfg = ttnn.init_device_compute_kernel_config(
+                dev.arch(), math_fidelity=fid_val, math_approx_mode=False
+            )
+            a_tt = ttnn.from_torch(a_fp32, dtype=dt_val, layout=ttnn.TILE_LAYOUT, device=dev)
+            b_tt = ttnn.from_torch(b_fp32, dtype=dt_val, layout=ttnn.TILE_LAYOUT, device=dev)
 
-        pcc = torch.corrcoef(torch.stack([c_out, ref_flat]))[0, 1].item()
-        rel_l2 = (torch.norm(c_out - ref_flat) / torch.norm(ref_flat)).item()
-
-        # Sustained 8-second window for steady-state TFLOP/s & wattage
-        iters = 0
-        powers: List[float] = []
-        temps: List[float] = []
-        t0 = time.perf_counter()
-        while (time.perf_counter() - t0) < 8.0 and not recorder.thermal_tripped:
-            outs = [ttnn.matmul(a_tt, b_tt, compute_kernel_config=compute_cfg, dtype=dt_val) for _ in range(4)]
+            c_tt = ttnn.matmul(a_tt, b_tt, compute_kernel_config=compute_cfg, dtype=dt_val)
             ttnn.synchronize_device(dev)
-            for o in outs:
-                o.deallocate(True)
-            iters += 4
-            s = sample_device(dev_path)
-            if s["power_w"] is not None:
-                powers.append(float(s["power_w"]))
-            if s["temp_c"] is not None:
-                temps.append(float(s["temp_c"]))
-        dt = time.perf_counter() - t0
+            if cfg_label not in acc_by_label:
+                c_out = ttnn.to_torch(c_tt).double().flatten()
+                pcc = torch.corrcoef(torch.stack([c_out, ref_flat]))[0, 1].item()
+                rel_l2 = (torch.norm(c_out - ref_flat) / torch.norm(ref_flat)).item()
+                acc_by_label[cfg_label] = (pcc, rel_l2)
+            c_tt.deallocate(True)
 
-        a_tt.deallocate(True)
-        b_tt.deallocate(True)
+            # 2s warmup to reach steady-state power/clock before measurement window
+            t_w = time.perf_counter()
+            while (time.perf_counter() - t_w) < 2.0:
+                check_guard(recorder)
+                outs = [ttnn.matmul(a_tt, b_tt, compute_kernel_config=compute_cfg, dtype=dt_val) for _ in range(8)]
+                ttnn.synchronize_device(dev)
+                for o in outs:
+                    o.deallocate(True)
 
-        tflops = (iters * FLOPS) / max(dt, 1e-6) / 1e12
-        avg_w = sum(powers) / len(powers) if powers else 0.0
-        peak_temp = max(temps) if temps else 0.0
-        tflops_per_w = tflops / avg_w if avg_w > 0 else 0.0
+            t_lo = recorder.now_elapsed()
+            t0 = time.perf_counter()
+            iters = 0
+            while (time.perf_counter() - t0) < WINDOW_S:
+                check_guard(recorder)
+                outs = [ttnn.matmul(a_tt, b_tt, compute_kernel_config=compute_cfg, dtype=dt_val) for _ in range(8)]
+                ttnn.synchronize_device(dev)
+                for o in outs:
+                    o.deallocate(True)
+                iters += 8
+            dt = time.perf_counter() - t0
+            t_hi = recorder.now_elapsed()
+
+            a_tt.deallocate(True)
+            b_tt.deallocate(True)
+
+            rows = recorder.snapshot_rows()
+            avg_w = window_mean(rows, device_id, "power_w", t_lo, t_hi) or 0.0
+            avg_clk = window_mean(rows, device_id, "aiclk_mhz", t_lo, t_hi) or 0.0
+            avg_temp = window_mean(rows, device_id, "temp_c", t_lo, t_hi) or 0.0
+            tflops = (iters * FLOPS) / max(dt, 1e-6) / 1e12
+            marg_w = max(avg_w - idle_floor_w, 0.0)
+            runs_by_label.setdefault(cfg_label, []).append(
+                {
+                    "tflops": tflops,
+                    "avg_power_w": avg_w,
+                    "marginal_power_w": marg_w,
+                    "avg_aiclk_mhz": avg_clk,
+                    "tflops_per_ghz": tflops / (avg_clk / 1000.0) if avg_clk > 0 else 0.0,
+                    "tflops_per_watt": tflops / avg_w if avg_w > 0 else 0.0,
+                    "tflops_per_marginal_watt": tflops / marg_w if marg_w > 1.0 else 0.0,
+                    "avg_temp_c": avg_temp,
+                }
+            )
+    finally:
+        recorder.set_watch_devices(None)
+
+    entries: List[Dict[str, object]] = []
+    for dt_name, _, fid_name, _ in configs:
+        cfg_label = f"{dt_name}/{fid_name}"
+        rlist = runs_by_label.get(cfg_label, [])
+        if not rlist:
+            continue
+        pcc, rel_l2 = acc_by_label[cfg_label]
+        tf_s = summarize([r["tflops"] for r in rlist])
+        pw_s = summarize([r["avg_power_w"] for r in rlist])
+        mpw_s = summarize([r["marginal_power_w"] for r in rlist])
+        clk_s = summarize([r["avg_aiclk_mhz"] for r in rlist])
+        tfg_s = summarize([r["tflops_per_ghz"] for r in rlist])
+        tfw_s = summarize([r["tflops_per_watt"] for r in rlist])
+        tfmw_s = summarize([r["tflops_per_marginal_watt"] for r in rlist])
+        tmp_s = summarize([r["avg_temp_c"] for r in rlist])
 
         row = {
             "dtype": dt_name,
             "fidelity": fid_name,
-            "label": f"{dt_name}/{fid_name}",
-            "tflops": round(tflops, 3),
-            "pcc_vs_fp32": round(pcc, 6),
+            "label": cfg_label,
+            "math_approx_mode": False,
+            "tflops": round(tf_s["median"], 3),
+            "tflops_stats": tf_s,
+            "pcc_vs_fp64": round(pcc, 6),
             "rel_l2_error": round(rel_l2, 6),
-            "avg_power_w": round(avg_w, 2),
-            "tflops_per_watt": round(tflops_per_w, 4),
-            "peak_temp_c": round(peak_temp, 2),
-            "gemms": iters,
+            "avg_power_w": round(pw_s["median"], 2),
+            "marginal_power_w": round(mpw_s["median"], 2),
+            "avg_aiclk_mhz": round(clk_s["median"], 1),
+            "tflops_per_ghz": round(tfg_s["median"], 3),
+            "tflops_per_watt": round(tfw_s["median"], 4),
+            "tflops_per_marginal_watt": round(tfmw_s["median"], 4),
+            "peak_temp_c": round(tmp_s["max"], 2),
         }
         entries.append(row)
         print(
-            f"  [{label}] {row['label']:16s} | {tflops:6.2f} TF | PCC={pcc:.6f} | "
-            f"L2err={rel_l2:.4f} | {avg_w:5.1f}W ({tflops_per_w:.3f} TF/W) | {peak_temp:.1f}C"
+            f"  [{label}] {cfg_label:16s} | {row['tflops']:5.2f} TF | {row['avg_aiclk_mhz']:6.1f} MHz ({row['tflops_per_ghz']:5.2f} TF/GHz) | "
+            f"{row['avg_power_w']:5.1f}W (marg {row['marginal_power_w']:4.1f}W -> {row['tflops_per_marginal_watt']:.3f} TF/W) | L2={rel_l2:.4f}"
         )
 
-    return {"device_id": device_id, "card_type": label, "matrix_n": MATRIX_N, "entries": entries}
+    return {
+        "device_id": device_id,
+        "card_type": label,
+        "matrix_n": MATRIX_N,
+        "post_open_idle_floor_w": round(idle_floor_w, 2),
+        "entries": entries,
+    }
 
 
 def main() -> int:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    recorder = TelemetryRecorder(DATA_DIR / "03_precision_pareto_telemetry.csv", interval_s=0.25, thermal_limit_c=72.0)
+    recorder = make_recorder("03_precision_pareto")
     recorder.start()
-    print("=== Experiment 03: Precision x Fidelity Pareto Frontier ===")
+    print("=== Experiment 03 (Audited): Precision x Fidelity Pareto Frontier ===")
+    cards: List[Dict[str, object]] = []
+    aborted = None
 
     try:
         devs = ttnn.CreateDevices([0, 1])
+        verify_device_mapping(devs)
         devs[0].enable_program_cache()
         devs[1].enable_program_cache()
         try:
-            r0 = sweep_card(devs[0], 0, "e150", recorder)
-            r1 = sweep_card(devs[1], 1, "e75", recorder)
+            recorder.set_phase("idle_post_open")
+            t_lo = recorder.now_elapsed()
+            time.sleep(10.0)
+            t_hi = recorder.now_elapsed()
+            rows = recorder.snapshot_rows()
+            floor0 = window_mean(rows, 0, "power_w", t_lo, t_hi) or 0.0
+            floor1 = window_mean(rows, 1, "power_w", t_lo, t_hi) or 0.0
+            print(f"  Measured post-open idle floors: e150={floor0:.1f}W, e75={floor1:.1f}W")
+
+            cards.append(sweep_card(devs[0], 0, "e150", floor0, recorder))
+            cards.append(sweep_card(devs[1], 1, "e75", floor1, recorder))
+        except ThermalAbort as e:
+            aborted = str(e)
+            print("THERMAL ABORT:", e)
         finally:
             ttnn.CloseDevices(devs)
     finally:
         recorder.stop_and_save()
-
-    out = {"experiment": "03_precision_fidelity_pareto", "cards": [r0, r1]}
-    (DATA_DIR / "03_precision_pareto_results.json").write_text(json.dumps(out, indent=2))
+        save_json(
+            "03_precision_pareto_results.json",
+            {"experiment": "03_precision_fidelity_pareto", "aborted": aborted, "cards": cards},
+        )
     print("Saved Experiment 03 results.")
-    return 0
+    return 0 if aborted is None else 2
 
 
 if __name__ == "__main__":

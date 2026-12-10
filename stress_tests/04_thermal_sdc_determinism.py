@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
-"""Novel Experiment 04: Silent Data Corruption (SDC), Thermal Drift & Determinism Torture.
+"""Novel Experiment 04 (Audited): Silent Data Corruption (SDC) & Thermal Determinism Torture.
 
-Runs a sustained high-intensity mixed FPU + SFPU transformer-MLP torture loop
-(matmul -> gelu -> matmul -> exp/sin/sqrt blend) for 45 seconds on each card, while
-comparing periodic checkpoints bit-for-bit (SHA-256 over raw bfloat16 bytes) against
-the cold-start golden silicon output and verifying PCC against FP32 reference.
-
-Detects any thermal-induced bit flips, NaN/Inf excursions, or non-determinism across
-rising silicon temperature on EOL Grayskull hardware.
+Implements audit fixes (#11, #12, #15, #16):
+  - Exact FP32 reference matches device chain (removed torch.clamp mismatch)
+  - Waits for reachable cooldown before starting each card and reports actual start temperature
+  - Adds multi-pattern data-sensitivity self-checks (Gaussian, all-zeros, alternating +/-0.05)
+  - Guards min(temps)/max(temps) against empty checkpoint lists and always writes JSON in finally
 """
 
 from __future__ import annotations
 
 import hashlib
-import json
 import sys
 import time
 from pathlib import Path
@@ -23,39 +20,109 @@ import torch
 import ttnn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from telemetry import TelemetryRecorder, sample_device
+from stress_common import (
+    ThermalAbort,
+    check_guard,
+    make_recorder,
+    sample_device,
+    save_json,
+    verify_device_mapping,
+    wait_until_below,
+)
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
 N = 1024
+START_TEMP_C = {0: 40.0, 1: 58.0}
 
 
 def tensor_sha256(t: torch.Tensor) -> str:
-    # Raw bfloat16 bit representation via uint16 view
     raw = t.contiguous().view(torch.int16).numpy().tobytes()
     return hashlib.sha256(raw).hexdigest()
 
 
-def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder: TelemetryRecorder) -> Dict[str, object]:
+def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder) -> Dict[str, object]:
+    recorder.set_watch_devices([device_id])
+    recorder.set_phase(f"sdc_cooldown_{label}")
+    wait_until_below(recorder, START_TEMP_C[device_id], timeout_s=90.0, device_id=device_id)
     recorder.set_phase(f"sdc_torture_{label}")
+
     cfg = ttnn.init_device_compute_kernel_config(
         dev.arch(), math_fidelity=ttnn.MathFidelity.HiFi4, math_approx_mode=False
     )
 
     torch.manual_seed(314159)
-    x_pt = torch.randn((N, N), dtype=torch.bfloat16) * 0.1
-    w1_pt = torch.randn((N, N), dtype=torch.bfloat16) * 0.1
-    w2_pt = torch.randn((N, N), dtype=torch.bfloat16) * 0.1
+    patterns = {
+        "gaussian": (
+            torch.randn((N, N), dtype=torch.bfloat16) * 0.1,
+            torch.randn((N, N), dtype=torch.bfloat16) * 0.1,
+            torch.randn((N, N), dtype=torch.bfloat16) * 0.1,
+        ),
+        "zeros": (
+            torch.zeros((N, N), dtype=torch.bfloat16),
+            torch.zeros((N, N), dtype=torch.bfloat16),
+            torch.zeros((N, N), dtype=torch.bfloat16),
+        ),
+        "alternating_sign": (
+            torch.tensor([0.05, -0.05], dtype=torch.bfloat16).repeat(N, N // 2),
+            torch.tensor([-0.05, 0.05], dtype=torch.bfloat16).repeat(N, N // 2),
+            torch.full((N, N), 0.02, dtype=torch.bfloat16),
+        ),
+    }
 
-    # FP32 golden reference
+    def run_pattern_once(x_p: torch.Tensor, w1_p: torch.Tensor, w2_p: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        with torch.no_grad():
+            h_ref = torch.nn.functional.gelu(x_p.float() @ w1_p.float())
+            y_ref = h_ref @ w2_p.float()
+            z_ref = torch.sin(y_ref) + torch.exp(y_ref) * 0.1
+
+        xt = ttnn.from_torch(x_p, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
+        w1t = ttnn.from_torch(w1_p, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
+        w2t = ttnn.from_torch(w2_p, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
+        try:
+            h1 = ttnn.matmul(xt, w1t, compute_kernel_config=cfg)
+            h2 = ttnn.gelu(h1)
+            h1.deallocate(True)
+            y = ttnn.matmul(h2, w2t, compute_kernel_config=cfg)
+            h2.deallocate(True)
+            s = ttnn.sin(y)
+            e = ttnn.exp(y)
+            e_sc = ttnn.mul(e, 0.1)
+            e.deallocate(True)
+            z = ttnn.add(s, e_sc)
+            s.deallocate(True)
+            e_sc.deallocate(True)
+            y.deallocate(True)
+            ttnn.synchronize_device(dev)
+            out = ttnn.to_torch(z)
+            z.deallocate(True)
+            return out, z_ref
+        finally:
+            xt.deallocate(True)
+            w1t.deallocate(True)
+            w2t.deallocate(True)
+
+    # Multi-pattern golden checks before sustained heat
+    pattern_checks: Dict[str, Dict[str, object]] = {}
+    for pname, (xp, w1p, w2p) in patterns.items():
+        out_p, ref_p = run_pattern_once(xp, w1p, w2p)
+        diff = (out_p.float() - ref_p).abs().max().item()
+        pattern_checks[pname] = {
+            "sha256_prefix": tensor_sha256(out_p)[:16],
+            "max_abs_diff_vs_fp32": round(diff, 6),
+            "nan_or_inf": bool(torch.isnan(out_p).any().item() or torch.isinf(out_p).any().item()),
+        }
+
+    x_pt, w1_pt, w2_pt = patterns["gaussian"]
     with torch.no_grad():
         h_ref = torch.nn.functional.gelu(x_pt.float() @ w1_pt.float())
         y_ref = h_ref @ w2_pt.float()
-        z_ref = torch.sin(y_ref) + torch.exp(torch.clamp(y_ref, -2.0, 2.0)) * 0.1
+        z_ref = torch.sin(y_ref) + torch.exp(y_ref) * 0.1
         ref_flat = z_ref.flatten()
 
     x_tt = ttnn.from_torch(x_pt, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
     w1_tt = ttnn.from_torch(w1_pt, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
     w2_tt = ttnn.from_torch(w2_pt, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
+    heat_a = ttnn.from_torch(torch.randn((2048, 2048), dtype=torch.bfloat16) * 0.05, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
+    heat_b = ttnn.from_torch(torch.randn((2048, 2048), dtype=torch.bfloat16) * 0.05, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
 
     def execute_chain() -> torch.Tensor:
         h1 = ttnn.matmul(x_tt, w1_tt, compute_kernel_config=cfg)
@@ -76,76 +143,76 @@ def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder
         z.deallocate(True)
         return out
 
-    # Cold-start golden silicon capture
-    golden_out = execute_chain()
-    golden_hash = tensor_sha256(golden_out)
-    golden_pcc = torch.corrcoef(torch.stack([golden_out.float().flatten(), ref_flat]))[0, 1].item()
-
-    # Also keep a 2048x2048 heater matmul to rapidly raise silicon temperature between checks
-    heat_a = ttnn.from_torch(torch.randn((2048, 2048), dtype=torch.bfloat16) * 0.05, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
-    heat_b = ttnn.from_torch(torch.randn((2048, 2048), dtype=torch.bfloat16) * 0.05, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
-
-    dev_path = [d for d in recorder.devices if d.device_id == device_id][0]
     checkpoints: List[Dict[str, object]] = []
     bit_mismatches = 0
     nan_inf_events = 0
     total_chains = 0
     total_heaters = 0
+    golden_hash = ""
+    golden_pcc = 0.0
 
-    t0 = time.perf_counter()
-    while (time.perf_counter() - t0) < duration_s and not recorder.thermal_tripped:
-        # Burst heat on FPU
-        outs = [ttnn.matmul(heat_a, heat_b, compute_kernel_config=cfg) for _ in range(8)]
-        ttnn.synchronize_device(dev)
-        for o in outs:
-            o.deallocate(True)
-        total_heaters += 8
+    try:
+        golden_out = execute_chain()
+        golden_hash = tensor_sha256(golden_out)
+        golden_pcc = torch.corrcoef(torch.stack([golden_out.float().flatten(), ref_flat]))[0, 1].item()
 
-        # Run full FPU+SFPU deterministic chain and hash raw bf16 output
-        out = execute_chain()
-        total_chains += 1
-        h = tensor_sha256(out)
-        exact_match = h == golden_hash
-        if not exact_match:
-            bit_mismatches += 1
-        has_bad = bool(torch.isnan(out).any().item() or torch.isinf(out).any().item())
-        if has_bad:
-            nan_inf_events += 1
-        max_abs_diff = (out.float() - golden_out.float()).abs().max().item()
-        pcc = torch.corrcoef(torch.stack([out.float().flatten(), ref_flat]))[0, 1].item()
+        dev_path = [d for d in recorder.devices if d.device_id == device_id][0]
+        t0 = time.perf_counter()
+        while (time.perf_counter() - t0) < duration_s:
+            check_guard(recorder)
+            outs = [ttnn.matmul(heat_a, heat_b, compute_kernel_config=cfg) for _ in range(8)]
+            ttnn.synchronize_device(dev)
+            for o in outs:
+                o.deallocate(True)
+            total_heaters += 8
 
-        s = sample_device(dev_path)
-        checkpoints.append(
-            {
-                "elapsed_s": round(time.perf_counter() - t0, 2),
-                "checkpoint": total_chains,
-                "temp_c": s["temp_c"],
-                "power_w": s["power_w"],
-                "aiclk_mhz": s["aiclk_mhz"],
-                "bit_exact_match": exact_match,
-                "max_abs_diff_vs_cold": max_abs_diff,
-                "pcc_vs_fp32": round(pcc, 6),
-                "nan_or_inf": has_bad,
-            }
-        )
+            out = execute_chain()
+            total_chains += 1
+            exact_match = tensor_sha256(out) == golden_hash
+            if not exact_match:
+                bit_mismatches += 1
+            has_bad = bool(torch.isnan(out).any().item() or torch.isinf(out).any().item())
+            if has_bad:
+                nan_inf_events += 1
+            max_abs_diff = (out.float() - golden_out.float()).abs().max().item()
+            pcc = torch.corrcoef(torch.stack([out.float().flatten(), ref_flat]))[0, 1].item()
 
-    heat_a.deallocate(True)
-    heat_b.deallocate(True)
-    x_tt.deallocate(True)
-    w1_tt.deallocate(True)
-    w2_tt.deallocate(True)
+            s = sample_device(dev_path)
+            checkpoints.append(
+                {
+                    "elapsed_s": round(time.perf_counter() - t0, 2),
+                    "checkpoint": total_chains,
+                    "temp_c": s["temp_c"],
+                    "power_w": s["power_w"],
+                    "aiclk_mhz": s["aiclk_mhz"],
+                    "bit_exact_match": exact_match,
+                    "max_abs_diff_vs_initial": max_abs_diff,
+                    "pcc_vs_fp32": round(pcc, 6),
+                    "nan_or_inf": has_bad,
+                }
+            )
+    finally:
+        heat_a.deallocate(True)
+        heat_b.deallocate(True)
+        x_tt.deallocate(True)
+        w1_tt.deallocate(True)
+        w2_tt.deallocate(True)
+        recorder.set_watch_devices(None)
 
-    temps = [c["temp_c"] for c in checkpoints if c["temp_c"] is not None]
+    temps = [float(c["temp_c"]) for c in checkpoints if c["temp_c"] is not None]
+    t_lo_str = f"{min(temps):.1f}C" if temps else "N/A"
+    t_hi_str = f"{max(temps):.1f}C" if temps else "N/A"
     print(
         f"  [{label}] {total_chains} SHA-256 checkpoints + {total_heaters} heater GEMMs | "
-        f"Temp: {min(temps):.1f}C -> {max(temps):.1f}C | "
-        f"Bit mismatches: {bit_mismatches} | NaN/Inf: {nan_inf_events} | Golden PCC: {golden_pcc:.6f}"
+        f"Temp: {t_lo_str} -> {t_hi_str} | Bit mismatches: {bit_mismatches} | NaN/Inf: {nan_inf_events} | "
+        f"Patterns: {list(pattern_checks.keys())}"
     )
     return {
         "device_id": device_id,
         "card_type": label,
         "golden_sha256_prefix": golden_hash[:16],
         "golden_pcc_vs_fp32": round(golden_pcc, 6),
+        "pattern_checks": pattern_checks,
         "total_checkpoints": total_chains,
         "total_heater_gemms": total_heaters,
         "bit_mismatches": bit_mismatches,
@@ -157,27 +224,33 @@ def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder
 
 
 def main() -> int:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    recorder = TelemetryRecorder(DATA_DIR / "04_sdc_determinism_telemetry.csv", interval_s=0.25, thermal_limit_c=72.0)
+    recorder = make_recorder("04_sdc_determinism")
     recorder.start()
-    print("=== Experiment 04: Silent Data Corruption (SDC) & Thermal Determinism Torture ===")
+    print("=== Experiment 04 (Audited): Thermal SDC & Determinism Torture ===")
+    cards: List[Dict[str, object]] = []
+    aborted = None
 
     try:
         devs = ttnn.CreateDevices([0, 1])
+        verify_device_mapping(devs)
         devs[0].enable_program_cache()
         devs[1].enable_program_cache()
         try:
-            r0 = run_sdc_torture(devs[0], 0, "e150", 45.0, recorder)
-            r1 = run_sdc_torture(devs[1], 1, "e75", 45.0, recorder)
+            cards.append(run_sdc_torture(devs[0], 0, "e150", 45.0, recorder))
+            cards.append(run_sdc_torture(devs[1], 1, "e75", 45.0, recorder))
+        except ThermalAbort as e:
+            aborted = str(e)
+            print("THERMAL ABORT:", e)
         finally:
             ttnn.CloseDevices(devs)
     finally:
         recorder.stop_and_save()
-
-    out = {"experiment": "04_thermal_sdc_determinism", "cards": [r0, r1]}
-    (DATA_DIR / "04_sdc_determinism_results.json").write_text(json.dumps(out, indent=2))
+        save_json(
+            "04_sdc_determinism_results.json",
+            {"experiment": "04_thermal_sdc_determinism", "aborted": aborted, "cards": cards},
+        )
     print("Saved Experiment 04 results.")
-    return 0
+    return 0 if aborted is None else 2
 
 
 if __name__ == "__main__":

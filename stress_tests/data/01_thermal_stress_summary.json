@@ -3,198 +3,306 @@
   "thermal_limit_c": 72.0,
   "thermal_tripped": false,
   "trip_reason": null,
+  "aborted": null,
   "compute_phases": [
     {
       "phase": "e150_solo_stress",
       "device_id": 0,
       "card_type": "e150",
       "matrix_n": 2048,
-      "total_gemms": 72572,
+      "total_gemms": 72948,
       "duration_s": 60.0,
-      "avg_tflops": 20.78,
-      "thermal_guard_triggered": false
+      "avg_tflops": 20.886
     },
     {
       "phase": "e75_solo_stress",
       "device_id": 1,
       "card_type": "e75",
       "matrix_n": 2048,
-      "total_gemms": 48040,
+      "total_gemms": 48000,
       "duration_s": 60.0,
-      "avg_tflops": 13.754,
-      "thermal_guard_triggered": false
+      "avg_tflops": 13.743
     },
     {
       "phase": "dual_simultaneous",
+      "dispatch_mode": "lockstep_3_2",
       "duration_s": 60.0,
-      "e150_gemms": 69702,
-      "e75_gemms": 46468,
-      "e150_avg_tflops": 19.958,
-      "e75_avg_tflops": 13.305,
-      "combined_avg_tflops": 33.263,
-      "thermal_guard_triggered": false
+      "e150_gemms": 69483,
+      "e75_gemms": 46322,
+      "e150_avg_tflops": 19.895,
+      "e75_avg_tflops": 13.263,
+      "combined_avg_tflops": 33.158
     }
   ],
   "telemetry_by_phase": {
     "init": {
       "e150": {
-        "temp_min_c": 27.9,
-        "temp_max_c": 27.9,
-        "temp_avg_c": 27.9,
+        "temp_min_c": 28.61,
+        "temp_max_c": 28.61,
+        "temp_avg_c": 28.61,
         "power_avg_w": 15.0,
         "power_max_w": 15.0,
         "current_max_a": 19.0,
-        "aiclk_max_mhz": 250.0
+        "aiclk_min_mhz": 250.0,
+        "aiclk_max_mhz": 250.0,
+        "aiclk_avg_mhz": 250.0
       },
       "e75": {
-        "temp_min_c": 36.86,
-        "temp_max_c": 36.86,
-        "temp_avg_c": 36.86,
+        "temp_min_c": 37.06,
+        "temp_max_c": 37.06,
+        "temp_avg_c": 37.06,
         "power_avg_w": 16.0,
         "power_max_w": 16.0,
-        "current_max_a": 20.0,
-        "aiclk_max_mhz": 250.0
+        "current_max_a": 21.0,
+        "aiclk_min_mhz": 250.0,
+        "aiclk_max_mhz": 250.0,
+        "aiclk_avg_mhz": 250.0
       }
     },
-    "baseline_idle": {
+    "baseline_idle_pre_open": {
       "e150": {
-        "temp_min_c": 27.9,
-        "temp_max_c": 30.59,
-        "temp_avg_c": 28.66,
-        "power_avg_w": 15.7,
-        "power_max_w": 43.0,
-        "current_max_a": 51.0,
-        "aiclk_max_mhz": 1202.0
+        "temp_min_c": 28.03,
+        "temp_max_c": 29.57,
+        "temp_avg_c": 28.7,
+        "power_avg_w": 15.0,
+        "power_max_w": 15.0,
+        "current_max_a": 19.0,
+        "aiclk_min_mhz": 250.0,
+        "aiclk_max_mhz": 250.0,
+        "aiclk_avg_mhz": 250.0
       },
       "e75": {
-        "temp_min_c": 36.48,
-        "temp_max_c": 38.66,
-        "temp_avg_c": 37.47,
-        "power_avg_w": 16.23,
+        "temp_min_c": 36.22,
+        "temp_max_c": 38.91,
+        "temp_avg_c": 37.75,
+        "power_avg_w": 16.0,
+        "power_max_w": 16.0,
+        "current_max_a": 21.0,
+        "aiclk_min_mhz": 250.0,
+        "aiclk_max_mhz": 250.0,
+        "aiclk_avg_mhz": 250.0
+      }
+    },
+    "device_init": {
+      "e150": {
+        "temp_min_c": 30.85,
+        "temp_max_c": 30.85,
+        "temp_avg_c": 30.85,
+        "power_avg_w": 43.0,
+        "power_max_w": 43.0,
+        "current_max_a": 51.0,
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
+      },
+      "e75": {
+        "temp_min_c": 38.34,
+        "temp_max_c": 38.34,
+        "temp_avg_c": 38.34,
+        "power_avg_w": 25.0,
         "power_max_w": 25.0,
         "current_max_a": 35.0,
-        "aiclk_max_mhz": 1000.0
+        "aiclk_min_mhz": 1000.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 1000.0
+      }
+    },
+    "idle_post_open": {
+      "e150": {
+        "temp_min_c": 30.59,
+        "temp_max_c": 33.02,
+        "temp_avg_c": 31.8,
+        "power_avg_w": 43.0,
+        "power_max_w": 43.0,
+        "current_max_a": 51.0,
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
+      },
+      "e75": {
+        "temp_min_c": 38.46,
+        "temp_max_c": 40.58,
+        "temp_avg_c": 39.7,
+        "power_avg_w": 25.0,
+        "power_max_w": 25.0,
+        "current_max_a": 35.0,
+        "aiclk_min_mhz": 1000.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 1000.0
       }
     },
     "e150_solo_stress": {
       "e150": {
-        "temp_min_c": 30.98,
-        "temp_max_c": 45.44,
-        "temp_avg_c": 42.06,
-        "power_avg_w": 109.5,
+        "temp_min_c": 32.64,
+        "temp_max_c": 46.02,
+        "temp_avg_c": 42.46,
+        "power_avg_w": 109.51,
         "power_max_w": 112.0,
-        "current_max_a": 129.0,
-        "aiclk_max_mhz": 1202.0
+        "current_max_a": 130.0,
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
       },
       "e75": {
-        "temp_min_c": 38.72,
-        "temp_max_c": 45.57,
-        "temp_avg_c": 42.37,
-        "power_avg_w": 25.11,
+        "temp_min_c": 40.06,
+        "temp_max_c": 46.59,
+        "temp_avg_c": 43.49,
+        "power_avg_w": 25.33,
         "power_max_w": 26.0,
         "current_max_a": 35.0,
-        "aiclk_max_mhz": 1000.0
+        "aiclk_min_mhz": 1000.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 1000.0
       }
     },
     "cooldown_1": {
       "e150": {
-        "temp_min_c": 36.74,
-        "temp_max_c": 43.52,
-        "temp_avg_c": 38.92,
-        "power_avg_w": 52.2,
-        "power_max_w": 61.0,
-        "current_max_a": 70.0,
-        "aiclk_max_mhz": 1202.0
+        "temp_min_c": 36.61,
+        "temp_max_c": 44.99,
+        "temp_avg_c": 39.14,
+        "power_avg_w": 52.69,
+        "power_max_w": 93.0,
+        "current_max_a": 108.0,
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
       },
       "e75": {
-        "temp_min_c": 44.61,
-        "temp_max_c": 46.85,
-        "temp_avg_c": 45.71,
+        "temp_min_c": 45.25,
+        "temp_max_c": 47.49,
+        "temp_avg_c": 46.53,
         "power_avg_w": 26.0,
         "power_max_w": 26.0,
-        "current_max_a": 35.0,
-        "aiclk_max_mhz": 1000.0
+        "current_max_a": 36.0,
+        "aiclk_min_mhz": 1000.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 1000.0
       }
     },
     "e75_solo_stress": {
       "e150": {
-        "temp_min_c": 34.3,
-        "temp_max_c": 37.12,
-        "temp_avg_c": 35.58,
-        "power_avg_w": 51.48,
+        "temp_min_c": 34.18,
+        "temp_max_c": 37.5,
+        "temp_avg_c": 35.66,
+        "power_avg_w": 51.66,
         "power_max_w": 52.0,
         "current_max_a": 60.0,
-        "aiclk_max_mhz": 1202.0
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
       },
       "e75": {
-        "temp_min_c": 47.3,
-        "temp_max_c": 60.67,
-        "temp_avg_c": 54.97,
-        "power_avg_w": 56.41,
+        "temp_min_c": 47.36,
+        "temp_max_c": 60.8,
+        "temp_avg_c": 55.32,
+        "power_avg_w": 56.11,
         "power_max_w": 60.0,
-        "current_max_a": 80.0,
-        "aiclk_max_mhz": 891.0
+        "current_max_a": 82.0,
+        "aiclk_min_mhz": 582.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 667.8
       }
     },
     "cooldown_2": {
       "e150": {
-        "temp_min_c": 34.3,
-        "temp_max_c": 36.1,
-        "temp_avg_c": 35.17,
+        "temp_min_c": 34.18,
+        "temp_max_c": 36.03,
+        "temp_avg_c": 35.13,
         "power_avg_w": 51.0,
         "power_max_w": 51.0,
         "current_max_a": 59.0,
-        "aiclk_max_mhz": 1202.0
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
       },
       "e75": {
-        "temp_min_c": 56.45,
-        "temp_max_c": 59.58,
-        "temp_avg_c": 57.84,
-        "power_avg_w": 38.0,
+        "temp_min_c": 56.96,
+        "temp_max_c": 59.78,
+        "temp_avg_c": 58.23,
+        "power_avg_w": 38.02,
         "power_max_w": 39.0,
-        "current_max_a": 49.0,
-        "aiclk_max_mhz": 1000.0
+        "current_max_a": 50.0,
+        "aiclk_min_mhz": 1000.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 1000.0
       }
     },
     "dual_simultaneous": {
       "e150": {
-        "temp_min_c": 36.67,
-        "temp_max_c": 45.7,
-        "temp_avg_c": 43.38,
-        "power_avg_w": 107.4,
+        "temp_min_c": 35.46,
+        "temp_max_c": 45.44,
+        "temp_avg_c": 43.29,
+        "power_avg_w": 106.71,
         "power_max_w": 110.0,
         "current_max_a": 128.0,
-        "aiclk_max_mhz": 1202.0
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
       },
       "e75": {
-        "temp_min_c": 58.18,
-        "temp_max_c": 66.62,
-        "temp_avg_c": 62.79,
-        "power_avg_w": 55.89,
-        "power_max_w": 60.0,
-        "current_max_a": 82.0,
-        "aiclk_max_mhz": 830.0
+        "temp_min_c": 57.09,
+        "temp_max_c": 67.01,
+        "temp_avg_c": 62.87,
+        "power_avg_w": 56.02,
+        "power_max_w": 61.0,
+        "current_max_a": 80.0,
+        "aiclk_min_mhz": 568.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 663.8
       }
     },
     "final_cooldown": {
       "e150": {
-        "temp_min_c": 36.48,
-        "temp_max_c": 44.48,
-        "temp_avg_c": 39.16,
-        "power_avg_w": 53.89,
-        "power_max_w": 91.0,
-        "current_max_a": 104.0,
-        "aiclk_max_mhz": 1202.0
+        "temp_min_c": 36.86,
+        "temp_max_c": 43.07,
+        "temp_avg_c": 39.15,
+        "power_avg_w": 53.64,
+        "power_max_w": 54.0,
+        "current_max_a": 63.0,
+        "aiclk_min_mhz": 1202.0,
+        "aiclk_max_mhz": 1202.0,
+        "aiclk_avg_mhz": 1202.0
       },
       "e75": {
-        "temp_min_c": 62.08,
-        "temp_max_c": 66.18,
-        "temp_avg_c": 63.56,
-        "power_avg_w": 40.92,
+        "temp_min_c": 61.82,
+        "temp_max_c": 66.05,
+        "temp_avg_c": 63.57,
+        "power_avg_w": 40.83,
         "power_max_w": 42.0,
         "current_max_a": 54.0,
-        "aiclk_max_mhz": 1000.0
+        "aiclk_min_mhz": 1000.0,
+        "aiclk_max_mhz": 1000.0,
+        "aiclk_avg_mhz": 1000.0
       }
     }
+  },
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": "v0.55.0",
+    "git_commit": "25a8617",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
   }
 }

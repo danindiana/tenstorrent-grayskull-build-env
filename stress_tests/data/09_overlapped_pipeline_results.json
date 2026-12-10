@@ -1,0 +1,157 @@
+{
+  "experiment": "09_overlapped_pipeline",
+  "aborted": null,
+  "decomposition": {
+    "e150": {
+      "io": {
+        "h2d_ms": 4.654035001294687,
+        "d2h_ms": 2.4122639988490846
+      },
+      "compute_ms_4L": 1.651,
+      "compute_ms_5L": 2.009,
+      "compute_ms_6L": 2.383
+    },
+    "e75": {
+      "io": {
+        "h2d_ms": 5.895323998629465,
+        "d2h_ms": 2.268972000820213
+      },
+      "compute_ms_4L": 2.338,
+      "compute_ms_5L": 2.865,
+      "compute_ms_6L": 3.424
+    }
+  },
+  "runs": {
+    "e150_5L->e75_5L": {
+      "serial": {
+        "n": 3,
+        "median": 53.332,
+        "min": 52.693,
+        "max": 53.4598,
+        "stdev": 0.3354
+      },
+      "overlapped": {
+        "n": 3,
+        "median": 53.0915,
+        "min": 52.3629,
+        "max": 54.1482,
+        "stdev": 0.7329
+      },
+      "errors": null
+    },
+    "e75_5L->e150_5L": {
+      "serial": {
+        "n": 3,
+        "median": 52.3827,
+        "min": 52.2241,
+        "max": 53.2417,
+        "stdev": 0.447
+      },
+      "overlapped": {
+        "n": 3,
+        "median": 50.369,
+        "min": 50.0639,
+        "max": 50.4804,
+        "stdev": 0.1761
+      },
+      "errors": null
+    },
+    "e75_4L->e150_6L": {
+      "serial": {
+        "n": 3,
+        "median": 52.9624,
+        "min": 52.7461,
+        "max": 53.2186,
+        "stdev": 0.1931
+      },
+      "overlapped": {
+        "n": 3,
+        "median": 50.308,
+        "min": 49.7447,
+        "max": 50.8319,
+        "stdev": 0.4439
+      },
+      "errors": null
+    },
+    "e75_6L->e150_4L": {
+      "serial": {
+        "n": 3,
+        "median": 52.1823,
+        "min": 51.2599,
+        "max": 53.065,
+        "stdev": 0.737
+      },
+      "overlapped": {
+        "n": 3,
+        "median": 49.5527,
+        "min": 48.2571,
+        "max": 49.8123,
+        "stdev": 0.6802
+      },
+      "errors": null
+    },
+    "e150_4L->e75_6L": {
+      "serial": {
+        "n": 3,
+        "median": 52.4097,
+        "min": 51.7268,
+        "max": 52.9311,
+        "stdev": 0.4931
+      },
+      "overlapped": {
+        "n": 3,
+        "median": 53.3371,
+        "min": 52.6711,
+        "max": 54.5636,
+        "stdev": 0.7838
+      },
+      "errors": null
+    },
+    "e150_6L->e75_4L": {
+      "serial": {
+        "n": 3,
+        "median": 52.7429,
+        "min": 52.5875,
+        "max": 53.8528,
+        "stdev": 0.5635
+      },
+      "overlapped": {
+        "n": 3,
+        "median": 52.7973,
+        "min": 52.0025,
+        "max": 53.3466,
+        "stdev": 0.5518
+      },
+      "errors": null
+    }
+  },
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": "v0.55.0",
+    "git_commit": "25a8617",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
+  }
+}

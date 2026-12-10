@@ -1,0 +1,397 @@
+{
+  "experiment": "06_pcie_layout_isolation",
+  "aborted": null,
+  "cards": [
+    {
+      "device_id": 0,
+      "card_type": "e150",
+      "points": [
+        {
+          "matrix_n": 256,
+          "tensor_mb": 0.125,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 1.1806,
+            "min": 1.0765,
+            "max": 1.2377,
+            "stdev": 0.052
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 1.4929,
+            "min": 0.9063,
+            "max": 1.5442,
+            "stdev": 0.2092
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.6463,
+            "min": 0.5655,
+            "max": 0.6804,
+            "stdev": 0.0367
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 0.9797,
+            "min": 0.7993,
+            "max": 1.0085,
+            "stdev": 0.0666
+          },
+          "batched_compute_ms": 0.0205,
+          "batched_compute_tflops": 1.635,
+          "xfer_over_compute_ratio": 15.1
+        },
+        {
+          "matrix_n": 512,
+          "tensor_mb": 0.5,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 2.2134,
+            "min": 2.125,
+            "max": 2.3204,
+            "stdev": 0.0684
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 3.9325,
+            "min": 3.7287,
+            "max": 4.1384,
+            "stdev": 0.1179
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.752,
+            "min": 0.6312,
+            "max": 0.7804,
+            "stdev": 0.0524
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 1.5574,
+            "min": 1.2008,
+            "max": 1.6159,
+            "stdev": 0.1473
+          },
+          "batched_compute_ms": 0.0598,
+          "batched_compute_tflops": 4.491,
+          "xfer_over_compute_ratio": 10.16
+        },
+        {
+          "matrix_n": 1024,
+          "tensor_mb": 2.0,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 2.7191,
+            "min": 2.6164,
+            "max": 2.7483,
+            "stdev": 0.0414
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 7.6438,
+            "min": 3.4537,
+            "max": 7.8815,
+            "stdev": 1.4693
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.5874,
+            "min": 0.5686,
+            "max": 0.589,
+            "stdev": 0.0081
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 0.8196,
+            "min": 0.7752,
+            "max": 0.8236,
+            "stdev": 0.0159
+          },
+          "batched_compute_ms": 0.1906,
+          "batched_compute_tflops": 11.27,
+          "xfer_over_compute_ratio": 9.53
+        },
+        {
+          "matrix_n": 2048,
+          "tensor_mb": 8.0,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 2.7889,
+            "min": 2.7731,
+            "max": 2.8528,
+            "stdev": 0.0301
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 5.608,
+            "min": 2.0508,
+            "max": 5.742,
+            "stdev": 1.248
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.5602,
+            "min": 0.5408,
+            "max": 0.5738,
+            "stdev": 0.0106
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 0.7386,
+            "min": 0.6547,
+            "max": 0.7704,
+            "stdev": 0.0355
+          },
+          "batched_compute_ms": 0.7616,
+          "batched_compute_tflops": 22.558,
+          "xfer_over_compute_ratio": 9.86
+        },
+        {
+          "matrix_n": 4096,
+          "tensor_mb": 32.0,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 2.7861,
+            "min": 2.7757,
+            "max": 2.7988,
+            "stdev": 0.0086
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 2.2203,
+            "min": 2.1825,
+            "max": 2.2355,
+            "stdev": 0.016
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.5273,
+            "min": 0.5237,
+            "max": 0.5421,
+            "stdev": 0.0071
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 0.6286,
+            "min": 0.6108,
+            "max": 0.6423,
+            "stdev": 0.01
+          },
+          "batched_compute_ms": 3.4247,
+          "batched_compute_tflops": 40.132,
+          "xfer_over_compute_ratio": 11.45
+        }
+      ]
+    },
+    {
+      "device_id": 1,
+      "card_type": "e75",
+      "points": [
+        {
+          "matrix_n": 256,
+          "tensor_mb": 0.125,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.6297,
+            "min": 0.5991,
+            "max": 0.635,
+            "stdev": 0.0112
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 1.1083,
+            "min": 1.0257,
+            "max": 1.1761,
+            "stdev": 0.0456
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.4379,
+            "min": 0.2773,
+            "max": 0.4524,
+            "stdev": 0.0572
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 0.8151,
+            "min": 0.4958,
+            "max": 0.8474,
+            "stdev": 0.1183
+          },
+          "batched_compute_ms": 0.0236,
+          "batched_compute_tflops": 1.423,
+          "xfer_over_compute_ratio": 22.67
+        },
+        {
+          "matrix_n": 512,
+          "tensor_mb": 0.5,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.8845,
+            "min": 0.8717,
+            "max": 0.9006,
+            "stdev": 0.0098
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 2.3075,
+            "min": 2.1154,
+            "max": 2.3774,
+            "stdev": 0.0766
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.5032,
+            "min": 0.4768,
+            "max": 0.5107,
+            "stdev": 0.011
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 1.2054,
+            "min": 1.1937,
+            "max": 1.2186,
+            "stdev": 0.0072
+          },
+          "batched_compute_ms": 0.0685,
+          "batched_compute_tflops": 3.921,
+          "xfer_over_compute_ratio": 20.64
+        },
+        {
+          "matrix_n": 1024,
+          "tensor_mb": 2.0,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.96,
+            "min": 0.9494,
+            "max": 0.9688,
+            "stdev": 0.0054
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 2.9377,
+            "min": 2.719,
+            "max": 3.0118,
+            "stdev": 0.091
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.5141,
+            "min": 0.4959,
+            "max": 0.5219,
+            "stdev": 0.0082
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 1.1121,
+            "min": 1.0974,
+            "max": 1.15,
+            "stdev": 0.0164
+          },
+          "batched_compute_ms": 0.2199,
+          "batched_compute_tflops": 9.765,
+          "xfer_over_compute_ratio": 23.11
+        },
+        {
+          "matrix_n": 2048,
+          "tensor_mb": 8.0,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.9741,
+            "min": 0.9693,
+            "max": 0.9877,
+            "stdev": 0.0061
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 2.9639,
+            "min": 2.9125,
+            "max": 3.0364,
+            "stdev": 0.0409
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.4134,
+            "min": 0.403,
+            "max": 0.4141,
+            "stdev": 0.0039
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 0.6178,
+            "min": 0.6085,
+            "max": 0.6308,
+            "stdev": 0.0085
+          },
+          "batched_compute_ms": 0.991,
+          "batched_compute_tflops": 17.335,
+          "xfer_over_compute_ratio": 20.23
+        },
+        {
+          "matrix_n": 4096,
+          "tensor_mb": 32.0,
+          "ROW_MAJOR_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.9835,
+            "min": 0.975,
+            "max": 0.9852,
+            "stdev": 0.0035
+          },
+          "ROW_MAJOR_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 1.6859,
+            "min": 1.6787,
+            "max": 1.7161,
+            "stdev": 0.014
+          },
+          "TILE_bfloat16_h2d_gbps": {
+            "n": 7,
+            "median": 0.3927,
+            "min": 0.3871,
+            "max": 0.3961,
+            "stdev": 0.0028
+          },
+          "TILE_bfloat16_d2h_gbps": {
+            "n": 7,
+            "median": 0.5492,
+            "min": 0.5456,
+            "max": 0.5528,
+            "stdev": 0.0025
+          },
+          "batched_compute_ms": 6.6902,
+          "batched_compute_tflops": 20.543,
+          "xfer_over_compute_ratio": 13.17
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": "v0.55.0",
+    "git_commit": "25a8617",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
+  }
+}

@@ -3,7 +3,13 @@
 
 Reads directly from /sys/class/tenstorrent/tenstorrent!* and the bound hwmon
 interfaces (no ARC/PCIe lock contention with active tt-metal/ttnn workloads).
-Includes an automatic thermal safety guard (default cutoff: 72.0 C).
+
+Hardened per audit (#13, #14, #15):
+  - Numerical sorting of device IDs (avoids lexicographic tenstorrent!10 < !2)
+  - Fail-closed start(): raises if any watched device lacks a readable temperature
+  - Runtime consecutive-None fault detection (trips after 8 consecutive failed reads)
+  - Device-aware thermal guard (set_watch_devices) + SIGINT watchdog grace period
+  - verify_device_mapping(devs) checks sysfs tt_card_type vs live ttnn core grid
 """
 
 from __future__ import annotations
@@ -11,11 +17,12 @@ from __future__ import annotations
 import csv
 import glob
 import os
+import signal
 import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, Iterable, List, Optional, Set
 
 
 @dataclass
@@ -44,7 +51,7 @@ def _read_str(path: Path) -> str:
 
 def discover_devices() -> List[DeviceTelemetryPaths]:
     devices: List[DeviceTelemetryPaths] = []
-    for entry in sorted(glob.glob("/sys/class/tenstorrent/tenstorrent!*")):
+    for entry in glob.glob("/sys/class/tenstorrent/tenstorrent!*"):
         p = Path(entry)
         try:
             dev_id = int(p.name.split("!")[-1])
@@ -61,7 +68,27 @@ def discover_devices() -> List[DeviceTelemetryPaths]:
                 hwmon_dir=hwmon_dir,
             )
         )
+    devices.sort(key=lambda d: d.device_id)
     return devices
+
+
+def verify_device_mapping(devs: Dict[int, object]) -> Dict[int, str]:
+    """Verify sysfs device enumeration matches live ttnn core grids (audit #15)."""
+    expected_cores = {"e150": 108, "e75": 88}
+    sys_devs = {d.device_id: d.card_type for d in discover_devices()}
+    verified: Dict[int, str] = {}
+    for dev_id, dev in devs.items():
+        ct = sys_devs.get(dev_id, "unknown")
+        grid = dev.compute_with_storage_grid_size()
+        cores = int(grid.x) * int(grid.y)
+        exp = expected_cores.get(ct)
+        if exp is not None and cores != exp:
+            raise RuntimeError(
+                f"Device mapping mismatch on device_id={dev_id}: sysfs reports '{ct}' "
+                f"(expected {exp} worker cores) but ttnn grid is {grid.x}x{grid.y} ({cores} cores)."
+            )
+        verified[dev_id] = ct
+    return verified
 
 
 def sample_device(dev: DeviceTelemetryPaths) -> Dict[str, Optional[float]]:
@@ -82,25 +109,33 @@ def sample_device(dev: DeviceTelemetryPaths) -> Dict[str, Optional[float]]:
 
 
 class TelemetryRecorder:
-    """Background 4Hz sysfs/hwmon sampler with phase annotations and thermal guard."""
+    """Background 4Hz sysfs/hwmon sampler with phase annotations and fail-closed thermal guard."""
 
     def __init__(
         self,
         csv_path: Path,
         interval_s: float = 0.25,
         thermal_limit_c: float = 72.0,
+        max_consecutive_none: int = 8,
+        hard_exit_grace_s: float = 20.0,
     ) -> None:
         self.csv_path = Path(csv_path)
         self.interval_s = interval_s
         self.thermal_limit_c = thermal_limit_c
+        self.max_consecutive_none = max_consecutive_none
+        self.hard_exit_grace_s = hard_exit_grace_s
         self.devices = discover_devices()
+        self._watch_ids: Set[int] = {d.device_id for d in self.devices}
         self._phase = "init"
         self._lock = threading.Lock()
         self._stop_evt = threading.Event()
         self._thermal_tripped = threading.Event()
         self._trip_reason: Optional[str] = None
+        self._trip_time: Optional[float] = None
+        self._sigint_sent = False
         self._t0 = time.monotonic()
         self._rows: List[Dict[str, object]] = []
+        self._none_streak: Dict[int, int] = {d.device_id: 0 for d in self.devices}
         self._thread: Optional[threading.Thread] = None
 
     @property
@@ -111,9 +146,24 @@ class TelemetryRecorder:
     def trip_reason(self) -> Optional[str]:
         return self._trip_reason
 
+    def now_elapsed(self) -> float:
+        return round(time.monotonic() - self._t0, 3)
+
+    def snapshot_rows(self) -> List[Dict[str, object]]:
+        with self._lock:
+            return list(self._rows)
+
     def set_phase(self, phase: str) -> None:
         with self._lock:
             self._phase = phase
+
+    def set_watch_devices(self, device_ids: Optional[Iterable[int]]) -> None:
+        """Restrict thermal trip enforcement to active device IDs (None = all devices)."""
+        with self._lock:
+            if device_ids is None:
+                self._watch_ids = {d.device_id for d in self.devices}
+            else:
+                self._watch_ids = set(device_ids)
 
     def current_temps(self) -> Dict[int, float]:
         out: Dict[int, float] = {}
@@ -124,34 +174,73 @@ class TelemetryRecorder:
         return out
 
     def start(self) -> None:
+        if not self.devices:
+            raise RuntimeError("No Tenstorrent devices found in sysfs; refusing to run without thermal guard.")
+        for dev in self.devices:
+            s = sample_device(dev)
+            if s["temp_c"] is None:
+                raise RuntimeError(
+                    f"Device {dev.device_id} ({dev.card_type}): hwmon temperature unreadable at start; "
+                    "refusing to run fail-open."
+                )
         self._t0 = time.monotonic()
         self._stop_evt.clear()
         self._thread = threading.Thread(target=self._run, daemon=True)
         self._thread.start()
+
+    def _trip(self, reason: str) -> None:
+        if not self._thermal_tripped.is_set():
+            self._trip_reason = reason
+            self._trip_time = time.monotonic()
+            self._thermal_tripped.set()
 
     def _run(self) -> None:
         while not self._stop_evt.is_set():
             elapsed = round(time.monotonic() - self._t0, 3)
             with self._lock:
                 phase = self._phase
+                watch_ids = set(self._watch_ids)
+
+            batch_rows: List[Dict[str, object]] = []
             for dev in self.devices:
                 s = sample_device(dev)
-                row = {
-                    "elapsed_s": elapsed,
-                    "phase": phase,
-                    **s,
-                }
-                self._rows.append(row)
+                batch_rows.append({"elapsed_s": elapsed, "phase": phase, **s})
                 temp = s["temp_c"]
-                if temp is not None and temp >= self.thermal_limit_c and not self._thermal_tripped.is_set():
-                    self._trip_reason = f"Device {dev.device_id} ({dev.card_type}) reached {temp:.1f} C >= {self.thermal_limit_c:.1f} C"
-                    self._thermal_tripped.set()
+                if temp is None:
+                    self._none_streak[dev.device_id] = self._none_streak.get(dev.device_id, 0) + 1
+                    if dev.device_id in watch_ids and self._none_streak[dev.device_id] >= self.max_consecutive_none:
+                        self._trip(
+                            f"Device {dev.device_id} ({dev.card_type}) lost hwmon temperature for "
+                            f"{self._none_streak[dev.device_id]} consecutive samples (fail-closed trip)"
+                        )
+                else:
+                    self._none_streak[dev.device_id] = 0
+                    if dev.device_id in watch_ids and temp >= self.thermal_limit_c:
+                        self._trip(
+                            f"Device {dev.device_id} ({dev.card_type}) reached {temp:.1f} C >= {self.thermal_limit_c:.1f} C"
+                        )
+
+            with self._lock:
+                self._rows.extend(batch_rows)
+
+            # Non-cooperative watchdog: send SIGINT if workload ignores thermal trip past grace period
+            if (
+                self._thermal_tripped.is_set()
+                and not self._sigint_sent
+                and self._trip_time is not None
+                and self.hard_exit_grace_s > 0
+                and (time.monotonic() - self._trip_time) >= self.hard_exit_grace_s
+            ):
+                self._sigint_sent = True
+                os.kill(os.getpid(), signal.SIGINT)
+
             self._stop_evt.wait(self.interval_s)
 
     def stop_and_save(self) -> List[Dict[str, object]]:
         self._stop_evt.set()
         if self._thread is not None:
             self._thread.join(timeout=5.0)
+        rows = self.snapshot_rows()
         self.csv_path.parent.mkdir(parents=True, exist_ok=True)
         fieldnames = [
             "elapsed_s",
@@ -167,8 +256,8 @@ class TelemetryRecorder:
         with self.csv_path.open("w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             writer.writeheader()
-            writer.writerows(self._rows)
-        return self._rows
+            writer.writerows(rows)
+        return rows
 
 
 if __name__ == "__main__":
