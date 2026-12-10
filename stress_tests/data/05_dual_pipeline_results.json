@@ -8,14 +8,14 @@
       "stage1_layers": 6,
       "stage2_layers": 4,
       "steps": 20,
-      "total_s": 0.384,
-      "input_h2d_ms": 3.95,
+      "total_s": 0.381,
+      "input_h2d_ms": 3.92,
       "stage1_compute_ms": 2.28,
-      "handoff_ms": 8.05,
-      "stage2_compute_ms": 2.21,
-      "output_d2h_ms": 2.61,
-      "samples_per_s": 53365.7,
-      "effective_tflops": 2.518
+      "handoff_ms": 7.99,
+      "stage2_compute_ms": 2.2,
+      "output_d2h_ms": 2.63,
+      "samples_per_s": 53743.2,
+      "effective_tflops": 2.536
     },
     {
       "config": "serial_e75_6L_to_e150_4L",
@@ -23,14 +23,14 @@
       "stage1_layers": 6,
       "stage2_layers": 4,
       "steps": 20,
-      "total_s": 0.378,
-      "input_h2d_ms": 6.01,
-      "stage1_compute_ms": 3.25,
-      "handoff_ms": 6.18,
-      "stage2_compute_ms": 1.54,
-      "output_d2h_ms": 1.86,
-      "samples_per_s": 54152.1,
-      "effective_tflops": 2.555
+      "total_s": 0.387,
+      "input_h2d_ms": 6.0,
+      "stage1_compute_ms": 3.28,
+      "handoff_ms": 6.54,
+      "stage2_compute_ms": 1.56,
+      "output_d2h_ms": 1.96,
+      "samples_per_s": 52917.3,
+      "effective_tflops": 2.497
     }
   ],
   "data_parallel_splits": [
@@ -39,13 +39,13 @@
       "e150_share": 10,
       "e75_share": 0,
       "window_s": 4.0,
-      "combined_tflops": 22.468,
+      "combined_tflops": 22.397,
       "tflops_stats": {
         "n": 3,
-        "median": 22.4675,
-        "min": 22.3326,
-        "max": 22.4903,
-        "stdev": 0.0696
+        "median": 22.3973,
+        "min": 22.3351,
+        "max": 22.4261,
+        "stdev": 0.038
       }
     },
     {
@@ -53,13 +53,13 @@
       "e150_share": 0,
       "e75_share": 10,
       "window_s": 4.0,
-      "combined_tflops": 17.213,
+      "combined_tflops": 17.199,
       "tflops_stats": {
         "n": 3,
-        "median": 17.2127,
-        "min": 17.0823,
-        "max": 17.3607,
-        "stdev": 0.1137
+        "median": 17.1991,
+        "min": 17.1288,
+        "max": 17.5372,
+        "stdev": 0.1783
       }
     },
     {
@@ -67,13 +67,13 @@
       "e150_share": 5,
       "e75_share": 5,
       "window_s": 4.0,
-      "combined_tflops": 33.66,
+      "combined_tflops": 34.35,
       "tflops_stats": {
         "n": 3,
-        "median": 33.6596,
-        "min": 33.3485,
-        "max": 33.909,
-        "stdev": 0.2293
+        "median": 34.3502,
+        "min": 34.311,
+        "max": 34.5942,
+        "stdev": 0.1253
       }
     },
     {
@@ -81,13 +81,13 @@
       "e150_share": 6,
       "e75_share": 4,
       "window_s": 4.0,
-      "combined_tflops": 36.675,
+      "combined_tflops": 36.964,
       "tflops_stats": {
         "n": 3,
-        "median": 36.6747,
-        "min": 36.413,
-        "max": 36.7641,
-        "stdev": 0.149
+        "median": 36.9639,
+        "min": 36.6172,
+        "max": 37.2928,
+        "stdev": 0.2759
       }
     },
     {
@@ -95,13 +95,13 @@
       "e150_share": 7,
       "e75_share": 3,
       "window_s": 4.0,
-      "combined_tflops": 31.536,
+      "combined_tflops": 31.344,
       "tflops_stats": {
         "n": 3,
-        "median": 31.536,
-        "min": 31.3287,
-        "max": 31.7038,
-        "stdev": 0.1534
+        "median": 31.3442,
+        "min": 31.2206,
+        "max": 31.9605,
+        "stdev": 0.3236
       }
     }
   ],
@@ -129,8 +129,10 @@
       }
     ],
     "tt_kmd_version": "1.33",
-    "ttnn_version": "v0.55.0",
-    "git_commit": "25a8617",
+    "ttnn_version": null,
+    "git_commit": "5130d33",
+    "git_dirty": true,
+    "git_diff_sha256": "781e6b624a74cf36",
     "kernel": "6.8.0-149-generic",
     "python": "3.10.12"
   }

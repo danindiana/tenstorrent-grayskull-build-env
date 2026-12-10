@@ -4,123 +4,123 @@
   "decomposition": {
     "e150": {
       "io": {
-        "h2d_ms": 4.654035001294687,
-        "d2h_ms": 2.4122639988490846
+        "h2d_ms": 4.574503996991552,
+        "d2h_ms": 2.412544999970123
       },
-      "compute_ms_4L": 1.651,
-      "compute_ms_5L": 2.009,
-      "compute_ms_6L": 2.383
+      "compute_ms_4L": 1.643,
+      "compute_ms_5L": 2.01,
+      "compute_ms_6L": 2.366
     },
     "e75": {
       "io": {
-        "h2d_ms": 5.895323998629465,
-        "d2h_ms": 2.268972000820213
+        "h2d_ms": 5.89921100254287,
+        "d2h_ms": 2.5998009987233672
       },
-      "compute_ms_4L": 2.338,
+      "compute_ms_4L": 2.351,
       "compute_ms_5L": 2.865,
-      "compute_ms_6L": 3.424
+      "compute_ms_6L": 3.423
     }
   },
   "runs": {
     "e150_5L->e75_5L": {
       "serial": {
         "n": 3,
-        "median": 53.332,
-        "min": 52.693,
-        "max": 53.4598,
-        "stdev": 0.3354
+        "median": 53.1521,
+        "min": 52.9439,
+        "max": 53.3479,
+        "stdev": 0.165
       },
       "overlapped": {
         "n": 3,
-        "median": 53.0915,
-        "min": 52.3629,
-        "max": 54.1482,
-        "stdev": 0.7329
+        "median": 48.7092,
+        "min": 48.4737,
+        "max": 48.9295,
+        "stdev": 0.1861
       },
       "errors": null
     },
     "e75_5L->e150_5L": {
       "serial": {
         "n": 3,
-        "median": 52.3827,
-        "min": 52.2241,
-        "max": 53.2417,
-        "stdev": 0.447
+        "median": 53.617,
+        "min": 53.4599,
+        "max": 53.7404,
+        "stdev": 0.1148
       },
       "overlapped": {
         "n": 3,
-        "median": 50.369,
-        "min": 50.0639,
-        "max": 50.4804,
-        "stdev": 0.1761
+        "median": 48.7575,
+        "min": 48.3075,
+        "max": 49.4217,
+        "stdev": 0.4577
       },
       "errors": null
     },
     "e75_4L->e150_6L": {
       "serial": {
         "n": 3,
-        "median": 52.9624,
-        "min": 52.7461,
-        "max": 53.2186,
-        "stdev": 0.1931
+        "median": 54.0472,
+        "min": 53.7922,
+        "max": 54.2139,
+        "stdev": 0.1734
       },
       "overlapped": {
         "n": 3,
-        "median": 50.308,
-        "min": 49.7447,
-        "max": 50.8319,
-        "stdev": 0.4439
+        "median": 48.7437,
+        "min": 48.2354,
+        "max": 50.5153,
+        "stdev": 0.9772
       },
       "errors": null
     },
     "e75_6L->e150_4L": {
       "serial": {
         "n": 3,
-        "median": 52.1823,
-        "min": 51.2599,
-        "max": 53.065,
-        "stdev": 0.737
+        "median": 53.3575,
+        "min": 53.1381,
+        "max": 53.4475,
+        "stdev": 0.1299
       },
       "overlapped": {
         "n": 3,
-        "median": 49.5527,
-        "min": 48.2571,
-        "max": 49.8123,
-        "stdev": 0.6802
+        "median": 48.5351,
+        "min": 47.9651,
+        "max": 48.988,
+        "stdev": 0.4185
       },
       "errors": null
     },
     "e150_4L->e75_6L": {
       "serial": {
         "n": 3,
-        "median": 52.4097,
-        "min": 51.7268,
-        "max": 52.9311,
-        "stdev": 0.4931
+        "median": 53.2249,
+        "min": 53.1945,
+        "max": 53.4271,
+        "stdev": 0.1032
       },
       "overlapped": {
         "n": 3,
-        "median": 53.3371,
-        "min": 52.6711,
-        "max": 54.5636,
-        "stdev": 0.7838
+        "median": 49.1201,
+        "min": 48.631,
+        "max": 49.5482,
+        "stdev": 0.3747
       },
       "errors": null
     },
     "e150_6L->e75_4L": {
       "serial": {
         "n": 3,
-        "median": 52.7429,
-        "min": 52.5875,
-        "max": 53.8528,
-        "stdev": 0.5635
+        "median": 54.1317,
+        "min": 54.1297,
+        "max": 54.201,
+        "stdev": 0.0331
       },
       "overlapped": {
         "n": 3,
-        "median": 52.7973,
-        "min": 52.0025,
-        "max": 53.3466,
-        "stdev": 0.5518
+        "median": 50.0471,
+        "min": 49.9848,
+        "max": 50.4859,
+        "stdev": 0.223
       },
       "errors": null
     }
@@ -149,8 +149,10 @@
       }
     ],
     "tt_kmd_version": "1.33",
-    "ttnn_version": "v0.55.0",
-    "git_commit": "25a8617",
+    "ttnn_version": null,
+    "git_commit": "5130d33",
+    "git_dirty": true,
+    "git_diff_sha256": "964af6555b361e79",
     "kernel": "6.8.0-149-generic",
     "python": "3.10.12"
   }

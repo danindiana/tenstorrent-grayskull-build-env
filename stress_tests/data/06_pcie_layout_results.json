@@ -11,175 +11,175 @@
           "tensor_mb": 0.125,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 1.1806,
-            "min": 1.0765,
-            "max": 1.2377,
-            "stdev": 0.052
+            "median": 1.131,
+            "min": 0.9896,
+            "max": 1.1978,
+            "stdev": 0.0758
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 1.4929,
-            "min": 0.9063,
-            "max": 1.5442,
-            "stdev": 0.2092
+            "median": 1.4047,
+            "min": 0.1277,
+            "max": 1.4711,
+            "stdev": 0.4495
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.6463,
-            "min": 0.5655,
-            "max": 0.6804,
-            "stdev": 0.0367
+            "median": 0.6555,
+            "min": 0.5618,
+            "max": 0.6835,
+            "stdev": 0.0459
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 0.9797,
-            "min": 0.7993,
-            "max": 1.0085,
-            "stdev": 0.0666
+            "median": 0.9485,
+            "min": 0.839,
+            "max": 1.0253,
+            "stdev": 0.0703
           },
-          "batched_compute_ms": 0.0205,
-          "batched_compute_tflops": 1.635,
-          "xfer_over_compute_ratio": 15.1
+          "batched_compute_ms": 0.0202,
+          "batched_compute_tflops": 1.665,
+          "xfer_over_compute_ratio": 16.13
         },
         {
           "matrix_n": 512,
           "tensor_mb": 0.5,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 2.2134,
-            "min": 2.125,
-            "max": 2.3204,
-            "stdev": 0.0684
+            "median": 2.1796,
+            "min": 2.1045,
+            "max": 2.3073,
+            "stdev": 0.0766
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 3.9325,
-            "min": 3.7287,
-            "max": 4.1384,
-            "stdev": 0.1179
+            "median": 3.8085,
+            "min": 3.4543,
+            "max": 3.8614,
+            "stdev": 0.1336
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.752,
-            "min": 0.6312,
-            "max": 0.7804,
-            "stdev": 0.0524
+            "median": 0.7808,
+            "min": 0.7448,
+            "max": 0.7855,
+            "stdev": 0.0173
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 1.5574,
-            "min": 1.2008,
-            "max": 1.6159,
-            "stdev": 0.1473
+            "median": 1.5559,
+            "min": 1.4654,
+            "max": 1.5933,
+            "stdev": 0.0425
           },
-          "batched_compute_ms": 0.0598,
-          "batched_compute_tflops": 4.491,
-          "xfer_over_compute_ratio": 10.16
+          "batched_compute_ms": 0.0618,
+          "batched_compute_tflops": 4.347,
+          "xfer_over_compute_ratio": 10.02
         },
         {
           "matrix_n": 1024,
           "tensor_mb": 2.0,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 2.7191,
-            "min": 2.6164,
-            "max": 2.7483,
-            "stdev": 0.0414
+            "median": 2.6946,
+            "min": 2.6039,
+            "max": 2.7265,
+            "stdev": 0.0439
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 7.6438,
-            "min": 3.4537,
-            "max": 7.8815,
-            "stdev": 1.4693
+            "median": 7.7611,
+            "min": 3.6405,
+            "max": 7.9815,
+            "stdev": 1.4565
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.5874,
-            "min": 0.5686,
-            "max": 0.589,
-            "stdev": 0.0081
+            "median": 0.5892,
+            "min": 0.5878,
+            "max": 0.5911,
+            "stdev": 0.0011
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 0.8196,
-            "min": 0.7752,
-            "max": 0.8236,
-            "stdev": 0.0159
+            "median": 0.8166,
+            "min": 0.8056,
+            "max": 0.8185,
+            "stdev": 0.0041
           },
-          "batched_compute_ms": 0.1906,
-          "batched_compute_tflops": 11.27,
-          "xfer_over_compute_ratio": 9.53
+          "batched_compute_ms": 0.2002,
+          "batched_compute_tflops": 10.725,
+          "xfer_over_compute_ratio": 9.12
         },
         {
           "matrix_n": 2048,
           "tensor_mb": 8.0,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 2.7889,
-            "min": 2.7731,
-            "max": 2.8528,
-            "stdev": 0.0301
+            "median": 2.7833,
+            "min": 2.7636,
+            "max": 2.8427,
+            "stdev": 0.0307
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 5.608,
-            "min": 2.0508,
-            "max": 5.742,
-            "stdev": 1.248
+            "median": 5.6807,
+            "min": 2.2016,
+            "max": 5.7589,
+            "stdev": 1.2206
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.5602,
-            "min": 0.5408,
-            "max": 0.5738,
-            "stdev": 0.0106
+            "median": 0.5754,
+            "min": 0.5588,
+            "max": 0.5776,
+            "stdev": 0.0067
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 0.7386,
-            "min": 0.6547,
-            "max": 0.7704,
-            "stdev": 0.0355
+            "median": 0.7706,
+            "min": 0.7474,
+            "max": 0.7807,
+            "stdev": 0.0121
           },
-          "batched_compute_ms": 0.7616,
-          "batched_compute_tflops": 22.558,
-          "xfer_over_compute_ratio": 9.86
+          "batched_compute_ms": 0.8125,
+          "batched_compute_tflops": 21.144,
+          "xfer_over_compute_ratio": 9.24
         },
         {
           "matrix_n": 4096,
           "tensor_mb": 32.0,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 2.7861,
-            "min": 2.7757,
-            "max": 2.7988,
-            "stdev": 0.0086
+            "median": 2.7795,
+            "min": 2.7734,
+            "max": 2.7848,
+            "stdev": 0.0035
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 2.2203,
-            "min": 2.1825,
-            "max": 2.2355,
-            "stdev": 0.016
+            "median": 2.209,
+            "min": 2.1818,
+            "max": 2.2376,
+            "stdev": 0.0159
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.5273,
-            "min": 0.5237,
-            "max": 0.5421,
-            "stdev": 0.0071
+            "median": 0.5291,
+            "min": 0.4751,
+            "max": 0.5383,
+            "stdev": 0.0196
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 0.6286,
-            "min": 0.6108,
-            "max": 0.6423,
-            "stdev": 0.01
+            "median": 0.5936,
+            "min": 0.5751,
+            "max": 0.6029,
+            "stdev": 0.0103
           },
-          "batched_compute_ms": 3.4247,
-          "batched_compute_tflops": 40.132,
-          "xfer_over_compute_ratio": 11.45
+          "batched_compute_ms": 4.5098,
+          "batched_compute_tflops": 30.475,
+          "xfer_over_compute_ratio": 8.72
         }
       ]
     },
@@ -192,175 +192,175 @@
           "tensor_mb": 0.125,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.6297,
-            "min": 0.5991,
-            "max": 0.635,
-            "stdev": 0.0112
+            "median": 0.6272,
+            "min": 0.6114,
+            "max": 0.6332,
+            "stdev": 0.0066
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 1.1083,
-            "min": 1.0257,
-            "max": 1.1761,
-            "stdev": 0.0456
+            "median": 1.1084,
+            "min": 0.9988,
+            "max": 1.1501,
+            "stdev": 0.0475
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.4379,
-            "min": 0.2773,
-            "max": 0.4524,
-            "stdev": 0.0572
+            "median": 0.4447,
+            "min": 0.4387,
+            "max": 0.451,
+            "stdev": 0.0044
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 0.8151,
-            "min": 0.4958,
-            "max": 0.8474,
-            "stdev": 0.1183
+            "median": 0.7831,
+            "min": 0.7469,
+            "max": 0.811,
+            "stdev": 0.0204
           },
-          "batched_compute_ms": 0.0236,
-          "batched_compute_tflops": 1.423,
-          "xfer_over_compute_ratio": 22.67
+          "batched_compute_ms": 0.024,
+          "batched_compute_tflops": 1.399,
+          "xfer_over_compute_ratio": 22.36
         },
         {
           "matrix_n": 512,
           "tensor_mb": 0.5,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.8845,
-            "min": 0.8717,
-            "max": 0.9006,
-            "stdev": 0.0098
+            "median": 0.8909,
+            "min": 0.8517,
+            "max": 0.9002,
+            "stdev": 0.0152
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 2.3075,
-            "min": 2.1154,
-            "max": 2.3774,
-            "stdev": 0.0766
+            "median": 2.3458,
+            "min": 2.1497,
+            "max": 2.3953,
+            "stdev": 0.0744
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.5032,
-            "min": 0.4768,
-            "max": 0.5107,
-            "stdev": 0.011
+            "median": 0.5072,
+            "min": 0.5009,
+            "max": 0.515,
+            "stdev": 0.005
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 1.2054,
-            "min": 1.1937,
-            "max": 1.2186,
-            "stdev": 0.0072
+            "median": 1.1613,
+            "min": 1.1446,
+            "max": 1.1804,
+            "stdev": 0.011
           },
-          "batched_compute_ms": 0.0685,
-          "batched_compute_tflops": 3.921,
-          "xfer_over_compute_ratio": 20.64
+          "batched_compute_ms": 0.069,
+          "batched_compute_tflops": 3.892,
+          "xfer_over_compute_ratio": 20.31
         },
         {
           "matrix_n": 1024,
           "tensor_mb": 2.0,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.96,
-            "min": 0.9494,
-            "max": 0.9688,
-            "stdev": 0.0054
+            "median": 0.9548,
+            "min": 0.95,
+            "max": 0.9665,
+            "stdev": 0.0057
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 2.9377,
-            "min": 2.719,
-            "max": 3.0118,
-            "stdev": 0.091
+            "median": 2.9899,
+            "min": 2.8952,
+            "max": 3.0474,
+            "stdev": 0.0532
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.5141,
-            "min": 0.4959,
-            "max": 0.5219,
-            "stdev": 0.0082
+            "median": 0.5197,
+            "min": 0.4909,
+            "max": 0.5343,
+            "stdev": 0.0126
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 1.1121,
-            "min": 1.0974,
-            "max": 1.15,
-            "stdev": 0.0164
+            "median": 1.1722,
+            "min": 1.1075,
+            "max": 1.2247,
+            "stdev": 0.0389
           },
-          "batched_compute_ms": 0.2199,
-          "batched_compute_tflops": 9.765,
-          "xfer_over_compute_ratio": 23.11
+          "batched_compute_ms": 0.226,
+          "batched_compute_tflops": 9.504,
+          "xfer_over_compute_ratio": 22.55
         },
         {
           "matrix_n": 2048,
           "tensor_mb": 8.0,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.9741,
-            "min": 0.9693,
-            "max": 0.9877,
-            "stdev": 0.0061
+            "median": 0.9802,
+            "min": 0.9763,
+            "max": 0.9863,
+            "stdev": 0.0035
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 2.9639,
-            "min": 2.9125,
-            "max": 3.0364,
-            "stdev": 0.0409
+            "median": 3.0295,
+            "min": 3.0178,
+            "max": 3.0321,
+            "stdev": 0.0054
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.4134,
-            "min": 0.403,
-            "max": 0.4141,
-            "stdev": 0.0039
+            "median": 0.4132,
+            "min": 0.4063,
+            "max": 0.4175,
+            "stdev": 0.0038
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 0.6178,
-            "min": 0.6085,
-            "max": 0.6308,
-            "stdev": 0.0085
+            "median": 0.6805,
+            "min": 0.6654,
+            "max": 0.6851,
+            "stdev": 0.0068
           },
-          "batched_compute_ms": 0.991,
-          "batched_compute_tflops": 17.335,
-          "xfer_over_compute_ratio": 20.23
+          "batched_compute_ms": 1.2681,
+          "batched_compute_tflops": 13.548,
+          "xfer_over_compute_ratio": 15.68
         },
         {
           "matrix_n": 4096,
           "tensor_mb": 32.0,
           "ROW_MAJOR_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.9835,
-            "min": 0.975,
-            "max": 0.9852,
-            "stdev": 0.0035
+            "median": 0.9805,
+            "min": 0.9744,
+            "max": 0.9861,
+            "stdev": 0.0033
           },
           "ROW_MAJOR_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 1.6859,
-            "min": 1.6787,
-            "max": 1.7161,
-            "stdev": 0.014
+            "median": 1.7478,
+            "min": 1.7202,
+            "max": 1.7655,
+            "stdev": 0.0163
           },
           "TILE_bfloat16_h2d_gbps": {
             "n": 7,
-            "median": 0.3927,
-            "min": 0.3871,
-            "max": 0.3961,
-            "stdev": 0.0028
+            "median": 0.3924,
+            "min": 0.39,
+            "max": 0.395,
+            "stdev": 0.0018
           },
           "TILE_bfloat16_d2h_gbps": {
             "n": 7,
-            "median": 0.5492,
-            "min": 0.5456,
-            "max": 0.5528,
-            "stdev": 0.0025
+            "median": 0.5677,
+            "min": 0.543,
+            "max": 0.5731,
+            "stdev": 0.011
           },
-          "batched_compute_ms": 6.6902,
-          "batched_compute_tflops": 20.543,
-          "xfer_over_compute_ratio": 13.17
+          "batched_compute_ms": 9.4003,
+          "batched_compute_tflops": 14.621,
+          "xfer_over_compute_ratio": 9.32
         }
       ]
     }
@@ -389,8 +389,10 @@
       }
     ],
     "tt_kmd_version": "1.33",
-    "ttnn_version": "v0.55.0",
-    "git_commit": "25a8617",
+    "ttnn_version": null,
+    "git_commit": "5130d33",
+    "git_dirty": true,
+    "git_diff_sha256": "a9865c832cb761a5",
     "kernel": "6.8.0-149-generic",
     "python": "3.10.12"
   }

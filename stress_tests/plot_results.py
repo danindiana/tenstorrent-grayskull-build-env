@@ -710,7 +710,7 @@ def plot_09_overlapped_pipeline() -> None:
     ovl = [runs[k]["overlapped"].get("median", 0.0) for k in keys]
     idx2 = np.arange(len(keys))
     ax2.bar(idx2 - w / 2, ser, w, color=C_MUTED, label="Serial (non-overlapped)")
-    ax2.bar(idx2 + w / 2, ovl, w, color=C_GOOD, label="Overlapped (3-thread pipeline)")
+    ax2.bar(idx2 + w / 2, ovl, w, color=C_GOOD, label="Overlapped (2-thread, 1/device)")
     for i, (sv, ov) in enumerate(zip(ser, ovl)):
         if ov > 0 and sv > 0:
             ax2.text(i + w / 2, ov + 1.5, f"{ov:.1f}\n({ov/sv:.2f}×)", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=C_GOOD)
@@ -995,10 +995,11 @@ def plot_14_multiprocess_scaling() -> None:
         notes.append(f"{a + b:.2f} TF\n({sc:.1f}%)")
     elif s14.get("dual_e150", {}).get("n"):
         a = s14["dual_e150"]["median"]
-        cats.append("Multi-Process\n(Exp 14 UMD Lock)")
+        n0 = s14["dual_e150"]["n"]
+        cats.append("Multi-Process\n(Exp 14: e75 timeout)")
         v0.append(a)
         v1.append(0.0)
-        notes.append(f"{a:.2f} TF\n(e75 hung)")
+        notes.append(f"{a:.2f} TF (n={n0}/3)\n(e75 0/3 timeout)")
     if p08.exists():
         s08 = json.loads(p08.read_text()).get("summary", {})
         for key, lbl in [("lockstep_dual", "Lockstep 3:2\n(Exp 08)"), ("free_dual", "2 Python Threads\n(Exp 08 GIL)")]:

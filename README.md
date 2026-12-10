@@ -18,7 +18,7 @@
 [![TT-KMD](https://img.shields.io/badge/TT--KMD-1.33%20DKMS-6366F1?style=flat-square&logo=linux&logoColor=white)](02_hardware_and_firmware_inventory.md)
 [![OS](https://img.shields.io/badge/Ubuntu-22.04%20LTS%20%C2%B7%20Kernel%206.8-E95420?style=flat-square&logo=ubuntu&logoColor=white)](setup.sh)
 [![Silicon](https://img.shields.io/badge/Verified%20Hardware-e150%20%2B%20e75-0EA5E9?style=flat-square)](verify_hardware.py)
-[![Pytest](https://img.shields.io/badge/Harness%20Tests-48%2F48%20Passing-22C55E?style=flat-square&logo=pytest&logoColor=white)](stress_tests/15_test_harness_units.py)
+[![Pytest](https://img.shields.io/badge/Harness%20Tests-63%2F63%20Passing-22C55E?style=flat-square&logo=pytest&logoColor=white)](stress_tests/15_test_harness_units.py)
 [![Audits](https://img.shields.io/badge/Peer%20Audits-2%2F2%20Resolved%20(48%2F48)-A855F7?style=flat-square)](stress_tests/audit2.md)
 
 ---
@@ -52,7 +52,7 @@ Tenstorrent has formally reached End-of-Life (EOL) for the first-generation **Gr
 - A single reproducible [`setup.sh`](setup.sh) script that builds `tt-metal v0.55.0` + `ttnn` + C++ programming examples cleanly with `clang-17` / `libc++-17` / Ninja / `ccache`.
 - Automated recovery of the **authentic `SFPI v6.0.0` RISC-V toolchain (`0ede90d4`, GCC `12.2.0`)** from the archived `ttnn-0.55.0` wheel, paired with a CMake guard patch ([`patches/tt-metal-v0.55.0-sfpi-guard.patch`](patches/tt-metal-v0.55.0-sfpi-guard.patch)) for offline incremental rebuilds.
 - A portable environment loader ([`env.sh`](env.sh)) and dual-card smoke verifier ([`verify_hardware.py`](verify_hardware.py)).
-- A **15-experiment empirical characterization & stress-test suite** ([`stress_tests/`](stress_tests/README.md)) complete with a GIL-immune OS-process thermal watchdog, 14 publication-grade 180-DPI plots, raw JSON/CSV datasets, two full audit passes (48 findings resolved), and a **48/48 passing** hardware-free `pytest` regression suite.
+- A **15-experiment empirical characterization & stress-test suite** ([`stress_tests/`](stress_tests/README.md)) complete with a GIL-immune OS-process thermal watchdog, 14 publication-grade 180-DPI plots, raw JSON/CSV datasets, two full audit passes (48 findings resolved), and a **63/63 passing** hardware-free `pytest` regression suite (including per-script data-freshness guards across all 14 hardware scripts).
 
 ---
 
@@ -88,7 +88,7 @@ flowchart TD
     SFPI --> METAL
     METAL --> VENV
     VENV --> EXP
-    EXP -->|"Single-Process CreateDevices([0, 1])\nAsync Lockstep Dispatch (95.8%–97.9% Scaling)"| KMD
+    EXP -->|"Single-Process CreateDevices([0, 1])\nAsync Lockstep Dispatch (92.8%–96.4% Scaling)"| KMD
     KMD --> E150
     KMD --> E75
     HP --> KMD
@@ -200,7 +200,7 @@ tt-smi -r
 
 > [!TIP]
 > **Targeting Multiple Grayskull Cards in Python (`tt-metal v0.55.0`):**
-> `TT_VISIBLE_DEVICES` is ignored in `v0.55.0`, and calling `open_device(0)` followed by `open_device(1)` aborts with `std::out_of_range`. Always use **`ttnn.CreateDevices([0, 1])`** inside a single process and dispatch asynchronously to both cards (verified to deliver **95.8%–97.9%** dual-card scaling in Experiments `01`, `05`, and `08`):
+> `TT_VISIBLE_DEVICES` is ignored in `v0.55.0`, and calling `open_device(0)` followed by `open_device(1)` aborts with `std::out_of_range`. Always use **`ttnn.CreateDevices([0, 1])`** inside a single process and dispatch asynchronously to both cards (verified to deliver **92.8%–96.4%** dual-card scaling in Experiments `01` and `08`, and `36.96 TF/s` HiFi2 in Experiment `05`):
 >
 > ```python
 > import ttnn
@@ -244,27 +244,27 @@ The [`stress_tests/`](stress_tests/README.md) directory houses a comprehensive, 
 ### Safety, Telemetry & Audit Engineering
 - **Lock-Free Kernel Telemetry ([`telemetry.py`](stress_tests/telemetry.py)):** Polls Linux `hwmon` (`temp1_input`, `power1_input`, `curr1_input`, `in0_input`) and `tt_aiclk` directly via sysfs without colliding with `tt-metal` device locks.
 - **GIL-Immune OS-Process Watchdog (`ProcessTelemetryRecorder`):** Experiment 12 proved that in-process Python telemetry threads drop to **`0.0 Hz`** during blocking `ttnn` C++ calls (up to `3.80 s` guard blindness). `ProcessTelemetryRecorder` moves polling and an escalating **`SIGINT → SIGKILL`** watchdog into an independent OS process with a fail-closed **72.0 °C** soft limit and an always-on **75.0 °C** hard cutoff on unwatched cards.
-- **Two Full Peer-Review Audits Resolved:** Every finding in [`stress_tests/audit.md`](stress_tests/audit.md) (26 items) and [`stress_tests/audit2.md`](stress_tests/audit2.md) (22 items) has been implemented and locked down by [`15_test_harness_units.py`](stress_tests/15_test_harness_units.py) (**48/48 passing**, 0 failures, 0 xfails).
+- **Two Full Peer-Review Audits + Freshness Verification:** Every finding in [`stress_tests/audit.md`](stress_tests/audit.md) (26 items) and [`stress_tests/audit2.md`](stress_tests/audit2.md) (22 items) has been implemented, every modified script (`01`–`14`) has been re-run on live silicon, and all invariants — including per-script data freshness and non-degenerate Experiment 04 pattern hashes — are locked down by [`15_test_harness_units.py`](stress_tests/15_test_harness_units.py) (**63/63 passing**, 0 failures, 0 xfails).
 
 ### Complete 15-Experiment Catalog
 
 | # | Experiment / Suite | Key Measured Result | Plot |
 |---|---|---|---|
-| **01** | [`01_sustained_thermal_stress.py`](stress_tests/01_sustained_thermal_stress.py) | `e150` `20.89 TF/s` (`109.5 W`, `1202 MHz`, `46.0 °C`); `e75` `13.74 TF/s` (TDP-capped `56.1 W`, `668 MHz`, `60.8 °C`); **3:2 lockstep dual `33.16 TF/s` (`95.8%` scaling)** | [`01_thermal_power_throughput_timeline.png`](stress_tests/plots/01_thermal_power_throughput_timeline.png) |
-| **02** | [`02_pcie_roofline_asymmetry.py`](stress_tests/02_pcie_roofline_asymmetry.py) | Single-GEMM workloads remain transfer-bound (`9.5–23.1×`) up to `N=4096`; batching exposes peak silicon compute | [`02_pcie_roofline_asymmetry.png`](stress_tests/plots/02_pcie_roofline_asymmetry.png) |
+| **01** | [`01_sustained_thermal_stress.py`](stress_tests/01_sustained_thermal_stress.py) | `e150` `20.81 TF/s` (`110.1 W`, `1202 MHz`, `46.9 °C`); `e75` `13.35 TF/s` (TDP-capped `56.2 W`, `635 MHz`, `66.1 °C`); **3:2 lockstep dual `31.72 TF/s` (`92.8%` scaling)** | [`01_thermal_power_throughput_timeline.png`](stress_tests/plots/01_thermal_power_throughput_timeline.png) |
+| **02** | [`02_pcie_roofline_asymmetry.py`](stress_tests/02_pcie_roofline_asymmetry.py) | Single-GEMM workloads remain transfer-bound (`8.7–22.6×`) up to `N=4096`; batching exposes peak silicon compute | [`02_pcie_roofline_asymmetry.png`](stress_tests/plots/02_pcie_roofline_asymmetry.png) |
 | **03** | [`03_precision_fidelity_pareto.py`](stress_tests/03_precision_fidelity_pareto.py) | Precision × fidelity Pareto across `bf16` / `bf8_b` / `bf4_b` and `HiFi4` / `HiFi2` / `LoFi` | [`03_precision_fidelity_pareto.png`](stress_tests/plots/03_precision_fidelity_pareto.png) |
-| **04** | [`04_thermal_sdc_determinism.py`](stress_tests/04_thermal_sdc_determinism.py) | 45 s heater + FPU/SFPU transcendental MLP chain: **0 bit mismatches, 0 NaN/Inf**, bit-identical SHA-256 hashes across `e150` & `e75` | [`04_thermal_sdc_determinism.png`](stress_tests/plots/04_thermal_sdc_determinism.png) |
-| **05** | [`05_dual_card_heterogeneous_pipeline.py`](stress_tests/05_dual_card_heterogeneous_pipeline.py) | Optimal asymmetric DP split `6:4` achieves **`36.67 TF/s`** (**+8.9%** over naive `5:5` `33.66 TF/s`, stdev `0.07–0.23`) | [`05_dual_card_pipeline_coupling.png`](stress_tests/plots/05_dual_card_pipeline_coupling.png) |
-| **06** | [`06_pcie_layout_isolation.py`](stress_tests/06_pcie_layout_isolation.py) | `ROW_MAJOR` removes host CPU tilization, boosting `e150` H2D **5.0×** (`2.79 GB/s`) & D2H **9.3×** (`7.64 GB/s`), exposing **2.8×** Gen4 ×16 vs Gen3 ×4 gap | [`06_pcie_layout_isolation.png`](stress_tests/plots/06_pcie_layout_isolation.png) |
+| **04** | [`04_thermal_sdc_determinism.py`](stress_tests/04_thermal_sdc_determinism.py) | 3 distinct non-degenerate patterns + 5,570 checkpoints (`e150` + `e75`): **0 bit mismatches, 0 NaN/Inf**, bit-identical SHA-256 across both SKUs | [`04_thermal_sdc_determinism.png`](stress_tests/plots/04_thermal_sdc_determinism.png) |
+| **05** | [`05_dual_card_heterogeneous_pipeline.py`](stress_tests/05_dual_card_heterogeneous_pipeline.py) | Optimal asymmetric DP split `6:4` achieves **`36.96 TF/s`** (**+7.6%** over naive `5:5` `34.35 TF/s`, stdev `0.04–0.32`) | [`05_dual_card_pipeline_coupling.png`](stress_tests/plots/05_dual_card_pipeline_coupling.png) |
+| **06** | [`06_pcie_layout_isolation.py`](stress_tests/06_pcie_layout_isolation.py) | `ROW_MAJOR` removes host CPU tilization, boosting `e150` H2D **4.8–5.2×** (`2.78 GB/s`) & D2H **9.5×** (`7.76 GB/s`), exposing **2.8×** Gen4 ×16 vs Gen3 ×4 gap | [`06_pcie_layout_isolation.png`](stress_tests/plots/06_pcie_layout_isolation.png) |
 | **07** | [`07_accuracy_confound_isolation.py`](stress_tests/07_accuracy_confound_isolation.py) | True FP32 ref (`N=1024, 2048`): `bf4_b` **output** causes `86%` error (`PCC ~0.41`), while `bf4_b` inputs + `bf16` output incur `10–17%`; `HiFi2` beats `HiFi4` | [`07_accuracy_confound_isolation.png`](stress_tests/plots/07_accuracy_confound_isolation.png) |
-| **08** | [`08_free_running_dual_scaling.py`](stress_tests/08_free_running_dual_scaling.py) | Single-thread `3:2` async lockstep hits **`33.77 TF/s` (`97.9%` scaling)** vs. 2 Python threads GIL-serialized to **`18.28 TF/s` (`53.0%`)** | [`08_free_running_dual_scaling.png`](stress_tests/plots/08_free_running_dual_scaling.png) |
-| **09** | [`09_overlapped_pipeline.py`](stress_tests/09_overlapped_pipeline.py) | Clean resident compute (`2.34–2.38 ms`) dwarfed by host I/O; 3-thread pipelining delivers **1.00× (zero speedup)** under the GIL | [`09_overlapped_pipeline.png`](stress_tests/plots/09_overlapped_pipeline.png) |
-| **10** | [`10_idle_floor_and_marginal_efficiency.py`](stress_tests/10_idle_floor_and_marginal_efficiency.py) | 3-state idle floor (`16→44→52 W` on `e150`; `20→29→38.5 W` on `e75`); `bf4_b/LoFi` hits `39.57 TF/s` (`1.199` marg. TF/W) & `32.90 TF/s` (`1.296` marg. TF/W) | [`10_idle_floor_and_marginal_efficiency.png`](stress_tests/plots/10_idle_floor_and_marginal_efficiency.png) |
+| **08** | [`08_free_running_dual_scaling.py`](stress_tests/08_free_running_dual_scaling.py) | Single-thread `3:2` async lockstep hits **`32.88 TF/s` (`96.4%` scaling)** vs. 2 Python threads GIL-serialized to **`18.09 TF/s` (`53.0%`)** | [`08_free_running_dual_scaling.png`](stress_tests/plots/08_free_running_dual_scaling.png) |
+| **09** | [`09_overlapped_pipeline.py`](stress_tests/09_overlapped_pipeline.py) | Clean resident compute (`2.35–2.37 ms`) dwarfed by host I/O; 2-thread (1/device) pipelining runs at **0.90–0.92×** serial under the GIL | [`09_overlapped_pipeline.png`](stress_tests/plots/09_overlapped_pipeline.png) |
+| **10** | [`10_idle_floor_and_marginal_efficiency.py`](stress_tests/10_idle_floor_and_marginal_efficiency.py) | 3-state idle floor (`16→44→52 W` on `e150`; `20→29→39.5 W` on `e75`); `bf4_b/LoFi` hits `39.38 TF/s` (`1.200` marg. TF/W) & `32.84 TF/s` (`1.259` marg. TF/W) | [`10_idle_floor_and_marginal_efficiency.png`](stress_tests/plots/10_idle_floor_and_marginal_efficiency.png) |
 | **11** | [`11_gemm_timing_validation.py`](stress_tests/11_gemm_timing_validation.py) | Validates `>30–41 TF/s` as **100% real silicon compute**: `R² = 0.99999–1.00000`, `PCC >= 0.9983`, strict dependent chains match within `0.5%` (`33.44` / `41.43 TF/s`) | [`11_gemm_timing_validation.png`](stress_tests/plots/11_gemm_timing_validation.png) |
 | **12** | [`12_telemetry_gil_starvation.py`](stress_tests/12_telemetry_gil_starvation.py) | Quantifies Python-thread sampler starvation (`4.0 Hz` idle → `0.0 Hz` during blocking C++ ops; `3.80 s` guard blindness) | [`12_telemetry_gil_starvation.png`](stress_tests/plots/12_telemetry_gil_starvation.png) |
-| **13** | [`13_idle_floor_hysteresis.py`](stress_tests/13_idle_floor_hysteresis.py) | Smoking-gun proof of **`state_change_offset`**: `+7.00 W` (`45→52 W`) across 4 matched 1 °C bins (`35–38 °C`) at identical `0.86 V` & `1202 MHz` (`R² = 0.0076`) | [`13_idle_floor_hysteresis.png`](stress_tests/plots/13_idle_floor_hysteresis.png) |
-| **14** | [`14_multiprocess_dual_scaling.py`](stress_tests/14_multiprocess_dual_scaling.py) | Solo child processes pass (`21.12` / `14.13 TF/s`), but concurrent 2-process runs **hang `e75` in 3/3 trials** due to UMD process-level device locking | [`14_multiprocess_dual_scaling.png`](stress_tests/plots/14_multiprocess_dual_scaling.png) |
-| **15** | [`15_test_harness_units.py`](stress_tests/15_test_harness_units.py) | Hardware-free `pytest` regression suite locking down telemetry safety, schema integrity, provenance, and plot rendering: **48/48 passing** | *(CPU unit suite)* |
+| **13** | [`13_idle_floor_hysteresis.py`](stress_tests/13_idle_floor_hysteresis.py) | **`e150` settled (`state_change_offset`):** `+7.00 W` (`45→52 W`) across 4 matched 1 °C bins (`35–38 °C`, `0.86 V`, `1202 MHz`, `R² = 0.0076`). **`e75` unresolved:** no temp overlap (`R² = 0.70`, `1.29 W/°C`) | [`13_idle_floor_hysteresis.png`](stress_tests/plots/13_idle_floor_hysteresis.png) |
+| **14** | [`14_multiprocess_dual_scaling.py`](stress_tests/14_multiprocess_dual_scaling.py) | Solo child processes pass (`21.12` / `14.13 TF/s`); in 3 dual trials, **`e75` timed out in 3/3** (`no_result_timeout`) while **`e150` completed in 2/3** (`21.10 TF/s`, 1 `BrokenBarrierError`) | [`14_multiprocess_dual_scaling.png`](stress_tests/plots/14_multiprocess_dual_scaling.png) |
+| **15** | [`15_test_harness_units.py`](stress_tests/15_test_harness_units.py) | Hardware-free `pytest` regression suite locking down telemetry safety, per-script data freshness, Exp-04 pattern distinctness, provenance, and plotting: **63/63 passing** | *(CPU unit suite)* |
 
 ### Selected Highlight Plots
 
@@ -282,7 +282,7 @@ The [`stress_tests/`](stress_tests/README.md) directory houses a comprehensive, 
 source env.sh
 cd stress_tests
 
-# 1. Fast CPU-only harness regression check (48 tests, ~4 seconds, touches no silicon)
+# 1. Fast CPU-only harness regression check (63 tests, ~4 seconds, touches no silicon)
 python3 -m pytest 15_test_harness_units.py -v
 
 # 2. Full hardware suite (01–14) + regenerate all 14 plots + timestamped run log
@@ -293,15 +293,15 @@ python3 -m pytest 15_test_harness_units.py -v
 
 ## Six Core Empirical Findings
 
-1. **Unthrottled `e150` vs. Power-Capped `e75`:** Under sustained `2048×2048` `bf16` `HiFi4` GEMMs, the `e150` holds `1202 MHz` effortlessly at `~110 W` (`46 °C` peak), whereas every sustained `e75` workload hits its `56 W` TDP wall (`~665 MHz` avg AICLK, `67 °C` peak).
+1. **Unthrottled `e150` vs. Power-Capped `e75`:** Under sustained `2048×2048` `bf16` `HiFi4` GEMMs, the `e150` holds `1202 MHz` effortlessly at `~110 W` (`46.9 °C` peak), whereas every sustained `e75` workload hits its `56 W` TDP wall (`621–635 MHz` avg AICLK, `69.4 °C` peak).
 2. **`33.44–41.43 TF/s` Large-N `e150` Compute is 100% Real:** Linear scaling over `k = 4, 8, 16, 32` GEMMs (`R² = 0.99999–1.00000`), verified FP32 output accuracy (`PCC >= 0.9983`), and strict data-dependent chains (`c_{i+1} = c_i @ b`) eliminate any possibility of async elision or timing artifacts.
-3. **Host Tilization Masks PCIe Bandwidth:** Default `TILE_LAYOUT` transfers are CPU-bound at `0.56–0.82 GB/s`. Switching to `ROW_MAJOR` boosts `e150` H2D **5.0×** (`2.79 GB/s`) and D2H **9.3×** (`7.64 GB/s`), revealing the true **2.8×** `Gen4 ×16` vs. `Gen3 ×4` hardware slot gap.
+3. **Host Tilization Masks PCIe Bandwidth:** Default `TILE_LAYOUT` transfers are CPU-bound at `0.53–0.82 GB/s`. Switching to `ROW_MAJOR` boosts `e150` H2D **4.8–5.2×** (`2.78 GB/s`) and D2H **9.5×** (`7.76 GB/s`), revealing the true **2.8×** `Gen4 ×16` vs. `Gen3 ×4` hardware slot gap.
 4. **Never Store GEMM Outputs in `bfloat4_b`:** `bfloat4_b` **inputs** paired with `bfloat16` **outputs** incur only `10–17%` relative L2 error (`~3%` vs. quantized inputs), while `bfloat4_b` **outputs** blow up error to `86%` (`PCC ~0.41`). On `v0.55.0`, `HiFi2` also consistently beats `HiFi4` on `bf16` in/out GEMMs.
-5. **Post-Stress Idle Elevation is Firmware State, Not Leakage:** Across four matched 1 °C bins (`35–38 °C`, identical `0.86 V` and `1202 MHz`), `e150` idle jumps from `45.0 W` pre-stress to `52.0 W` post-stress (`+7.00 W` flat offset, thermal leakage `R² = 0.0076`) until `CloseDevices()` resets the card.
-6. **Dual-Card Architecture Rule for `tt-metal v0.55.0`:**
-   - **2 OS processes:** Hangs Device 1 (UMD opens/locks all PCIe cards per process).
-   - **2 Python threads (1 process):** Safe, but GIL-serialized to **`53.0%`** scaling.
-   - **1 process + `CreateDevices([0, 1])` + async lockstep:** **`95.8%–97.9%`** true dual-card scaling (`33.77 TF/s` `HiFi4`, `36.67 TF/s` `HiFi2` at optimal `6:4` split).
+5. **Post-Stress Idle Offset Proven on `e150` (Unresolved on `e75`):** Across four matched 1 °C bins (`35–38 °C`, identical `0.86 V` and `1202 MHz`), `e150` idle jumps from `45.0 W` pre-stress to `52.0 W` post-stress (`+7.00 W` flat offset, thermal leakage `R² = 0.0076`) while the device remains open (whether `CloseDevices()` resets it was not tested in Exp 13). On `e75`, pre- and post-stress temperatures did not overlap (`R² = 0.70`, `1.29 W/°C`), so thermal leakage cannot be ruled out there.
+6. **Dual-Card Architecture Verdict on `tt-metal v0.55.0`:**
+   - **2 OS processes (`Exp 14`):** `e75` timed out (`no_result_timeout`) in 3/3 dual trials (`dual_e150 n=2`, 1 `BrokenBarrierError`); UMD/driver contention is a plausible hypothesis, not directly traced.
+   - **2 Python threads in 1 process (`Exp 08`, `09`):** Safe, but GIL-serialized to **`53.0%`** scaling (`18.09 TF/s`) and `0.90–0.92×` pipeline throughput.
+   - **1 process + `CreateDevices([0, 1])` + async lockstep (`Exp 01`, `05`, `08`):** **`92.8%–96.4%`** dual-card scaling (`31.72–32.88 TF/s` `HiFi4`, `36.96 TF/s` `HiFi2` at optimal `6:4` split).
 
 ---
 
@@ -323,7 +323,7 @@ python3 -m pytest 15_test_harness_units.py -v
 ```text
 tenstorrent-grayskull-build-env/
 ├── README.md                                 # This guide
-├── VERSION                                   # Release candidate version (1.0.0-rc.1)
+├── VERSION                                   # Release candidate version (1.0.0-rc.2)
 ├── CHANGELOG.md                              # Full release notes & history
 ├── assets/
 │   └── logo.png                              # Repository hero banner
@@ -345,7 +345,7 @@ tenstorrent-grayskull-build-env/
     ├── audit.md                              # Peer-review Audit 1 (26/26 resolved)
     ├── audit2.md                             # Peer-review Audit 2 (22/22 resolved)
     ├── 01_*.py .. 14_*.py                    # 14 live hardware experiments
-    ├── 15_test_harness_units.py              # 48-test hardware-free pytest suite (48/48 pass)
+    ├── 15_test_harness_units.py              # 63-test hardware-free pytest suite (63/63 pass)
     ├── data/                                 # Raw JSON & CSV telemetry/benchmark datasets
     └── plots/                                # 14 rendered 180-DPI PNG plots (01–14)
 ```
@@ -356,4 +356,4 @@ tenstorrent-grayskull-build-env/
 
 ## Release Status
 
-- **Current Version:** [`v1.0.0-rc.1`](VERSION) — see [`CHANGELOG.md`](CHANGELOG.md) and [GitHub Releases](https://github.com/danindiana/tenstorrent-grayskull-build-env/releases) for full release candidate notes.
+- **Current Version:** [`v1.0.0-rc.2`](VERSION) — see [`CHANGELOG.md`](CHANGELOG.md) and [GitHub Releases](https://github.com/danindiana/tenstorrent-grayskull-build-env/releases) for full release candidate notes.

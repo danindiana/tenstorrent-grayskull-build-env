@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.0.0-rc.2] — 2026-12-10
+
+Data-freshness, hardware re-validation, and claim-accuracy pass addressing all post-`v1.0.0-rc.1` review findings.
+
+### Changed
+- **Full Hardware Re-Run of All 9 Post-`audit2.md` Modified Scripts (`01`–`06`, `08`–`10`):**
+  - Every committed dataset (`01`–`14`) is now strictly newer than or generated with its script's latest code commit.
+  - **Experiment 04:** Re-run with non-degenerate `gaussian`, `checkerboard`, and `walking_exponents` patterns (`output_max_abs > 0`, pairwise-distinct SHA-256 digests identical across both SKUs; 5,570 checkpoints, 0 bit mismatches, 0 NaN/Inf).
+  - **Experiments 05, 08, 09, 10:** Re-run with single-RNG repeat permutation and Experiment 09's single-thread-per-device host handoff (`6:4` DP split `36.96 TF/s` vs `5:5` `34.35 TF/s` `+7.6%`; `3:2` lockstep `32.88 TF/s` `96.4%` vs 2 threads `18.09 TF/s` `53.0%`; 2-thread overlapped pipeline `0.90–0.92×` serial).
+  - **Experiments 01, 02, 03, 06:** Re-run on current code with regenerated plots `01`–`14`.
+- **Stronger Harness Regression Tests (`15_test_harness_units.py` — 63/63 passing):**
+  - Added `test_committed_data_not_older_than_script` parametrized over all 14 scripts (`01`–`14`) comparing each dataset's effective timestamp against its script's last commit.
+  - Added `test_committed_04_patterns_are_nondegenerate` asserting non-zero outputs and pairwise-distinct, cross-card-matching SHA-256 hashes.
+- **Calibrated Claims in `README.md`, `stress_tests/README.md`, and `plot_results.py`:**
+  - **Experiment 13:** Clearly separated settled `e150` `+7.00 W` matched-temperature offset (`state_change_offset`) from unresolved `e75` (`no_temperature_overlap_cannot_separate`, `R² = 0.70` at `1.29 W/°C`), and removed the untested "until `CloseDevices()`" persistence claim.
+  - **Experiment 14:** Reported exact trial counts (`dual_e75 n=0` `no_result_timeout` in 3/3 trials; `dual_e150 n=2` median `21.10 TF/s` + 1 `BrokenBarrierError`) and framed UMD/driver locking as an untested hypothesis rather than an observed fact.
+  - Updated Plot 09 (`Overlapped (2-thread, 1/device)`) and Plot 14 (`Multi-Process (Exp 14: e75 timeout)`, `n=2/3`) labels to match exact code and data.
+
+---
+
 ## [1.0.0-rc.1] — 2026-12-10
 
 First release candidate providing a complete, reproducible legacy source-build environment and empirically audited 15-experiment characterization suite for end-of-life **Tenstorrent Grayskull (`e150` + `e75`)** PCIe accelerators on Ubuntu 22.04 LTS.

@@ -7,18 +7,15 @@ device objects, and CPU torch. Run with the tt-metal venv, which has pytest, tor
     ../repos/tt-metal/python_env/bin/python -m pytest 15_test_harness_units.py -v
 
 Two kinds of test:
-  * plain tests       - behaviour that is correct today and must stay correct (audit-1 fixes).
-  * xfail(strict=True) - KNOWN OPEN BUGS from audit2.md. They report XFAIL now; once a bug is
-                         fixed the test XPASSes, which strict mode turns into a failure,
-                         reminding you to delete the marker so it becomes a normal regression test.
-
-NOT RUN YET.
+  * plain tests       - behaviour that must stay correct (audit-1, audit-2, and data-freshness guards).
+  * xfail(strict=True) - reserved for known open bugs (currently none; all audit2.md bugs are fixed).
 """
 
 from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -313,11 +310,77 @@ def test_sha256_is_bit_sensitive(monkeypatch):
 
 
 # ----------------------------------------------------------------------------- data / plots
+SCRIPT_TO_DATA = [
+    ("01_sustained_thermal_stress.py", "01_thermal_stress_summary.json"),
+    ("02_pcie_roofline_asymmetry.py", "02_pcie_roofline_results.json"),
+    ("03_precision_fidelity_pareto.py", "03_precision_pareto_results.json"),
+    ("04_thermal_sdc_determinism.py", "04_sdc_determinism_results.json"),
+    ("05_dual_card_heterogeneous_pipeline.py", "05_dual_pipeline_results.json"),
+    ("06_pcie_layout_isolation.py", "06_pcie_layout_results.json"),
+    ("07_accuracy_confound_isolation.py", "07_accuracy_isolation_results.json"),
+    ("08_free_running_dual_scaling.py", "08_free_running_scaling_results.json"),
+    ("09_overlapped_pipeline.py", "09_overlapped_pipeline_results.json"),
+    ("10_idle_floor_and_marginal_efficiency.py", "10_marginal_efficiency_results.json"),
+    ("11_gemm_timing_validation.py", "11_gemm_timing_validation_results.json"),
+    ("12_telemetry_gil_starvation.py", "12_telemetry_starvation_results.json"),
+    ("13_idle_floor_hysteresis.py", "13_idle_floor_hysteresis_results.json"),
+    ("14_multiprocess_dual_scaling.py", "14_multiprocess_scaling_results.json"),
+]
+
 CURRENT_SCHEMA = {
-    "03_precision_pareto_results.json": lambda d: "environment" in d and "tflops_stats" in d["cards"][0]["entries"][0],
+    "03_precision_pareto_results.json": lambda d: "environment" in d and "tflops_stats" in d["cards"][0]["entries"][0] and "max_window_mean_temp_c" in d["cards"][0]["entries"][0],
     "04_sdc_determinism_results.json": lambda d: "environment" in d and "pattern_checks" in d["cards"][0],
     "05_dual_pipeline_results.json": lambda d: "environment" in d and "stage1_compute_ms" in d["pipelines"][0],
 }
+
+
+def _effective_timestamp(path: Path) -> float:
+    """Return file mtime if modified/untracked in git, else its last git commit unix timestamp."""
+    status = subprocess.run(
+        ["git", "-C", str(HERE.parent), "status", "--porcelain", "--", str(path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    if status:
+        return path.stat().st_mtime
+    out = subprocess.run(
+        ["git", "-C", str(HERE.parent), "log", "-1", "--format=%ct", "--", str(path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    assert out, f"No git history found for {path}"
+    return float(out)
+
+
+@pytest.mark.parametrize("script,data_fname", SCRIPT_TO_DATA)
+def test_committed_data_not_older_than_script(script, data_fname):
+    """Ensure every experiment's dataset was produced by (or after) its script's latest code commit."""
+    script_ts = _effective_timestamp(HERE / script)
+    data_ts = _effective_timestamp(HERE / "data" / data_fname)
+    assert data_ts >= script_ts, (
+        f"Stale data: {data_fname} (ts={data_ts:.0f}) predates latest commit of {script} (ts={script_ts:.0f})"
+    )
+
+
+def test_committed_04_patterns_are_nondegenerate():
+    """Verify Experiment 04 committed data uses non-degenerate patterns with pairwise distinct hashes."""
+    d = json.loads((HERE / "data" / "04_sdc_determinism_results.json").read_text())
+    expected_patterns = {"gaussian", "checkerboard", "walking_exponents"}
+    per_card_hashes = []
+    for card in d["cards"]:
+        checks = card["pattern_checks"]
+        assert set(checks.keys()) == expected_patterns
+        hashes = []
+        for pname, info in checks.items():
+            assert info["output_max_abs"] > 0, f"{card['card_type']} pattern {pname} collapsed to zero"
+            assert info["nan_or_inf"] is False
+            hashes.append(info["sha256_prefix"])
+        assert len(set(hashes)) == len(hashes), f"Duplicate pattern SHA-256 hashes on {card['card_type']}: {checks}"
+        per_card_hashes.append({k: v["sha256_prefix"] for k, v in checks.items()})
+    if len(per_card_hashes) >= 2:
+        assert per_card_hashes[0] == per_card_hashes[1], "Cross-card pattern hashes diverged"
 
 
 @pytest.mark.parametrize("fname", ["01_thermal_stress_summary.json", "02_pcie_roofline_results.json"])
