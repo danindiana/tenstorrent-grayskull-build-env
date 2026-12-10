@@ -155,7 +155,8 @@ def run_dp_splits(dev0, dev1, batch_m: int, hidden_k: int, recorder) -> List[Dic
         ("dp_proportional_6_4", 6, 4),
         ("dp_skewed_7_3", 7, 3),
     ]
-    plan = [s for _ in range(DP_REPEATS) for s in random.Random(505).sample(splits, len(splits))]
+    rng = random.Random(505)
+    plan = [s for _ in range(DP_REPEATS) for s in rng.sample(splits, len(splits))]
     acc: Dict[str, List[float]] = {name: [] for name, _, _ in splits}
 
     try:
@@ -219,17 +220,17 @@ def main() -> int:
 
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        dev0, dev1 = devs[0], devs[1]
-        dev0.enable_program_cache()
-        dev1.enable_program_cache()
         try:
+            verify_device_mapping(devs)
+            dev0, dev1 = devs[0], devs[1]
+            dev0.enable_program_cache()
+            dev1.enable_program_cache()
             pipelines.append(run_serial_two_stage(dev0, dev1, 6, 4, 1024, 1536, 20, "serial_e150_6L_to_e75_4L", recorder))
             pipelines.append(run_serial_two_stage(dev1, dev0, 6, 4, 1024, 1536, 20, "serial_e75_6L_to_e150_4L", recorder))
             dps = run_dp_splits(dev0, dev1, 2048, 2048, recorder)
-        except ThermalAbort as e:
-            aborted = str(e)
-            print("THERMAL ABORT:", e)
+        except (ThermalAbort, KeyboardInterrupt) as e:
+            aborted = f"{type(e).__name__}: {e}"
+            print("ABORT:", aborted)
         finally:
             ttnn.CloseDevices(devs)
     finally:

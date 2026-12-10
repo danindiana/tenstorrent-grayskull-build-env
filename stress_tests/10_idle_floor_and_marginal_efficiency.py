@@ -35,7 +35,7 @@ from stress_common import ThermalAbort, check_guard, make_recorder, save_json, s
 N = 2048
 FLOPS = 2.0 * N**3
 WARM_S, WINDOW_S, REPEATS = 3.0, 10.0, 3
-START_TEMP_C = {0: 40.0, 1: 58.0}  # e150 runs cool; the e75 idles near 60 C, so use a reachable target
+START_TEMP_C = {0: 42.0, 1: 62.0}  # reachable post-stress equilibria per card (audit2 #10)
 CONFIGS = [
     ("bfloat16", ttnn.bfloat16, "HiFi4", ttnn.MathFidelity.HiFi4),
     ("bfloat16", ttnn.bfloat16, "LoFi", ttnn.MathFidelity.LoFi),
@@ -96,31 +96,38 @@ def main() -> int:
     try:
         out["idle_a_before_open"] = idle_window(rec, 10.0, "t10_idle_before_open")
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        devs[0].enable_program_cache()
-        devs[1].enable_program_cache()
         try:
+            verify_device_mapping(devs)
+            devs[0].enable_program_cache()
+            devs[1].enable_program_cache()
             out["idle_b_after_open"] = idle_window(rec, 30.0, "t10_idle_after_open")
             print("  idle floors (before open / after open):", out["idle_a_before_open"], out["idle_b_after_open"])
 
-            results: Dict[str, Dict[str, Dict[str, List[Dict[str, float]]]]] = {"0": {}, "1": {}}
+            results: Dict[str, Dict[str, Dict[str, List[Dict[str, Optional[float]]]]]] = {"0": {}, "1": {}}
             for dev_idx, label in ((0, "e150"), (1, "e75")):
                 rec.set_watch_devices([dev_idx])
-                plan = [c for _ in range(REPEATS) for c in random.Random(7 + dev_idx).sample(CONFIGS, len(CONFIGS))]
+                rng = random.Random(7 + dev_idx)
+                plan = [c for _ in range(REPEATS) for c in rng.sample(CONFIGS, len(CONFIGS))]
                 floor = out["idle_b_after_open"][str(dev_idx)]["power_w"] or 0.0
                 for dt_name, dt, fid_name, fid in plan:
                     check_guard(rec)
                     key = f"{dt_name}/{fid_name}"
                     rec.set_phase(f"t10_{label}_{dt_name}_{fid_name}")
-                    wait_until_below(rec, START_TEMP_C[dev_idx], timeout_s=150, device_id=dev_idx)
+                    _, reached = wait_until_below(rec, START_TEMP_C[dev_idx], timeout_s=90, device_id=dev_idx)
                     m = measure_config(devs[dev_idx], dev_idx, rec, dt_name, dt, fid_name, fid)
-                    m["marginal_power_w"] = (m["power_w"] or 0.0) - floor
-                    m["tflops_per_ghz"] = m["tflops"] / (m["aiclk_mhz"] / 1000.0) if m["aiclk_mhz"] else 0.0
-                    m["tflops_per_board_w"] = m["tflops"] / m["power_w"] if m["power_w"] else 0.0
-                    m["tflops_per_marginal_w"] = m["tflops"] / m["marginal_power_w"] if m["marginal_power_w"] > 1 else 0.0
+                    pw = m.get("power_w")
+                    clk = m.get("aiclk_mhz")
+                    tc = m.get("temp_c")
+                    marg = (pw - floor) if pw is not None else None
+                    m["marginal_power_w"] = marg
+                    m["tflops_per_ghz"] = (m["tflops"] / (clk / 1000.0)) if clk else None
+                    m["tflops_per_board_w"] = (m["tflops"] / pw) if pw else None
+                    m["tflops_per_marginal_w"] = (m["tflops"] / marg) if (marg is not None and marg > 1.0) else None
+                    m["cool_reached"] = reached
                     results[str(dev_idx)].setdefault(key, {"runs": []})["runs"].append(m)  # type: ignore[arg-type]
-                    print(f"  [{label}] {key:18s} {m['tflops']:6.2f} TF | {m['power_w']:.1f} W | {m['aiclk_mhz']:.0f} MHz | "
-                          f"{m['tflops_per_ghz']:.1f} TF/GHz | marg {m['marginal_power_w']:.1f} W | {m['temp_c']:.1f} C")
+                    fmt = lambda v, spec=".1f": format(v, spec) if v is not None else "N/A"
+                    print(f"  [{label}] {key:18s} {m['tflops']:6.2f} TF | {fmt(pw)} W | {fmt(clk, '.0f')} MHz | "
+                          f"{fmt(m['tflops_per_ghz'])} TF/GHz | marg {fmt(marg)} W | {fmt(tc)} C")
             rec.set_watch_devices(None)
             summary: Dict[str, Dict[str, Dict[str, object]]] = {}
             for dk, cfgs in results.items():

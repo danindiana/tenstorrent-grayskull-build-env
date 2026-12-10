@@ -1,0 +1,475 @@
+{
+  "experiment": "11_gemm_timing_validation",
+  "aborted": null,
+  "cards": [
+    {
+      "device_id": 0,
+      "card_type": "e150",
+      "points": [
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 2048,
+          "output_pcc_vs_fp32": 0.999303,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.003263,
+            "8": 0.006513,
+            "16": 0.012945,
+            "32": 0.025875
+          },
+          "readback_times_s": {
+            "4": 0.009658,
+            "8": 0.012777,
+            "16": 0.019141,
+            "32": 0.032273
+          },
+          "linear_fit_slope_ms": 0.8073,
+          "linear_fit_intercept_ms": 0.0401,
+          "linear_fit_r2": 1.0,
+          "tflops_from_slope": 21.282,
+          "tflops_batch16_as_exp02": 21.235,
+          "tflops_dependent_chain": 20.74,
+          "fence_disagreement_pct_k32": 24.72,
+          "mean_aiclk_mhz": 1202.0,
+          "tflops_per_ghz_chain": 17.254
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 3072,
+          "output_pcc_vs_fp32": 0.998825,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.006913,
+            "8": 0.013888,
+            "16": 0.027735,
+            "32": 0.055187
+          },
+          "readback_times_s": {
+            "4": 0.021199,
+            "8": 0.027892,
+            "16": 0.041696,
+            "32": 0.069156
+          },
+          "linear_fit_slope_ms": 1.7232,
+          "linear_fit_intercept_ms": 0.0831,
+          "linear_fit_r2": 0.99999,
+          "tflops_from_slope": 33.648,
+          "tflops_batch16_as_exp02": 33.45,
+          "tflops_dependent_chain": 33.439,
+          "fence_disagreement_pct_k32": 25.31,
+          "mean_aiclk_mhz": 1202.0,
+          "tflops_per_ghz_chain": 27.82
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 4096,
+          "output_pcc_vs_fp32": 0.9983,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.018183,
+            "8": 0.036186,
+            "16": 0.07223,
+            "32": 0.144389
+          },
+          "readback_times_s": {
+            "4": 0.06202,
+            "8": 0.081668,
+            "16": 0.119416,
+            "32": 0.191304
+          },
+          "linear_fit_slope_ms": 4.5077,
+          "linear_fit_intercept_ms": 0.1323,
+          "linear_fit_r2": 1.0,
+          "tflops_from_slope": 30.49,
+          "tflops_batch16_as_exp02": 30.445,
+          "tflops_dependent_chain": 30.428,
+          "fence_disagreement_pct_k32": 32.49,
+          "mean_aiclk_mhz": 1202.0,
+          "tflops_per_ghz_chain": 25.314
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 2048,
+          "output_pcc_vs_fp32": 0.999635,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.003051,
+            "8": 0.006018,
+            "16": 0.011999,
+            "32": 0.024031
+          },
+          "readback_times_s": {
+            "4": 0.01092,
+            "8": 0.013323,
+            "16": 0.018379,
+            "32": 0.030266
+          },
+          "linear_fit_slope_ms": 0.7497,
+          "linear_fit_intercept_ms": 0.0295,
+          "linear_fit_r2": 0.99999,
+          "tflops_from_slope": 22.917,
+          "tflops_batch16_as_exp02": 22.909,
+          "tflops_dependent_chain": 22.859,
+          "fence_disagreement_pct_k32": 25.95,
+          "mean_aiclk_mhz": null,
+          "tflops_per_ghz_chain": null
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 3072,
+          "output_pcc_vs_fp32": 0.999483,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.006583,
+            "8": 0.013089,
+            "16": 0.026081,
+            "32": 0.051963
+          },
+          "readback_times_s": {
+            "4": 0.019927,
+            "8": 0.026521,
+            "16": 0.039648,
+            "32": 0.066054
+          },
+          "linear_fit_slope_ms": 1.6205,
+          "linear_fit_intercept_ms": 0.122,
+          "linear_fit_r2": 1.0,
+          "tflops_from_slope": 35.781,
+          "tflops_batch16_as_exp02": 35.571,
+          "tflops_dependent_chain": 35.666,
+          "fence_disagreement_pct_k32": 27.12,
+          "mean_aiclk_mhz": 1202.0,
+          "tflops_per_ghz_chain": 29.672
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 4096,
+          "output_pcc_vs_fp32": 0.999289,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.013269,
+            "8": 0.026492,
+            "16": 0.052895,
+            "32": 0.105769
+          },
+          "readback_times_s": {
+            "4": 0.054794,
+            "8": 0.06826,
+            "16": 0.094641,
+            "32": 0.147544
+          },
+          "linear_fit_slope_ms": 3.3034,
+          "linear_fit_intercept_ms": 0.055,
+          "linear_fit_r2": 1.0,
+          "tflops_from_slope": 41.605,
+          "tflops_batch16_as_exp02": 41.573,
+          "tflops_dependent_chain": 41.425,
+          "fence_disagreement_pct_k32": 39.5,
+          "mean_aiclk_mhz": 1202.0,
+          "tflops_per_ghz_chain": 34.463
+        }
+      ],
+      "verdicts": [
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 2048,
+          "issues": [
+            "sync_vs_readback_disagree"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 3072,
+          "issues": [
+            "sync_vs_readback_disagree",
+            "tf_per_ghz_exceeds_n2048"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 4096,
+          "issues": [
+            "sync_vs_readback_disagree",
+            "tf_per_ghz_exceeds_n2048"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 2048,
+          "issues": [
+            "sync_vs_readback_disagree"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 3072,
+          "issues": [
+            "sync_vs_readback_disagree"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 4096,
+          "issues": [
+            "sync_vs_readback_disagree"
+          ],
+          "trustworthy": false
+        }
+      ]
+    },
+    {
+      "device_id": 1,
+      "card_type": "e75",
+      "points": [
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 2048,
+          "output_pcc_vs_fp32": 0.999303,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.004035,
+            "8": 0.009263,
+            "16": 0.019182,
+            "32": 0.040417
+          },
+          "readback_times_s": {
+            "4": 0.01118,
+            "8": 0.015119,
+            "16": 0.023274,
+            "32": 0.042484
+          },
+          "linear_fit_slope_ms": 1.2979,
+          "linear_fit_intercept_ms": -1.2451,
+          "linear_fit_r2": 0.9998,
+          "tflops_from_slope": 13.236,
+          "tflops_batch16_as_exp02": 14.33,
+          "tflops_dependent_chain": 14.6,
+          "fence_disagreement_pct_k32": 5.11,
+          "mean_aiclk_mhz": 704.0,
+          "tflops_per_ghz_chain": 20.739
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 3072,
+          "output_pcc_vs_fp32": 0.998825,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.013929,
+            "8": 0.02938,
+            "16": 0.059391,
+            "32": 0.122869
+          },
+          "readback_times_s": {
+            "4": 0.029158,
+            "8": 0.040638,
+            "16": 0.070158,
+            "32": 0.135382
+          },
+          "linear_fit_slope_ms": 3.8898,
+          "linear_fit_intercept_ms": -1.9544,
+          "linear_fit_r2": 0.99985,
+          "tflops_from_slope": 14.906,
+          "tflops_batch16_as_exp02": 15.62,
+          "tflops_dependent_chain": 15.059,
+          "fence_disagreement_pct_k32": 10.18,
+          "mean_aiclk_mhz": 999.0,
+          "tflops_per_ghz_chain": 15.074
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 4096,
+          "output_pcc_vs_fp32": 0.9983,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.032226,
+            "8": 0.071366,
+            "16": 0.140919,
+            "32": 0.286701
+          },
+          "readback_times_s": {
+            "4": 0.072263,
+            "8": 0.108775,
+            "16": 0.178829,
+            "32": 0.322261
+          },
+          "linear_fit_slope_ms": 9.0452,
+          "linear_fit_intercept_ms": -2.8749,
+          "linear_fit_r2": 0.99985,
+          "tflops_from_slope": 15.195,
+          "tflops_batch16_as_exp02": 15.605,
+          "tflops_dependent_chain": 14.716,
+          "fence_disagreement_pct_k32": 12.4,
+          "mean_aiclk_mhz": 616.3,
+          "tflops_per_ghz_chain": 23.877
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 2048,
+          "output_pcc_vs_fp32": 0.999635,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.003592,
+            "8": 0.007107,
+            "16": 0.014118,
+            "32": 0.028232
+          },
+          "readback_times_s": {
+            "4": 0.010612,
+            "8": 0.014059,
+            "16": 0.020758,
+            "32": 0.035169
+          },
+          "linear_fit_slope_ms": 0.88,
+          "linear_fit_intercept_ms": 0.0622,
+          "linear_fit_r2": 1.0,
+          "tflops_from_slope": 19.523,
+          "tflops_batch16_as_exp02": 19.47,
+          "tflops_dependent_chain": 19.416,
+          "fence_disagreement_pct_k32": 24.57,
+          "mean_aiclk_mhz": 1000.0,
+          "tflops_per_ghz_chain": 19.416
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 3072,
+          "output_pcc_vs_fp32": 0.999483,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.00886,
+            "8": 0.017869,
+            "16": 0.036096,
+            "32": 0.07149
+          },
+          "readback_times_s": {
+            "4": 0.024976,
+            "8": 0.033424,
+            "16": 0.051688,
+            "32": 0.08748
+          },
+          "linear_fit_slope_ms": 2.2367,
+          "linear_fit_intercept_ms": 0.0281,
+          "linear_fit_r2": 0.99995,
+          "tflops_from_slope": 25.923,
+          "tflops_batch16_as_exp02": 25.701,
+          "tflops_dependent_chain": 25.61,
+          "fence_disagreement_pct_k32": 22.37,
+          "mean_aiclk_mhz": 953.7,
+          "tflops_per_ghz_chain": 26.855
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 4096,
+          "output_pcc_vs_fp32": 0.999289,
+          "output_shape_ok": true,
+          "sync_times_s": {
+            "4": 0.019833,
+            "8": 0.040593,
+            "16": 0.080867,
+            "32": 0.161872
+          },
+          "readback_times_s": {
+            "4": 0.06873,
+            "8": 0.088321,
+            "16": 0.126734,
+            "32": 0.209461
+          },
+          "linear_fit_slope_ms": 5.066,
+          "linear_fit_intercept_ms": -0.1992,
+          "linear_fit_r2": 0.99999,
+          "tflops_from_slope": 27.129,
+          "tflops_batch16_as_exp02": 27.193,
+          "tflops_dependent_chain": 27.385,
+          "fence_disagreement_pct_k32": 29.4,
+          "mean_aiclk_mhz": 922.3,
+          "tflops_per_ghz_chain": 29.691
+        }
+      ],
+      "verdicts": [
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 2048,
+          "issues": [],
+          "trustworthy": true
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 3072,
+          "issues": [
+            "sync_vs_readback_disagree"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "HiFi4",
+          "matrix_n": 4096,
+          "issues": [
+            "sync_vs_readback_disagree"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 2048,
+          "issues": [
+            "sync_vs_readback_disagree"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 3072,
+          "issues": [
+            "sync_vs_readback_disagree",
+            "tf_per_ghz_exceeds_n2048"
+          ],
+          "trustworthy": false
+        },
+        {
+          "fidelity": "LoFi",
+          "matrix_n": 4096,
+          "issues": [
+            "sync_vs_readback_disagree",
+            "tf_per_ghz_exceeds_n2048"
+          ],
+          "trustworthy": false
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": null,
+    "git_commit": "376ab2b",
+    "git_dirty": true,
+    "git_diff_sha256": "8cc44c1ac724fcdd",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
+  }
+}

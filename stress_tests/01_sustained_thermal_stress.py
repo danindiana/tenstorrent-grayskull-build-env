@@ -243,12 +243,11 @@ def main() -> int:
         recorder.set_phase("device_init")
         print("Phase 2/8: Initializing devices via CreateDevices([0, 1])...")
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        dev0, dev1 = devs[0], devs[1]
-        dev0.enable_program_cache()
-        dev1.enable_program_cache()
-
         try:
+            verify_device_mapping(devs)
+            dev0, dev1 = devs[0], devs[1]
+            dev0.enable_program_cache()
+            dev1.enable_program_cache()
             recorder.set_phase("idle_post_open")
             print("Phase 3/8: Post-open idle floor settling (10s)...")
             time.sleep(10.0)

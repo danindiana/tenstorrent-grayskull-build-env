@@ -36,9 +36,7 @@ from stress_common import ThermalAbort, check_guard, make_recorder, save_json, s
 M, K = 1024, 1536
 MICRO = 24
 REPEATS = 3
-LAYERS_TOTAL = 10
 SPLITS = [(6, 4), (5, 5), (4, 6)]
-FLOPS_PER_LAYER = 2.0 * M * K * K
 
 
 class Stage:
@@ -65,7 +63,7 @@ def resident_compute_ms(st: Stage, reps: int = 8) -> float:
     x = ttnn.from_torch(torch.randn((M, K), dtype=torch.bfloat16) * 0.1, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=st.dev)
     ts = []
     for _ in range(reps + 1):
-        h = ttnn.clone(x) if hasattr(ttnn, "clone") else x
+        h = ttnn.clone(x)
         t0 = time.perf_counter()
         h = st.forward_dev(h)
         ttnn.synchronize_device(st.dev)
@@ -108,48 +106,54 @@ def run_serial(s1: Stage, s2: Stage, n: int, rec) -> float:
 
 
 def run_overlapped(s1: Stage, s2: Stage, n: int, rec) -> Dict[str, object]:
+    """True one-thread-per-device pipeline: Stage A owns dev1, Stage B owns dev2 (audit2 #13)."""
     x = torch.randn((M, K), dtype=torch.bfloat16) * 0.1
-    q1: "queue.Queue" = queue.Queue(maxsize=2)  # bounded: A cannot run arbitrarily ahead
-    q2: "queue.Queue" = queue.Queue(maxsize=2)
+    q_mid: "queue.Queue" = queue.Queue(maxsize=2)
+    stop_evt = threading.Event()
     err: List[str] = []
     done = threading.Event()
 
     def stage_a():
         try:
-            for i in range(n):
+            for _ in range(n):
+                if stop_evt.is_set() or rec.thermal_tripped:
+                    break
                 h = ttnn.from_torch(x, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=s1.dev)
                 h = s1.forward_dev(h)
-                q1.put(ttnn.to_torch(h))
+                mid = ttnn.to_torch(h)
                 h.deallocate(True)
-            q1.put(None)
+                q_mid.put(mid, timeout=10.0)
         except Exception as e:  # noqa: BLE001
             err.append(f"A:{type(e).__name__}:{e}")
-            q1.put(None)
-
-    def handoff():
-        try:
-            while (mid := q1.get()) is not None:
-                q2.put(ttnn.from_torch(mid, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=s2.dev))
-            q2.put(None)
-        except Exception as e:  # noqa: BLE001
-            err.append(f"H:{type(e).__name__}:{e}")
-            q2.put(None)
+            stop_evt.set()
+        finally:
+            try:
+                q_mid.put(None, timeout=5.0)
+            except Exception:
+                pass
 
     def stage_b():
         try:
-            while (h := q2.get()) is not None:
+            while not stop_evt.is_set():
+                mid = q_mid.get(timeout=15.0)
+                if mid is None or rec.thermal_tripped:
+                    break
+                h = ttnn.from_torch(mid, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=s2.dev)
                 h = s2.forward_dev(h)
                 _ = ttnn.to_torch(h)
                 h.deallocate(True)
         except Exception as e:  # noqa: BLE001
             err.append(f"B:{type(e).__name__}:{e}")
+            stop_evt.set()
         finally:
             done.set()
 
     t0 = time.perf_counter()
-    ths = [threading.Thread(target=f, daemon=True) for f in (stage_a, handoff, stage_b)]
+    ths = [threading.Thread(target=f, daemon=True) for f in (stage_a, stage_b)]
     [t.start() for t in ths]
     done.wait(timeout=120)
+    stop_evt.set()
+    [t.join(timeout=5.0) for t in ths]
     dt = time.perf_counter() - t0
     return {"micro_per_s": n / dt, "errors": err, "hang": not done.is_set()}
 
@@ -161,10 +165,10 @@ def main() -> int:
     out: Dict[str, object] = {"experiment": "09_overlapped_pipeline", "aborted": None, "decomposition": {}, "runs": []}
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        devs[0].enable_program_cache()
-        devs[1].enable_program_cache()
         try:
+            verify_device_mapping(devs)
+            devs[0].enable_program_cache()
+            devs[1].enable_program_cache()
             cards = {"e150": devs[0], "e75": devs[1]}
             # Part 1: decomposition
             rec.set_phase("t09_decomposition")
@@ -177,9 +181,10 @@ def main() -> int:
                 out["decomposition"][name] = dec
                 print(f"  [decomp] {name}: {dec}")
 
-            # Part 2: serial vs overlapped, randomized
+            # Part 2: serial vs overlapped, genuinely randomized (audit2 #9)
             configs = [(first, second, sp) for (first, second) in (("e150", "e75"), ("e75", "e150")) for sp in SPLITS]
-            plan = [c for _ in range(REPEATS) for c in random.Random(3).sample(configs, len(configs))]
+            rng = random.Random(3)
+            plan = [c for _ in range(REPEATS) for c in rng.sample(configs, len(configs))]
             res: Dict[str, Dict[str, List[float]]] = {}
             for first, second, (l1, l2) in plan:
                 check_guard(rec)

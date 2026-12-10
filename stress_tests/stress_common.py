@@ -1,51 +1,67 @@
 #!/usr/bin/env python3
-"""Shared helpers for experiments 01-10 (fail-closed thermal guard, cooldown, env logging)."""
+"""Shared helpers for experiments 01-14 (fail-closed thermal guard, cooldown, provenance)."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import statistics
 import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from telemetry import TelemetryRecorder, discover_devices, sample_device, verify_device_mapping
+from telemetry import (
+    ProcessTelemetryRecorder,
+    TelemetryRecorder,
+    compute_sampling_health,
+    discover_devices,
+    sample_device,
+    verify_device_mapping,
+)
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 THERMAL_LIMIT_C = 72.0
+HARD_LIMIT_C = 75.0
 
 
 class ThermalAbort(RuntimeError):
     pass
 
 
-def make_recorder(name: str, thermal_limit_c: float = THERMAL_LIMIT_C) -> TelemetryRecorder:
-    """Recorder that refuses to start without a readable temperature on every device."""
-    rec = TelemetryRecorder(DATA_DIR / f"{name}_telemetry.csv", interval_s=0.25, thermal_limit_c=thermal_limit_c)
-    if not rec.devices:
-        raise RuntimeError("No Tenstorrent devices found in sysfs; refusing to run without a thermal guard.")
-    for d in rec.devices:
-        if sample_device(d)["temp_c"] is None:
-            raise RuntimeError(f"Device {d.device_id}: temperature unreadable; guard would fail open. Aborting.")
-    return rec
+def make_recorder(
+    name: str,
+    thermal_limit_c: float = THERMAL_LIMIT_C,
+    use_process: bool = False,
+):
+    """Create a fail-closed telemetry recorder (validation runs in start(), audit2 #22)."""
+    cls = ProcessTelemetryRecorder if use_process else TelemetryRecorder
+    return cls(
+        DATA_DIR / f"{name}_telemetry.csv",
+        interval_s=0.25,
+        thermal_limit_c=thermal_limit_c,
+        hard_limit_c=HARD_LIMIT_C,
+    )
 
 
-def check_guard(rec: TelemetryRecorder) -> None:
+def check_guard(rec) -> None:
     if rec.thermal_tripped:
         raise ThermalAbort(rec.trip_reason)
 
 
 def wait_until_below(
-    rec: TelemetryRecorder,
+    rec,
     temp_c: float,
     timeout_s: float = 240.0,
     poll_s: float = 2.0,
     device_id: Optional[int] = None,
-) -> Dict[int, float]:
-    """Block until watched device(s) drop below temp_c (or timeout). Returns last temps."""
+) -> Tuple[Dict[int, float], bool]:
+    """Block until watched device(s) drop below temp_c (or timeout).
+
+    Returns (last_temps, reached) per audit2 #10.
+    """
     t0 = time.monotonic()
     temps = rec.current_temps()
 
@@ -60,11 +76,11 @@ def wait_until_below(
         check_guard(rec)
         time.sleep(poll_s)
         temps = rec.current_temps()
-    return temps
+    return temps, (not hot(temps))
 
 
 def pcie_link_info() -> List[Dict[str, object]]:
-    """Negotiated PCIe link and firmware/driver metadata per device (sanitized: no serials)."""
+    """Negotiated PCIe link and firmware metadata per device (sanitized: no serials)."""
     out = []
     for d in discover_devices():
         dev = d.sysfs_dir / "device"
@@ -86,9 +102,13 @@ def pcie_link_info() -> List[Dict[str, object]]:
 
 
 def environment() -> Dict[str, object]:
+    """Record honest provenance: real ttnn.__version__ (None if unset), git dirty state & diff hash."""
+    repo_dir = str(Path(__file__).resolve().parent)
+
     def sh(cmd: List[str]) -> Optional[str]:
         try:
-            return subprocess.run(cmd, capture_output=True, text=True, timeout=5).stdout.strip() or None
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+            return r.stdout.strip() if r.returncode == 0 else None
         except Exception:
             return None
 
@@ -100,33 +120,39 @@ def environment() -> Dict[str, object]:
         except OSError:
             pass
 
-    ttnn_ver = None
-    try:
-        import ttnn
+    ttnn_mod = sys.modules.get("ttnn")
+    ttnn_ver = getattr(ttnn_mod, "__version__", None) if ttnn_mod is not None else None
 
-        ttnn_ver = getattr(ttnn, "__version__", "v0.55.0")
-    except Exception:
-        pass
+    porcelain = sh(["git", "-C", repo_dir, "status", "--porcelain"])
+    git_dirty = bool(porcelain) if porcelain is not None else None
+    diff_sha256 = None
+    if git_dirty:
+        diff_txt = sh(["git", "-C", repo_dir, "diff"])
+        if diff_txt:
+            diff_sha256 = hashlib.sha256(diff_txt.encode("utf-8", errors="replace")).hexdigest()[:16]
 
     return {
         "pcie_links": pcie_link_info(),
         "tt_kmd_version": kmd_ver,
         "ttnn_version": ttnn_ver,
-        "git_commit": sh(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short", "HEAD"]),
+        "git_commit": sh(["git", "-C", repo_dir, "rev-parse", "--short", "HEAD"]),
+        "git_dirty": git_dirty,
+        "git_diff_sha256": diff_sha256,
         "kernel": sh(["uname", "-r"]),
         "python": sys.version.split()[0],
     }
 
 
-def summarize(values: List[float]) -> Dict[str, float]:
-    if not values:
+def summarize(values: List[Optional[float]]) -> Dict[str, float]:
+    clean = [float(v) for v in values if v is not None]
+    if not clean:
         return {"n": 0}
     return {
-        "n": len(values),
-        "median": round(statistics.median(values), 4),
-        "min": round(min(values), 4),
-        "max": round(max(values), 4),
-        "stdev": round(statistics.pstdev(values), 4) if len(values) > 1 else 0.0,
+        "n": len(clean),
+        "median": round(statistics.median(clean), 4),
+        "min": round(min(clean), 4),
+        "max": round(max(clean), 4),
+        "stdev": round(statistics.pstdev(clean), 4) if len(clean) > 1 else 0.0,
     }
 
 
@@ -149,9 +175,13 @@ def save_json(name: str, payload: Dict[str, object]) -> Path:
 
 __all__ = [
     "DATA_DIR",
+    "HARD_LIMIT_C",
     "THERMAL_LIMIT_C",
     "ThermalAbort",
+    "ProcessTelemetryRecorder",
+    "TelemetryRecorder",
     "check_guard",
+    "compute_sampling_health",
     "discover_devices",
     "environment",
     "make_recorder",

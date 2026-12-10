@@ -29,8 +29,8 @@ import ttnn
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stress_common import ThermalAbort, check_guard, make_recorder, save_json, summarize, verify_device_mapping
 
-N = 1024
-REPEATS = 5
+DIMS = [1024, 2048]
+REPEATS = 3
 FIDS = {"HiFi4": ttnn.MathFidelity.HiFi4, "HiFi2": ttnn.MathFidelity.HiFi2, "LoFi": ttnn.MathFidelity.LoFi}
 DTYPES = {"bf16": ttnn.bfloat16, "bf8_b": ttnn.bfloat8_b, "bf4_b": ttnn.bfloat4_b}
 
@@ -77,44 +77,36 @@ def one_point(dev, a_pt, b_pt, in_dt, out_dt, fid, approx, fp32_acc) -> Dict[str
 
 def run_card(dev, device_id: int, label: str, rec) -> Dict[str, object]:
     rec.set_phase(f"t07_{label}")
-    torch.manual_seed(2468)
-    dists = {
-        "normal_0.05": (torch.randn((N, N)) * 0.05, torch.randn((N, N)) * 0.05),
-        "uniform_pm1": (torch.rand((N, N)) * 2 - 1, torch.rand((N, N)) * 2 - 1),
-    }
     pts: List[Dict[str, object]] = []
+    for n in DIMS:
+        torch.manual_seed(2468 + n)
+        dists = {
+            "normal_0.05": (torch.randn((n, n), dtype=torch.float32) * 0.05, torch.randn((n, n), dtype=torch.float32) * 0.05),
+            "uniform_pm1": (torch.rand((n, n), dtype=torch.float32) * 2 - 1, torch.rand((n, n), dtype=torch.float32) * 2 - 1),
+        }
 
-    def record(factor, dist, in_n, out_n, fid_n, approx, acc, r):
-        row = {"factor": factor, "dist": dist, "in_dtype": in_n, "out_dtype": out_n, "fidelity": fid_n,
-               "approx_mode": approx, "fp32_dest_acc": acc, **r}
-        pts.append(row)
-        print(f"  [{label}] {factor:6s} {dist:11s} in={in_n:5s} out={out_n:5s} {fid_n:5s} approx={approx!s:5s} acc={acc!s:5s} "
-              f"relL2(orig)={r['vs_original_inputs']['rel_l2']['median']:.4f} relL2(quant)={r['vs_quantized_inputs']['rel_l2']['median']:.4f}")
+        def record(factor, dist, in_n, out_n, fid_n, approx, acc, r):
+            row = {"matrix_n": n, "factor": factor, "dist": dist, "in_dtype": in_n, "out_dtype": out_n, "fidelity": fid_n,
+                   "approx_mode": approx, "fp32_dest_acc": acc, **r}
+            pts.append(row)
+            print(f"  [{label}] N={n} {factor:6s} {dist:11s} in={in_n:5s} out={out_n:5s} {fid_n:5s} approx={approx!s:5s} "
+                  f"relL2(orig)={r['vs_original_inputs']['rel_l2']['median']:.4f} relL2(quant)={r['vs_quantized_inputs']['rel_l2']['median']:.4f}")
 
-    for dist, (a_f, b_f) in dists.items():
-        a_pt, b_pt = a_f.to(torch.bfloat16), b_f.to(torch.bfloat16)  # identical bf16 host inputs for all configs
-        # A: fidelity x approx (bf16 in/out)
-        for fid_n, fid in FIDS.items():
-            for approx in (False, True):
+        for dist, (a_f, b_f) in dists.items():
+            # Keep true FP32 inputs so vs_original_inputs separates FP32->bf16 quantization (audit2 #12)
+            for fid_n, fid in FIDS.items():
+                for approx in (False, True):
+                    check_guard(rec)
+                    record("A", dist, "bf16", "bf16", fid_n, approx, None, one_point(dev, a_f, b_f, DTYPES["bf16"], DTYPES["bf16"], fid, approx, None))
+            for in_n, in_dt in DTYPES.items():
                 check_guard(rec)
-                record("A", dist, "bf16", "bf16", fid_n, approx, None, one_point(dev, a_pt, b_pt, DTYPES["bf16"], DTYPES["bf16"], fid, approx, None))
-        # B: input dtype sweep, fixed bf16 output, HiFi4, approx False
-        for in_n, in_dt in DTYPES.items():
-            check_guard(rec)
-            record("B", dist, in_n, "bf16", "HiFi4", False, None, one_point(dev, a_pt, b_pt, in_dt, DTYPES["bf16"], FIDS["HiFi4"], False, None))
-        # C: output dtype sweep, fixed bf16 inputs
-        for out_n, out_dt in DTYPES.items():
-            check_guard(rec)
-            record("C", dist, "bf16", out_n, "HiFi4", False, None, one_point(dev, a_pt, b_pt, DTYPES["bf16"], out_dt, FIDS["HiFi4"], False, None))
-        # D: fp32 dest accumulation (may be unsupported on this arch/version -> recorded as skipped)
-        for acc in (False, True):
-            check_guard(rec)
-            try:
-                record("D", dist, "bf16", "bf16", "HiFi4", False, acc, one_point(dev, a_pt, b_pt, DTYPES["bf16"], DTYPES["bf16"], FIDS["HiFi4"], False, acc))
-            except Exception as e:  # unsupported kwarg / kernel config on Grayskull
-                pts.append({"factor": "D", "dist": dist, "fp32_dest_acc": acc, "skipped": f"{type(e).__name__}: {e}"})
-                print(f"  [{label}] D fp32_dest_acc={acc} skipped: {type(e).__name__}")
-    return {"device_id": device_id, "card_type": label, "matrix_n": N, "points": pts}
+                record("B", dist, in_n, "bf16", "HiFi4", False, None, one_point(dev, a_f, b_f, in_dt, DTYPES["bf16"], FIDS["HiFi4"], False, None))
+            for out_n, out_dt in DTYPES.items():
+                check_guard(rec)
+                record("C", dist, "bf16", out_n, "HiFi4", False, None, one_point(dev, a_f, b_f, DTYPES["bf16"], out_dt, FIDS["HiFi4"], False, None))
+            # Factor D: GrayskullComputeKernelConfig does not support fp32_dest_acc_en (audit2 #11)
+            pts.append({"matrix_n": n, "factor": "D", "dist": dist, "fp32_dest_acc": "unsupported_on_grayskull"})
+    return {"device_id": device_id, "card_type": label, "matrix_dims": DIMS, "points": pts}
 
 
 def main() -> int:
@@ -125,13 +117,13 @@ def main() -> int:
     aborted = None
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
         try:
+            verify_device_mapping(devs)
             results.append(run_card(devs[0], 0, "e150", rec))
             results.append(run_card(devs[1], 1, "e75", rec))
-        except ThermalAbort as e:
-            aborted = str(e)
-            print("THERMAL ABORT:", e)
+        except (ThermalAbort, KeyboardInterrupt) as e:
+            aborted = f"{type(e).__name__}: {e}"
+            print("ABORT:", aborted)
         finally:
             ttnn.CloseDevices(devs)
     finally:

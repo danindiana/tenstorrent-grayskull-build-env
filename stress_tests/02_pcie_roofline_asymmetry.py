@@ -161,15 +161,15 @@ def main() -> int:
 
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        devs[0].enable_program_cache()
-        devs[1].enable_program_cache()
         try:
+            verify_device_mapping(devs)
+            devs[0].enable_program_cache()
+            devs[1].enable_program_cache()
             cards.append(benchmark_card(devs[0], 0, "e150", recorder))
             cards.append(benchmark_card(devs[1], 1, "e75", recorder))
-        except ThermalAbort as e:
-            aborted = str(e)
-            print("THERMAL ABORT:", e)
+        except (ThermalAbort, KeyboardInterrupt) as e:
+            aborted = f"{type(e).__name__}: {e}"
+            print("ABORT:", aborted)
         finally:
             ttnn.CloseDevices(devs)
     finally:

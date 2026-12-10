@@ -5,9 +5,13 @@
     {
       "device_id": 0,
       "card_type": "e150",
-      "matrix_n": 1024,
+      "matrix_dims": [
+        1024,
+        2048
+      ],
       "points": [
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -17,30 +21,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -49,6 +53,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -58,30 +63,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -90,6 +95,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -99,38 +105,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9998,
-              "min": 0.9998,
-              "max": 0.9998,
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0227,
+              "min": 0.0227,
+              "max": 0.0227,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0226,
+              "min": 0.0226,
+              "max": 0.0226,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -140,38 +147,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9998,
-              "min": 0.9998,
-              "max": 0.9998,
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0227,
+              "min": 0.0227,
+              "max": 0.0227,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0226,
+              "min": 0.0226,
+              "max": 0.0226,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -181,14 +189,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0356,
               "min": 0.0356,
               "max": 0.0356,
@@ -197,22 +205,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0356,
-              "min": 0.0356,
-              "max": 0.0356,
+              "n": 3,
+              "median": 0.0355,
+              "min": 0.0355,
+              "max": 0.0355,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -222,14 +231,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0356,
               "min": 0.0356,
               "max": 0.0356,
@@ -238,22 +247,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0356,
-              "min": 0.0356,
-              "max": 0.0356,
+              "n": 3,
+              "median": 0.0355,
+              "min": 0.0355,
+              "max": 0.0355,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -263,30 +273,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -295,6 +305,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "normal_0.05",
           "in_dtype": "bf8_b",
@@ -304,38 +315,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0355,
-              "min": 0.0355,
-              "max": 0.0355,
+              "n": 3,
+              "median": 0.0317,
+              "min": 0.0317,
+              "max": 0.0317,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0301,
-              "min": 0.0301,
-              "max": 0.0301,
+              "n": 3,
+              "median": 0.03,
+              "min": 0.03,
+              "max": 0.03,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "normal_0.05",
           "in_dtype": "bf4_b",
@@ -345,38 +357,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9872,
               "min": 0.9872,
               "max": 0.9872,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1662,
-              "min": 0.1662,
-              "max": 0.1662,
+              "n": 3,
+              "median": 0.165,
+              "min": 0.165,
+              "max": 0.165,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0324,
-              "min": 0.0324,
-              "max": 0.0324,
+              "n": 3,
+              "median": 0.0323,
+              "min": 0.0323,
+              "max": 0.0323,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "C",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -386,30 +399,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -418,6 +431,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "C",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -427,38 +441,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9953,
+              "min": 0.9953,
+              "max": 0.9953,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.1253,
+              "min": 0.1253,
+              "max": 0.1253,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9953,
+              "min": 0.9953,
+              "max": 0.9953,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.1253,
+              "min": 0.1253,
+              "max": 0.1253,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "C",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -468,120 +483,45 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5764,
-              "min": 0.5764,
-              "max": 0.5764,
+              "n": 3,
+              "median": 0.5757,
+              "min": 0.5757,
+              "max": 0.5757,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8623,
-              "min": 0.8623,
-              "max": 0.8623,
+              "n": 3,
+              "median": 0.8624,
+              "min": 0.8624,
+              "max": 0.8624,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5764,
-              "min": 0.5764,
-              "max": 0.5764,
+              "n": 3,
+              "median": 0.5757,
+              "min": 0.5757,
+              "max": 0.5757,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8623,
-              "min": 0.8623,
-              "max": 0.8623,
+              "n": 3,
+              "median": 0.8624,
+              "min": 0.8624,
+              "max": 0.8624,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "D",
           "dist": "normal_0.05",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": false,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          }
+          "fp32_dest_acc": "unsupported_on_grayskull"
         },
         {
-          "factor": "D",
-          "dist": "normal_0.05",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": true,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          }
-        },
-        {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -591,14 +531,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0332,
               "min": 0.0332,
               "max": 0.0332,
@@ -607,22 +547,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -632,14 +573,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0332,
               "min": 0.0332,
               "max": 0.0332,
@@ -648,22 +589,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -673,30 +615,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0216,
-              "min": 0.0216,
-              "max": 0.0216,
+              "n": 3,
+              "median": 0.0217,
+              "min": 0.0217,
+              "max": 0.0217,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0216,
               "min": 0.0216,
               "max": 0.0216,
@@ -705,6 +647,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -714,30 +657,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0216,
-              "min": 0.0216,
-              "max": 0.0216,
+              "n": 3,
+              "median": 0.0217,
+              "min": 0.0217,
+              "max": 0.0217,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0216,
               "min": 0.0216,
               "max": 0.0216,
@@ -746,6 +689,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -755,30 +699,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0318,
-              "min": 0.0318,
-              "max": 0.0318,
+              "n": 3,
+              "median": 0.0319,
+              "min": 0.0319,
+              "max": 0.0319,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0318,
               "min": 0.0318,
               "max": 0.0318,
@@ -787,6 +731,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -796,30 +741,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0318,
-              "min": 0.0318,
-              "max": 0.0318,
+              "n": 3,
+              "median": 0.0319,
+              "min": 0.0319,
+              "max": 0.0319,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0318,
               "min": 0.0318,
               "max": 0.0318,
@@ -828,6 +773,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -837,14 +783,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0332,
               "min": 0.0332,
               "max": 0.0332,
@@ -853,22 +799,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "uniform_pm1",
           "in_dtype": "bf8_b",
@@ -878,38 +825,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0349,
-              "min": 0.0349,
-              "max": 0.0349,
+              "n": 3,
+              "median": 0.0316,
+              "min": 0.0316,
+              "max": 0.0316,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.031,
-              "min": 0.031,
-              "max": 0.031,
+              "n": 3,
+              "median": 0.0312,
+              "min": 0.0312,
+              "max": 0.0312,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "uniform_pm1",
           "in_dtype": "bf4_b",
@@ -919,30 +867,882 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9944,
-              "min": 0.9944,
-              "max": 0.9944,
+              "n": 3,
+              "median": 0.9947,
+              "min": 0.9947,
+              "max": 0.9947,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1057,
-              "min": 0.1057,
-              "max": 0.1057,
+              "n": 3,
+              "median": 0.103,
+              "min": 0.103,
+              "max": 0.103,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
+              "median": 0.0286,
+              "min": 0.0286,
+              "max": 0.0286,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "C",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0332,
+              "min": 0.0332,
+              "max": 0.0332,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "C",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf8_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9954,
+              "min": 0.9954,
+              "max": 0.9954,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.1248,
+              "min": 0.1248,
+              "max": 0.1248,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9954,
+              "min": 0.9954,
+              "max": 0.9954,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.1247,
+              "min": 0.1247,
+              "max": 0.1247,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "C",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf4_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.575,
+              "min": 0.575,
+              "max": 0.575,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.8633,
+              "min": 0.8633,
+              "max": 0.8633,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.575,
+              "min": 0.575,
+              "max": 0.575,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.8633,
+              "min": 0.8633,
+              "max": 0.8633,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "D",
+          "dist": "uniform_pm1",
+          "fp32_dest_acc": "unsupported_on_grayskull"
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0333,
+              "min": 0.0333,
+              "max": 0.0333,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0332,
+              "min": 0.0332,
+              "max": 0.0332,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0333,
+              "min": 0.0333,
+              "max": 0.0333,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0332,
+              "min": 0.0332,
+              "max": 0.0332,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0318,
+              "min": 0.0318,
+              "max": 0.0318,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0317,
+              "min": 0.0317,
+              "max": 0.0317,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0318,
+              "min": 0.0318,
+              "max": 0.0318,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0317,
+              "min": 0.0317,
+              "max": 0.0317,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "normal_0.05",
+          "in_dtype": "bf8_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0483,
+              "min": 0.0483,
+              "max": 0.0483,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0473,
+              "min": 0.0473,
+              "max": 0.0473,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "normal_0.05",
+          "in_dtype": "bf4_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9869,
+              "min": 0.9869,
+              "max": 0.9869,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.175,
+              "min": 0.175,
+              "max": 0.175,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0618,
+              "min": 0.0618,
+              "max": 0.0618,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "C",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "C",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf8_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9844,
+              "min": 0.9844,
+              "max": 0.9844,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.2253,
+              "min": 0.2253,
+              "max": 0.2253,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9844,
+              "min": 0.9844,
+              "max": 0.9844,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.2252,
+              "min": 0.2252,
+              "max": 0.2252,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "C",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf4_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.4124,
+              "min": 0.4124,
+              "max": 0.4124,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.9327,
+              "min": 0.9327,
+              "max": 0.9327,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.4124,
+              "min": 0.4124,
+              "max": 0.4124,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.9327,
+              "min": 0.9327,
+              "max": 0.9327,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "D",
+          "dist": "normal_0.05",
+          "fp32_dest_acc": "unsupported_on_grayskull"
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0326,
+              "min": 0.0326,
+              "max": 0.0326,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0325,
+              "min": 0.0325,
+              "max": 0.0325,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0326,
+              "min": 0.0326,
+              "max": 0.0326,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0325,
+              "min": 0.0325,
+              "max": 0.0325,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0288,
+              "min": 0.0288,
+              "max": 0.0288,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
               "median": 0.0287,
               "min": 0.0287,
               "max": 0.0287,
@@ -951,6 +1751,175 @@
           }
         },
         {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0288,
+              "min": 0.0288,
+              "max": 0.0288,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0287,
+              "min": 0.0287,
+              "max": 0.0287,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf8_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0481,
+              "min": 0.0481,
+              "max": 0.0481,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0479,
+              "min": 0.0479,
+              "max": 0.0479,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf4_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9945,
+              "min": 0.9945,
+              "max": 0.9945,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.1051,
+              "min": 0.1051,
+              "max": 0.1051,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0459,
+              "min": 0.0459,
+              "max": 0.0459,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
           "factor": "C",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -960,38 +1929,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 2048,
           "factor": "C",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1001,38 +1971,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9845,
+              "min": 0.9845,
+              "max": 0.9845,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.2258,
+              "min": 0.2258,
+              "max": 0.2258,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9845,
+              "min": 0.9845,
+              "max": 0.9845,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.2258,
+              "min": 0.2258,
+              "max": 0.2258,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 2048,
           "factor": "C",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1042,127 +2013,55 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5757,
-              "min": 0.5757,
-              "max": 0.5757,
+              "n": 3,
+              "median": 0.4127,
+              "min": 0.4127,
+              "max": 0.4127,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8631,
-              "min": 0.8631,
-              "max": 0.8631,
+              "n": 3,
+              "median": 0.9328,
+              "min": 0.9328,
+              "max": 0.9328,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5757,
-              "min": 0.5757,
-              "max": 0.5757,
+              "n": 3,
+              "median": 0.4127,
+              "min": 0.4127,
+              "max": 0.4127,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8631,
-              "min": 0.8631,
-              "max": 0.8631,
+              "n": 3,
+              "median": 0.9328,
+              "min": 0.9328,
+              "max": 0.9328,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 2048,
           "factor": "D",
           "dist": "uniform_pm1",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": false,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          }
-        },
-        {
-          "factor": "D",
-          "dist": "uniform_pm1",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": true,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          }
+          "fp32_dest_acc": "unsupported_on_grayskull"
         }
       ]
     },
     {
       "device_id": 1,
       "card_type": "e75",
-      "matrix_n": 1024,
+      "matrix_dims": [
+        1024,
+        2048
+      ],
       "points": [
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1172,30 +2071,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -1204,6 +2103,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1213,30 +2113,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -1245,6 +2145,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1254,38 +2155,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9998,
-              "min": 0.9998,
-              "max": 0.9998,
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0227,
+              "min": 0.0227,
+              "max": 0.0227,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0226,
+              "min": 0.0226,
+              "max": 0.0226,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1295,38 +2197,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9998,
-              "min": 0.9998,
-              "max": 0.9998,
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0227,
+              "min": 0.0227,
+              "max": 0.0227,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0225,
-              "min": 0.0225,
-              "max": 0.0225,
+              "n": 3,
+              "median": 0.0226,
+              "min": 0.0226,
+              "max": 0.0226,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1336,14 +2239,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0356,
               "min": 0.0356,
               "max": 0.0356,
@@ -1352,22 +2255,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0356,
-              "min": 0.0356,
-              "max": 0.0356,
+              "n": 3,
+              "median": 0.0355,
+              "min": 0.0355,
+              "max": 0.0355,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1377,14 +2281,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0356,
               "min": 0.0356,
               "max": 0.0356,
@@ -1393,22 +2297,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0356,
-              "min": 0.0356,
-              "max": 0.0356,
+              "n": 3,
+              "median": 0.0355,
+              "min": 0.0355,
+              "max": 0.0355,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1418,30 +2323,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -1450,6 +2355,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "normal_0.05",
           "in_dtype": "bf8_b",
@@ -1459,38 +2365,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0355,
-              "min": 0.0355,
-              "max": 0.0355,
+              "n": 3,
+              "median": 0.0317,
+              "min": 0.0317,
+              "max": 0.0317,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0301,
-              "min": 0.0301,
-              "max": 0.0301,
+              "n": 3,
+              "median": 0.03,
+              "min": 0.03,
+              "max": 0.03,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "normal_0.05",
           "in_dtype": "bf4_b",
@@ -1500,38 +2407,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9872,
               "min": 0.9872,
               "max": 0.9872,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1662,
-              "min": 0.1662,
-              "max": 0.1662,
+              "n": 3,
+              "median": 0.165,
+              "min": 0.165,
+              "max": 0.165,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0324,
-              "min": 0.0324,
-              "max": 0.0324,
+              "n": 3,
+              "median": 0.0323,
+              "min": 0.0323,
+              "max": 0.0323,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "C",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1541,30 +2449,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
+              "n": 3,
+              "median": 0.0337,
+              "min": 0.0337,
+              "max": 0.0337,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0336,
               "min": 0.0336,
               "max": 0.0336,
@@ -1573,6 +2481,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "C",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1582,38 +2491,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9953,
+              "min": 0.9953,
+              "max": 0.9953,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.1253,
+              "min": 0.1253,
+              "max": 0.1253,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9953,
+              "min": 0.9953,
+              "max": 0.9953,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.1253,
+              "min": 0.1253,
+              "max": 0.1253,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "C",
           "dist": "normal_0.05",
           "in_dtype": "bf16",
@@ -1623,120 +2533,45 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5764,
-              "min": 0.5764,
-              "max": 0.5764,
+              "n": 3,
+              "median": 0.5757,
+              "min": 0.5757,
+              "max": 0.5757,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8623,
-              "min": 0.8623,
-              "max": 0.8623,
+              "n": 3,
+              "median": 0.8624,
+              "min": 0.8624,
+              "max": 0.8624,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5764,
-              "min": 0.5764,
-              "max": 0.5764,
+              "n": 3,
+              "median": 0.5757,
+              "min": 0.5757,
+              "max": 0.5757,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8623,
-              "min": 0.8623,
-              "max": 0.8623,
+              "n": 3,
+              "median": 0.8624,
+              "min": 0.8624,
+              "max": 0.8624,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "D",
           "dist": "normal_0.05",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": false,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          }
+          "fp32_dest_acc": "unsupported_on_grayskull"
         },
         {
-          "factor": "D",
-          "dist": "normal_0.05",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": true,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0336,
-              "min": 0.0336,
-              "max": 0.0336,
-              "stdev": 0.0
-            }
-          }
-        },
-        {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1746,14 +2581,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0332,
               "min": 0.0332,
               "max": 0.0332,
@@ -1762,22 +2597,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1787,14 +2623,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0332,
               "min": 0.0332,
               "max": 0.0332,
@@ -1803,22 +2639,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1828,30 +2665,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0216,
-              "min": 0.0216,
-              "max": 0.0216,
+              "n": 3,
+              "median": 0.0217,
+              "min": 0.0217,
+              "max": 0.0217,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0216,
               "min": 0.0216,
               "max": 0.0216,
@@ -1860,6 +2697,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1869,30 +2707,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0216,
-              "min": 0.0216,
-              "max": 0.0216,
+              "n": 3,
+              "median": 0.0217,
+              "min": 0.0217,
+              "max": 0.0217,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0216,
               "min": 0.0216,
               "max": 0.0216,
@@ -1901,6 +2739,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1910,30 +2749,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0318,
-              "min": 0.0318,
-              "max": 0.0318,
+              "n": 3,
+              "median": 0.0319,
+              "min": 0.0319,
+              "max": 0.0319,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0318,
               "min": 0.0318,
               "max": 0.0318,
@@ -1942,6 +2781,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "A",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1951,30 +2791,30 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0318,
-              "min": 0.0318,
-              "max": 0.0318,
+              "n": 3,
+              "median": 0.0319,
+              "min": 0.0319,
+              "max": 0.0319,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0318,
               "min": 0.0318,
               "max": 0.0318,
@@ -1983,6 +2823,7 @@
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -1992,14 +2833,14 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
               "median": 0.0332,
               "min": 0.0332,
               "max": 0.0332,
@@ -2008,22 +2849,23 @@
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "uniform_pm1",
           "in_dtype": "bf8_b",
@@ -2033,38 +2875,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0349,
-              "min": 0.0349,
-              "max": 0.0349,
+              "n": 3,
+              "median": 0.0316,
+              "min": 0.0316,
+              "max": 0.0316,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9997,
               "min": 0.9997,
               "max": 0.9997,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.031,
-              "min": 0.031,
-              "max": 0.031,
+              "n": 3,
+              "median": 0.0312,
+              "min": 0.0312,
+              "max": 0.0312,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 1024,
           "factor": "B",
           "dist": "uniform_pm1",
           "in_dtype": "bf4_b",
@@ -2074,30 +2917,882 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9944,
-              "min": 0.9944,
-              "max": 0.9944,
+              "n": 3,
+              "median": 0.9947,
+              "min": 0.9947,
+              "max": 0.9947,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1057,
-              "min": 0.1057,
-              "max": 0.1057,
+              "n": 3,
+              "median": 0.103,
+              "min": 0.103,
+              "max": 0.103,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
+              "n": 3,
               "median": 0.9998,
               "min": 0.9998,
               "max": 0.9998,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
+              "n": 3,
+              "median": 0.0286,
+              "min": 0.0286,
+              "max": 0.0286,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "C",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0332,
+              "min": 0.0332,
+              "max": 0.0332,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0331,
+              "min": 0.0331,
+              "max": 0.0331,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "C",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf8_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9954,
+              "min": 0.9954,
+              "max": 0.9954,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.1248,
+              "min": 0.1248,
+              "max": 0.1248,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9954,
+              "min": 0.9954,
+              "max": 0.9954,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.1247,
+              "min": 0.1247,
+              "max": 0.1247,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "C",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf4_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.575,
+              "min": 0.575,
+              "max": 0.575,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.8633,
+              "min": 0.8633,
+              "max": 0.8633,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.575,
+              "min": 0.575,
+              "max": 0.575,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.8633,
+              "min": 0.8633,
+              "max": 0.8633,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 1024,
+          "factor": "D",
+          "dist": "uniform_pm1",
+          "fp32_dest_acc": "unsupported_on_grayskull"
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0333,
+              "min": 0.0333,
+              "max": 0.0333,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0332,
+              "min": 0.0332,
+              "max": 0.0332,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0333,
+              "min": 0.0333,
+              "max": 0.0333,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0332,
+              "min": 0.0332,
+              "max": 0.0332,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0318,
+              "min": 0.0318,
+              "max": 0.0318,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0317,
+              "min": 0.0317,
+              "max": 0.0317,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0318,
+              "min": 0.0318,
+              "max": 0.0318,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0317,
+              "min": 0.0317,
+              "max": 0.0317,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "normal_0.05",
+          "in_dtype": "bf8_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0483,
+              "min": 0.0483,
+              "max": 0.0483,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0473,
+              "min": 0.0473,
+              "max": 0.0473,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "normal_0.05",
+          "in_dtype": "bf4_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9869,
+              "min": 0.9869,
+              "max": 0.9869,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.175,
+              "min": 0.175,
+              "max": 0.175,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0618,
+              "min": 0.0618,
+              "max": 0.0618,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "C",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0541,
+              "min": 0.0541,
+              "max": 0.0541,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "C",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf8_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9844,
+              "min": 0.9844,
+              "max": 0.9844,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.2253,
+              "min": 0.2253,
+              "max": 0.2253,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9844,
+              "min": 0.9844,
+              "max": 0.9844,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.2252,
+              "min": 0.2252,
+              "max": 0.2252,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "C",
+          "dist": "normal_0.05",
+          "in_dtype": "bf16",
+          "out_dtype": "bf4_b",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.4124,
+              "min": 0.4124,
+              "max": 0.4124,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.9327,
+              "min": 0.9327,
+              "max": 0.9327,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.4124,
+              "min": 0.4124,
+              "max": 0.4124,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.9327,
+              "min": 0.9327,
+              "max": 0.9327,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "D",
+          "dist": "normal_0.05",
+          "fp32_dest_acc": "unsupported_on_grayskull"
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0326,
+              "min": 0.0326,
+              "max": 0.0326,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0325,
+              "min": 0.0325,
+              "max": 0.0325,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi2",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9995,
+              "min": 0.9995,
+              "max": 0.9995,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0326,
+              "min": 0.0326,
+              "max": 0.0326,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0325,
+              "min": 0.0325,
+              "max": 0.0325,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0288,
+              "min": 0.0288,
+              "max": 0.0288,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
               "median": 0.0287,
               "min": 0.0287,
               "max": 0.0287,
@@ -2106,6 +3801,175 @@
           }
         },
         {
+          "matrix_n": 2048,
+          "factor": "A",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "LoFi",
+          "approx_mode": true,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0288,
+              "min": 0.0288,
+              "max": 0.0288,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9997,
+              "min": 0.9997,
+              "max": 0.9997,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0287,
+              "min": 0.0287,
+              "max": 0.0287,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf16",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf8_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0481,
+              "min": 0.0481,
+              "max": 0.0481,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9994,
+              "min": 0.9994,
+              "max": 0.9994,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0479,
+              "min": 0.0479,
+              "max": 0.0479,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
+          "factor": "B",
+          "dist": "uniform_pm1",
+          "in_dtype": "bf4_b",
+          "out_dtype": "bf16",
+          "fidelity": "HiFi4",
+          "approx_mode": false,
+          "fp32_dest_acc": null,
+          "vs_original_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9945,
+              "min": 0.9945,
+              "max": 0.9945,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.1051,
+              "min": 0.1051,
+              "max": 0.1051,
+              "stdev": 0.0
+            }
+          },
+          "vs_quantized_inputs": {
+            "pcc": {
+              "n": 3,
+              "median": 0.9996,
+              "min": 0.9996,
+              "max": 0.9996,
+              "stdev": 0.0
+            },
+            "rel_l2": {
+              "n": 3,
+              "median": 0.0459,
+              "min": 0.0459,
+              "max": 0.0459,
+              "stdev": 0.0
+            }
+          }
+        },
+        {
+          "matrix_n": 2048,
           "factor": "C",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -2115,38 +3979,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
+              "n": 3,
+              "median": 0.9993,
+              "min": 0.9993,
+              "max": 0.9993,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
+              "n": 3,
+              "median": 0.0522,
+              "min": 0.0522,
+              "max": 0.0522,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 2048,
           "factor": "C",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -2156,38 +4021,39 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9845,
+              "min": 0.9845,
+              "max": 0.9845,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.2258,
+              "min": 0.2258,
+              "max": 0.2258,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.9954,
-              "min": 0.9954,
-              "max": 0.9954,
+              "n": 3,
+              "median": 0.9845,
+              "min": 0.9845,
+              "max": 0.9845,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.1249,
-              "min": 0.1249,
-              "max": 0.1249,
+              "n": 3,
+              "median": 0.2258,
+              "min": 0.2258,
+              "max": 0.2258,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 2048,
           "factor": "C",
           "dist": "uniform_pm1",
           "in_dtype": "bf16",
@@ -2197,118 +4063,42 @@
           "fp32_dest_acc": null,
           "vs_original_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5757,
-              "min": 0.5757,
-              "max": 0.5757,
+              "n": 3,
+              "median": 0.4127,
+              "min": 0.4127,
+              "max": 0.4127,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8631,
-              "min": 0.8631,
-              "max": 0.8631,
+              "n": 3,
+              "median": 0.9328,
+              "min": 0.9328,
+              "max": 0.9328,
               "stdev": 0.0
             }
           },
           "vs_quantized_inputs": {
             "pcc": {
-              "n": 5,
-              "median": 0.5757,
-              "min": 0.5757,
-              "max": 0.5757,
+              "n": 3,
+              "median": 0.4127,
+              "min": 0.4127,
+              "max": 0.4127,
               "stdev": 0.0
             },
             "rel_l2": {
-              "n": 5,
-              "median": 0.8631,
-              "min": 0.8631,
-              "max": 0.8631,
+              "n": 3,
+              "median": 0.9328,
+              "min": 0.9328,
+              "max": 0.9328,
               "stdev": 0.0
             }
           }
         },
         {
+          "matrix_n": 2048,
           "factor": "D",
           "dist": "uniform_pm1",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": false,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          }
-        },
-        {
-          "factor": "D",
-          "dist": "uniform_pm1",
-          "in_dtype": "bf16",
-          "out_dtype": "bf16",
-          "fidelity": "HiFi4",
-          "approx_mode": false,
-          "fp32_dest_acc": true,
-          "vs_original_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          },
-          "vs_quantized_inputs": {
-            "pcc": {
-              "n": 5,
-              "median": 0.9997,
-              "min": 0.9997,
-              "max": 0.9997,
-              "stdev": 0.0
-            },
-            "rel_l2": {
-              "n": 5,
-              "median": 0.0332,
-              "min": 0.0332,
-              "max": 0.0332,
-              "stdev": 0.0
-            }
-          }
+          "fp32_dest_acc": "unsupported_on_grayskull"
         }
       ]
     }
@@ -2337,8 +4127,10 @@
       }
     ],
     "tt_kmd_version": "1.33",
-    "ttnn_version": "v0.55.0",
-    "git_commit": "25a8617",
+    "ttnn_version": null,
+    "git_commit": "376ab2b",
+    "git_dirty": true,
+    "git_diff_sha256": "7409a6c785ee44af",
     "kernel": "6.8.0-149-generic",
     "python": "3.10.12"
   }

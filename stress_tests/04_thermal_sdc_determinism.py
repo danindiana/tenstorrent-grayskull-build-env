@@ -39,34 +39,41 @@ def tensor_sha256(t: torch.Tensor) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def build_test_patterns(n: int) -> Dict[str, tuple]:
+    """Build genuinely non-degenerate test patterns (audit2 #8)."""
+    torch.manual_seed(314159)
+    # Phase-matched checkerboard: row/col alternating signs so x @ w1 sums constructively (non-zero!)
+    alt = torch.tensor([0.05, -0.05], dtype=torch.bfloat16)
+    x_cb = alt.repeat(n, n // 2)
+    w1_cb = alt.repeat(n, n // 2).T.contiguous()
+    w2_cb = alt.repeat(n, n // 2).T.contiguous()
+    # Walking-exponent scales spanning 2^-6 .. 2^0 across rows/cols
+    scales = torch.tensor([2.0 ** (-6 + (i % 7)) for i in range(n)], dtype=torch.bfloat16)
+    x_walk = (scales.unsqueeze(1) * 0.05).expand(n, n).contiguous()
+    w1_walk = (scales.unsqueeze(0) * 0.05).expand(n, n).contiguous()
+    w2_walk = torch.full((n, n), 0.02, dtype=torch.bfloat16)
+    return {
+        "gaussian": (
+            torch.randn((n, n), dtype=torch.bfloat16) * 0.1,
+            torch.randn((n, n), dtype=torch.bfloat16) * 0.1,
+            torch.randn((n, n), dtype=torch.bfloat16) * 0.1,
+        ),
+        "checkerboard": (x_cb, w1_cb, w2_cb),
+        "walking_exponents": (x_walk, w1_walk, w2_walk),
+    }
+
+
 def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder) -> Dict[str, object]:
     recorder.set_watch_devices([device_id])
     recorder.set_phase(f"sdc_cooldown_{label}")
-    wait_until_below(recorder, START_TEMP_C[device_id], timeout_s=90.0, device_id=device_id)
+    _, cool_reached = wait_until_below(recorder, START_TEMP_C[device_id], timeout_s=90.0, device_id=device_id)
     recorder.set_phase(f"sdc_torture_{label}")
 
     cfg = ttnn.init_device_compute_kernel_config(
         dev.arch(), math_fidelity=ttnn.MathFidelity.HiFi4, math_approx_mode=False
     )
 
-    torch.manual_seed(314159)
-    patterns = {
-        "gaussian": (
-            torch.randn((N, N), dtype=torch.bfloat16) * 0.1,
-            torch.randn((N, N), dtype=torch.bfloat16) * 0.1,
-            torch.randn((N, N), dtype=torch.bfloat16) * 0.1,
-        ),
-        "zeros": (
-            torch.zeros((N, N), dtype=torch.bfloat16),
-            torch.zeros((N, N), dtype=torch.bfloat16),
-            torch.zeros((N, N), dtype=torch.bfloat16),
-        ),
-        "alternating_sign": (
-            torch.tensor([0.05, -0.05], dtype=torch.bfloat16).repeat(N, N // 2),
-            torch.tensor([-0.05, 0.05], dtype=torch.bfloat16).repeat(N, N // 2),
-            torch.full((N, N), 0.02, dtype=torch.bfloat16),
-        ),
-    }
+    patterns = build_test_patterns(N)
 
     def run_pattern_once(x_p: torch.Tensor, w1_p: torch.Tensor, w2_p: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         with torch.no_grad():
@@ -100,13 +107,14 @@ def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder
             w1t.deallocate(True)
             w2t.deallocate(True)
 
-    # Multi-pattern golden checks before sustained heat
+    # Multi-pattern golden checks before sustained heat, and re-verified after heat
     pattern_checks: Dict[str, Dict[str, object]] = {}
     for pname, (xp, w1p, w2p) in patterns.items():
         out_p, ref_p = run_pattern_once(xp, w1p, w2p)
         diff = (out_p.float() - ref_p).abs().max().item()
         pattern_checks[pname] = {
             "sha256_prefix": tensor_sha256(out_p)[:16],
+            "output_max_abs": round(out_p.float().abs().max().item(), 6),
             "max_abs_diff_vs_fp32": round(diff, 6),
             "nan_or_inf": bool(torch.isnan(out_p).any().item() or torch.isinf(out_p).any().item()),
         }
@@ -217,8 +225,9 @@ def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder
         "total_heater_gemms": total_heaters,
         "bit_mismatches": bit_mismatches,
         "nan_inf_events": nan_inf_events,
-        "temp_start_c": min(temps) if temps else None,
+        "temp_start_c": checkpoints[0]["temp_c"] if checkpoints else None,
         "temp_peak_c": max(temps) if temps else None,
+        "cooldown_target_reached": cool_reached,
         "checkpoints": checkpoints,
     }
 
@@ -232,15 +241,15 @@ def main() -> int:
 
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        devs[0].enable_program_cache()
-        devs[1].enable_program_cache()
         try:
+            verify_device_mapping(devs)
+            devs[0].enable_program_cache()
+            devs[1].enable_program_cache()
             cards.append(run_sdc_torture(devs[0], 0, "e150", 45.0, recorder))
             cards.append(run_sdc_torture(devs[1], 1, "e75", 45.0, recorder))
-        except ThermalAbort as e:
-            aborted = str(e)
-            print("THERMAL ABORT:", e)
+        except (ThermalAbort, KeyboardInterrupt) as e:
+            aborted = f"{type(e).__name__}: {e}"
+            print("ABORT:", aborted)
         finally:
             ttnn.CloseDevices(devs)
     finally:

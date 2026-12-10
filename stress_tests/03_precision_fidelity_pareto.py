@@ -69,7 +69,7 @@ def sweep_card(dev, device_id: int, label: str, idle_floor_w: float, recorder) -
             check_guard(recorder)
             cfg_label = f"{dt_name}/{fid_name}"
             recorder.set_phase(f"cool_{label}")
-            wait_until_below(recorder, START_TEMP_C[device_id], timeout_s=60.0, device_id=device_id)
+            _, _reached = wait_until_below(recorder, START_TEMP_C[device_id], timeout_s=60.0, device_id=device_id)
             recorder.set_phase(f"{label}_{dt_name}_{fid_name}")
 
             compute_cfg = ttnn.init_device_compute_kernel_config(
@@ -125,8 +125,8 @@ def sweep_card(dev, device_id: int, label: str, idle_floor_w: float, recorder) -
                     "marginal_power_w": marg_w,
                     "avg_aiclk_mhz": avg_clk,
                     "tflops_per_ghz": tflops / (avg_clk / 1000.0) if avg_clk > 0 else 0.0,
-                    "tflops_per_watt": tflops / avg_w if avg_w > 0 else 0.0,
-                    "tflops_per_marginal_watt": tflops / marg_w if marg_w > 1.0 else 0.0,
+                    "tflops_per_watt": tflops / avg_w if avg_w > 0 else None,
+                    "tflops_per_marginal_watt": tflops / marg_w if marg_w > 1.0 else None,
                     "avg_temp_c": avg_temp,
                 }
             )
@@ -162,9 +162,10 @@ def sweep_card(dev, device_id: int, label: str, idle_floor_w: float, recorder) -
             "marginal_power_w": round(mpw_s["median"], 2),
             "avg_aiclk_mhz": round(clk_s["median"], 1),
             "tflops_per_ghz": round(tfg_s["median"], 3),
-            "tflops_per_watt": round(tfw_s["median"], 4),
-            "tflops_per_marginal_watt": round(tfmw_s["median"], 4),
-            "peak_temp_c": round(tmp_s["max"], 2),
+            "tflops_per_watt": round(tfw_s["median"], 4) if tfw_s.get("n") else None,
+            "tflops_per_marginal_watt": round(tfmw_s["median"], 4) if tfmw_s.get("n") else None,
+            "max_window_mean_temp_c": round(tmp_s["max"], 2) if tmp_s.get("n") else None,
+            "peak_temp_c": round(tmp_s["max"], 2) if tmp_s.get("n") else None,
         }
         entries.append(row)
         print(
@@ -190,10 +191,10 @@ def main() -> int:
 
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        devs[0].enable_program_cache()
-        devs[1].enable_program_cache()
         try:
+            verify_device_mapping(devs)
+            devs[0].enable_program_cache()
+            devs[1].enable_program_cache()
             recorder.set_phase("idle_post_open")
             t_lo = recorder.now_elapsed()
             time.sleep(10.0)

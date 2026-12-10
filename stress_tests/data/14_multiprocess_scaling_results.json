@@ -1,0 +1,240 @@
+{
+  "experiment": "14_multiprocess_dual_scaling",
+  "aborted": null,
+  "runs": [
+    {
+      "0": {
+        "device_id": 0,
+        "tflops": 21.03473515520625,
+        "gemms": 18368,
+        "duration_s": 15.001845036000304,
+        "stopped_early": false
+      },
+      "hung_pids": [],
+      "mode": "solo_e150",
+      "start_state": {
+        "0": {
+          "temp_c": 36.864,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "0": {
+        "device_id": 0,
+        "tflops": 21.17033261211575,
+        "gemms": 18488,
+        "duration_s": 15.00313799000105,
+        "stopped_early": false
+      },
+      "1": {
+        "error": "no_result_timeout"
+      },
+      "hung_pids": [
+        90364
+      ],
+      "mode": "dual",
+      "start_state": {
+        "0": {
+          "temp_c": 42.56,
+          "target_reached": true
+        },
+        "1": {
+          "temp_c": 56.96,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "1": {
+        "device_id": 1,
+        "tflops": 14.355578270240766,
+        "gemms": 12536,
+        "duration_s": 15.002310324000064,
+        "stopped_early": false
+      },
+      "hung_pids": [],
+      "mode": "solo_e75",
+      "start_state": {
+        "1": {
+          "temp_c": 43.52,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "1": {
+        "device_id": 1,
+        "tflops": 13.948498492527591,
+        "gemms": 12184,
+        "duration_s": 15.006599187001484,
+        "stopped_early": false
+      },
+      "hung_pids": [],
+      "mode": "solo_e75",
+      "start_state": {
+        "1": {
+          "temp_c": 50.816,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "0": {
+        "device_id": 0,
+        "tflops": 21.12376658436426,
+        "gemms": 18448,
+        "duration_s": 15.00367964399993,
+        "stopped_early": false
+      },
+      "hung_pids": [],
+      "mode": "solo_e150",
+      "start_state": {
+        "0": {
+          "temp_c": 36.608,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "0": {
+        "device_id": 0,
+        "error": "BrokenBarrierError: "
+      },
+      "1": {
+        "error": "no_result_timeout"
+      },
+      "hung_pids": [
+        92619
+      ],
+      "mode": "dual",
+      "start_state": {
+        "0": {
+          "temp_c": 42.368,
+          "target_reached": true
+        },
+        "1": {
+          "temp_c": 53.12,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "1": {
+        "device_id": 1,
+        "tflops": 14.127337659561846,
+        "gemms": 12336,
+        "duration_s": 15.001472419000493,
+        "stopped_early": false
+      },
+      "hung_pids": [],
+      "mode": "solo_e75",
+      "start_state": {
+        "1": {
+          "temp_c": 45.696,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "0": {
+        "device_id": 0,
+        "tflops": 21.0245681953625,
+        "gemms": 18360,
+        "duration_s": 15.002562491999925,
+        "stopped_early": false
+      },
+      "1": {
+        "error": "no_result_timeout"
+      },
+      "hung_pids": [
+        94118
+      ],
+      "mode": "dual",
+      "start_state": {
+        "0": {
+          "temp_c": 34.176,
+          "target_reached": true
+        },
+        "1": {
+          "temp_c": 52.736,
+          "target_reached": true
+        }
+      }
+    },
+    {
+      "0": {
+        "device_id": 0,
+        "tflops": 21.151782835695492,
+        "gemms": 18472,
+        "duration_s": 15.00330000699978,
+        "stopped_early": false
+      },
+      "hung_pids": [],
+      "mode": "solo_e150",
+      "start_state": {
+        "0": {
+          "temp_c": 31.04,
+          "target_reached": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "solo_e150": {
+      "n": 3,
+      "median": 21.1238,
+      "min": 21.0347,
+      "max": 21.1518,
+      "stdev": 0.0499
+    },
+    "solo_e75": {
+      "n": 3,
+      "median": 14.1273,
+      "min": 13.9485,
+      "max": 14.3556,
+      "stdev": 0.1666
+    },
+    "dual_e150": {
+      "n": 2,
+      "median": 21.0975,
+      "min": 21.0246,
+      "max": 21.1703,
+      "stdev": 0.0729
+    },
+    "dual_e75": {
+      "n": 0
+    }
+  },
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": null,
+    "git_commit": "376ab2b",
+    "git_dirty": true,
+    "git_diff_sha256": "8cc44c1ac724fcdd",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "experiment": "13_idle_floor_hysteresis",
+  "aborted": null,
+  "cards": [
+    {
+      "device_id": 0,
+      "card_type": "e150",
+      "n_pre": 119,
+      "n_post": 715,
+      "leakage_fit": {
+        "p_at_40c_w": 51.526,
+        "w_per_c": 0.1684,
+        "r2": 0.0076,
+        "max_abs_residual_w": 6.256,
+        "temp_range_c": [
+          35.07,
+          43.39
+        ]
+      },
+      "hysteresis_bins": [
+        {
+          "temp_bin_c": 35,
+          "pre_w": 45.0,
+          "post_w": 52.0,
+          "delta_w": 7.0
+        },
+        {
+          "temp_bin_c": 36,
+          "pre_w": 45.0,
+          "post_w": 52.0,
+          "delta_w": 7.0
+        },
+        {
+          "temp_bin_c": 37,
+          "pre_w": 45.0,
+          "post_w": 52.0,
+          "delta_w": 7.0
+        },
+        {
+          "temp_bin_c": 38,
+          "pre_w": 45.0,
+          "post_w": 52.0,
+          "delta_w": 7.0
+        }
+      ],
+      "mean_post_minus_pre_at_equal_t_w": 7.0,
+      "verdict": "state_change_offset",
+      "pre_aiclk_values_mhz": [
+        1202.0
+      ],
+      "pre_vcore_mean_v": 0.86,
+      "pre_power_mean_w": 45.0,
+      "pre_temp_range_c": [
+        35.65,
+        38.4
+      ],
+      "post_aiclk_values_mhz": [
+        1202.0
+      ],
+      "post_vcore_mean_v": 0.86,
+      "post_power_mean_w": 52.06,
+      "post_temp_range_c": [
+        35.07,
+        43.39
+      ]
+    },
+    {
+      "device_id": 1,
+      "card_type": "e75",
+      "n_pre": 120,
+      "n_post": 715,
+      "leakage_fit": {
+        "p_at_40c_w": 11.858,
+        "w_per_c": 1.2911,
+        "r2": 0.7014,
+        "max_abs_residual_w": 4.681,
+        "temp_range_c": [
+          54.34,
+          65.41
+        ]
+      },
+      "hysteresis_bins": [],
+      "verdict": "no_temperature_overlap_cannot_separate",
+      "pre_aiclk_values_mhz": [
+        1000.0
+      ],
+      "pre_vcore_mean_v": 0.76,
+      "pre_power_mean_w": 28.0,
+      "pre_temp_range_c": [
+        54.34,
+        56.13
+      ],
+      "post_aiclk_values_mhz": [
+        1000.0
+      ],
+      "post_vcore_mean_v": 0.76,
+      "post_power_mean_w": 38.59,
+      "post_temp_range_c": [
+        57.47,
+        65.41
+      ]
+    }
+  ],
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": null,
+    "git_commit": "376ab2b",
+    "git_dirty": true,
+    "git_diff_sha256": "8cc44c1ac724fcdd",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
+  }
+}

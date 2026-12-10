@@ -4,11 +4,11 @@
 Experiment 02 attributed low H2D/D2H bandwidth to CPU-side TILE_LAYOUT swizzling, but never
 varied layout and never read the negotiated PCIe link. This test:
   1. Records negotiated link speed/width per card (sysfs).
-  2. Measures H2D/D2H for ROW_MAJOR vs TILE layout and bfloat16 vs bfloat8_b, with repeats.
+  2. Measures H2D/D2H for ROW_MAJOR vs TILE layout (bfloat16), with repeats.
      If ROW_MAJOR bandwidth >> TILE bandwidth, host swizzle is the bottleneck; if both are
      equal and far below link rate, the limit is elsewhere (driver / DMA / pinning).
-  3. Measures on-device GEMM with a batched, amortized timing (N GEMMs, one sync) so the
-     compute figure is not launch-latency-bound, then recomputes the PCIe-vs-compute crossover.
+  3. Measures on-device GEMM (HiFi4, matching Exp 02) with batched amortized timing (N GEMMs,
+     one sync) so the compute figure is not launch-latency-bound, then recomputes crossover.
 
 NOT RUN YET. Expected runtime ~3-5 min. Output: data/06_pcie_layout_results.json
 """
@@ -48,7 +48,7 @@ def xfer_once(dev, pt: torch.Tensor, layout, dtype) -> Dict[str, float]:
 
 def bench_card(dev, device_id: int, label: str, rec) -> Dict[str, object]:
     rec.set_phase(f"t06_{label}")
-    cfg = ttnn.init_device_compute_kernel_config(dev.arch(), math_fidelity=ttnn.MathFidelity.HiFi2, math_approx_mode=False)
+    cfg = ttnn.init_device_compute_kernel_config(dev.arch(), math_fidelity=ttnn.MathFidelity.HiFi4, math_approx_mode=False)
     pts: List[Dict[str, object]] = []
     for n in DIMS:
         check_guard(rec)
@@ -101,15 +101,15 @@ def main() -> int:
     aborted = None
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        devs[0].enable_program_cache()
-        devs[1].enable_program_cache()
         try:
+            verify_device_mapping(devs)
+            devs[0].enable_program_cache()
+            devs[1].enable_program_cache()
             results.append(bench_card(devs[0], 0, "e150", rec))
             results.append(bench_card(devs[1], 1, "e75", rec))
-        except ThermalAbort as e:
-            aborted = str(e)
-            print("THERMAL ABORT:", e)
+        except (ThermalAbort, KeyboardInterrupt) as e:
+            aborted = f"{type(e).__name__}: {e}"
+            print("ABORT:", aborted)
         finally:
             ttnn.CloseDevices(devs)
     finally:

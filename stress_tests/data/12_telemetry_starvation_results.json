@@ -1,0 +1,121 @@
+{
+  "experiment": "12_telemetry_gil_starvation",
+  "aborted": null,
+  "nominal_hz": 4.0,
+  "activities": {
+    "idle_sleep_5s": {
+      "window_s": 5.005,
+      "samples": 20,
+      "effective_hz": 4.0,
+      "median_gap_s": 0.251,
+      "p95_gap_s": 0.251,
+      "max_gap_s": 0.251,
+      "activity_wall_s": 5.005
+    },
+    "create_devices": {
+      "window_s": 1.401,
+      "samples": 0,
+      "effective_hz": 0.0,
+      "median_gap_s": 1.401,
+      "p95_gap_s": 1.401,
+      "max_gap_s": 1.401,
+      "activity_wall_s": 1.401
+    },
+    "first_call_compile": {
+      "window_s": 0.279,
+      "samples": 0,
+      "effective_hz": 0.0,
+      "median_gap_s": 0.279,
+      "p95_gap_s": 0.279,
+      "max_gap_s": 0.279,
+      "activity_wall_s": 0.279
+    },
+    "h2d_8192_tile": {
+      "window_s": 0.228,
+      "samples": 0,
+      "effective_hz": 0.0,
+      "median_gap_s": 0.228,
+      "p95_gap_s": 0.228,
+      "max_gap_s": 0.228,
+      "activity_wall_s": 0.228
+    },
+    "d2h_8192_tile": {
+      "window_s": 0.217,
+      "samples": 0,
+      "effective_hz": 0.0,
+      "median_gap_s": 0.217,
+      "p95_gap_s": 0.217,
+      "max_gap_s": 0.217,
+      "activity_wall_s": 0.217
+    },
+    "matmul_burst_4s": {
+      "window_s": 4.007,
+      "samples": 2,
+      "effective_hz": 0.5,
+      "median_gap_s": 1.274,
+      "p95_gap_s": 1.274,
+      "max_gap_s": 1.564,
+      "activity_wall_s": 4.007
+    },
+    "one_long_sync": {
+      "window_s": 0.317,
+      "samples": 0,
+      "effective_hz": 0.0,
+      "median_gap_s": 0.317,
+      "p95_gap_s": 0.317,
+      "max_gap_s": 0.317,
+      "activity_wall_s": 0.317
+    }
+  },
+  "guard_latency": [
+    {
+      "activity": "idle",
+      "detection_latency_s": 0.152,
+      "reaction_latency_s": 0.049,
+      "total_latency_s": 0.2
+    },
+    {
+      "activity": "long_sync",
+      "detection_latency_s": 3.804,
+      "reaction_latency_s": 0.0,
+      "total_latency_s": 3.804
+    },
+    {
+      "activity": "h2d_8192",
+      "detection_latency_s": 3.145,
+      "reaction_latency_s": 0.007,
+      "total_latency_s": 3.151
+    }
+  ],
+  "environment": {
+    "pcie_links": [
+      {
+        "device_id": 0,
+        "card_type": "e150",
+        "current_link_speed": "16.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      },
+      {
+        "device_id": 1,
+        "card_type": "e75",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "4",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "tt_fw_bundle_ver": "80.17.0.0",
+        "tt_arc_fw_ver": "1.7.0.0"
+      }
+    ],
+    "tt_kmd_version": "1.33",
+    "ttnn_version": null,
+    "git_commit": "376ab2b",
+    "git_dirty": true,
+    "git_diff_sha256": "8cc44c1ac724fcdd",
+    "kernel": "6.8.0-149-generic",
+    "python": "3.10.12"
+  }
+}

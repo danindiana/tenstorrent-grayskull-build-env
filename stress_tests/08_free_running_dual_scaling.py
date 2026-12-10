@@ -39,7 +39,7 @@ FLOPS = 2.0 * N**3
 RUN_S = 15.0
 REPEATS = 3
 BATCHES = [1, 2, 4, 8, 16, 32, 64]
-START_TEMP_C = 55.0  # e75 idles warm; do not wait for unreachable temps
+START_TEMP_C = {0: 45.0, 1: 62.0}  # reachable post-stress equilibria per card (audit2 #10)
 
 
 class Card:
@@ -119,11 +119,12 @@ def main() -> int:
     out: Dict[str, object] = {"experiment": "08_free_running_dual_scaling", "aborted": None}
     try:
         devs = ttnn.CreateDevices([0, 1])
-        verify_device_mapping(devs)
-        devs[0].enable_program_cache()
-        devs[1].enable_program_cache()
-        c0, c1 = Card(devs[0], "e150"), Card(devs[1], "e75")
+        c0 = c1 = None
         try:
+            verify_device_mapping(devs)
+            devs[0].enable_program_cache()
+            devs[1].enable_program_cache()
+            c0, c1 = Card(devs[0], "e150"), Card(devs[1], "e75")
             # Part 1: dispatch amortization (short windows, both cards, randomized order)
             rec.set_phase("t08_amortization")
             amort: Dict[str, Dict[str, object]] = {c.label: {} for c in (c0, c1)}
@@ -135,21 +136,27 @@ def main() -> int:
                     print(f"  [amort] {c.label} batch={b:2d} -> {amort[c.label][str(b)]['median']:.2f} TF")
             out["amortization"] = amort
 
-            # Parts 2 + 3: randomized repeats
+            # Parts 2 + 3: genuinely randomized repeats (audit2 #9)
             modes = ["solo_e150", "solo_e75", "free_dual", "lockstep_dual"]
             acc: Dict[str, List[Dict[str, object]]] = {m: [] for m in modes}
-            order = [m for _ in range(REPEATS) for m in random.Random(2).sample(modes, len(modes))]
+            rng = random.Random(2)
+            order = [m for _ in range(REPEATS) for m in rng.sample(modes, len(modes))]
             for m in order:
                 rec.set_phase(f"t08_{m}")
-                wait_until_below(rec, START_TEMP_C, timeout_s=120)
                 if m == "solo_e150":
-                    acc[m].append({"e150": solo(c0, 8, RUN_S, rec)})
+                    _, _r = wait_until_below(rec, START_TEMP_C[0], timeout_s=90, device_id=0)
+                    acc[m].append({"e150": solo(c0, 8, RUN_S, rec), "cool_reached": _r})
                 elif m == "solo_e75":
-                    acc[m].append({"e75": solo(c1, 8, RUN_S, rec)})
+                    _, _r = wait_until_below(rec, START_TEMP_C[1], timeout_s=90, device_id=1)
+                    acc[m].append({"e75": solo(c1, 8, RUN_S, rec), "cool_reached": _r})
                 elif m == "free_dual":
-                    acc[m].append(threaded([c0, c1], 8, RUN_S, rec))
+                    _, _r0 = wait_until_below(rec, START_TEMP_C[0], timeout_s=90, device_id=0)
+                    _, _r1 = wait_until_below(rec, START_TEMP_C[1], timeout_s=90, device_id=1)
+                    acc[m].append({**threaded([c0, c1], 8, RUN_S, rec), "cool_reached": (_r0 and _r1)})
                 else:
-                    acc[m].append(lockstep(c0, c1, RUN_S, rec))
+                    _, _r0 = wait_until_below(rec, START_TEMP_C[0], timeout_s=90, device_id=0)
+                    _, _r1 = wait_until_below(rec, START_TEMP_C[1], timeout_s=90, device_id=1)
+                    acc[m].append({**lockstep(c0, c1, RUN_S, rec), "cool_reached": (_r0 and _r1)})
                 print(f"  [{m}] {acc[m][-1]}")
             out["runs"] = acc
 
@@ -171,12 +178,13 @@ def main() -> int:
                     }
             out["summary"] = summary
             print("  summary:", summary)
-        except ThermalAbort as e:
-            out["aborted"] = str(e)
-            print("THERMAL ABORT:", e)
+        except (ThermalAbort, KeyboardInterrupt) as e:
+            out["aborted"] = f"{type(e).__name__}: {e}"
+            print("ABORT:", out["aborted"])
         finally:
             for c in (c0, c1):
-                c.free()
+                if c is not None:
+                    c.free()
             ttnn.CloseDevices(devs)
     finally:
         rec.stop_and_save()

@@ -533,8 +533,10 @@ def plot_07_accuracy_confound_isolation() -> None:
         fontweight="bold",
     )
 
-    # Panel 1: Factor A (fidelity x approx_mode) for both distributions
-    fa = [x for x in pts if x.get("factor") == "A"]
+    # Panel 1: Factor A (fidelity x approx_mode) — prefer N=2048 if present, else all
+    target_n = 2048 if any(x.get("matrix_n") == 2048 for x in pts) else (pts[0].get("matrix_n") if pts else None)
+    sub = [x for x in pts if target_n is None or x.get("matrix_n") == target_n]
+    fa = [x for x in sub if x.get("factor") == "A"]
     fids = ["HiFi4", "HiFi2", "LoFi"]
     idx = np.arange(len(fids))
     w = 0.2
@@ -560,8 +562,8 @@ def plot_07_accuracy_confound_isolation() -> None:
     ax1.legend(fontsize=8.0, ncol=2)
 
     # Panel 2: Factors B (input dtype) & C (output dtype) on normal_0.05
-    fb = [x for x in pts if x.get("factor") == "B" and x.get("dist") == "normal_0.05"]
-    fc = [x for x in pts if x.get("factor") == "C" and x.get("dist") == "normal_0.05"]
+    fb = [x for x in sub if x.get("factor") == "B" and x.get("dist") == "normal_0.05"]
+    fc = [x for x in sub if x.get("factor") == "C" and x.get("dist") == "normal_0.05"]
     labels = [f"in={x['in_dtype']}\nout=bf16" for x in fb] + [f"in=bf16\nout={x['out_dtype']}" for x in fc]
     orig_v = [x["vs_original_inputs"]["rel_l2"]["median"] for x in fb + fc]
     quant_v = [x["vs_quantized_inputs"]["rel_l2"]["median"] for x in fb + fc]
@@ -791,6 +793,275 @@ def plot_10_marginal_efficiency() -> None:
     print("Wrote", out)
 
 
+def plot_11_gemm_timing_validation() -> None:
+    p = DATA_DIR / "11_gemm_timing_validation_results.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    cards = d.get("cards", [])
+    if len(cards) < 2:
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.6))
+    fig.suptitle(
+        "Experiment 11: Large-N GEMM Timing Validation (Audit2 #1)\n"
+        "(Slope vs Batch-16 vs Dependent Chain vs Readback Fence across N = 2048, 3072, 4096)",
+        fontsize=12,
+        fontweight="bold",
+    )
+
+    # Panel 1: HiFi4 & LoFi dependent-chain vs batch-16 TFLOP/s on e150 and e75
+    dims = sorted({x["matrix_n"] for x in cards[0]["points"]})
+    x = np.arange(len(dims))
+    w = 0.18
+    for ci, (card, col) in enumerate([(cards[0], C_E150), (cards[1], C_E75)]):
+        h4 = {r["matrix_n"]: r for r in card["points"] if r["fidelity"] == "HiFi4"}
+        lf = {r["matrix_n"]: r for r in card["points"] if r["fidelity"] == "LoFi"}
+        b16_h4 = [h4[n]["tflops_batch16_as_exp02"] for n in dims]
+        chn_h4 = [h4[n]["tflops_dependent_chain"] for n in dims]
+        chn_lf = [lf[n]["tflops_dependent_chain"] for n in dims]
+        off = (-1.5 if ci == 0 else 0.5) * w
+        ax1.bar(x + off, b16_h4, w, color=col, alpha=0.45, label=f"{card['card_type']} HiFi4 Batch-16")
+        ax1.bar(x + off + w, chn_h4, w, color=col, label=f"{card['card_type']} HiFi4 Dep. Chain")
+        ax1.plot(x + off + w, chn_lf, "D--", ms=5, color=C_GOOD if ci == 0 else C_WARN, lw=1.6, label=f"{card['card_type']} LoFi Dep. Chain")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([f"N={n}" for n in dims])
+    ax1.set_ylabel("Validated Throughput (TFLOP/s)")
+    ax1.set_title("Independent Batch-16 vs Dependent Chain Throughput", loc="left")
+    ax1.grid(True, axis="y", ls="--", lw=0.5)
+    ax1.legend(fontsize=7.8, ncol=2)
+
+    # Panel 2: Time vs GEMM count linearity for e150 HiFi4 (sync vs readback)
+    h4_e150 = [r for r in cards[0]["points"] if r["fidelity"] == "HiFi4"]
+    cols = [C_E150, C_DUAL, C_GOOD]
+    for r, col in zip(h4_e150, cols):
+        ks = sorted(int(k) for k in r["sync_times_s"].keys())
+        ts_sync = [r["sync_times_s"][str(k)] * 1e3 for k in ks]
+        ts_rb = [r["readback_times_s"][str(k)] * 1e3 for k in ks]
+        ax2.plot(ks, ts_sync, "o-", color=col, lw=2.0, label=f"e150 N={r['matrix_n']} sync (R²={r['linear_fit_r2']:.5f}, PCC={r['output_pcc_vs_fp32']:.4f})")
+        ax2.plot(ks, ts_rb, "x:", color=col, lw=1.4, alpha=0.8)
+    ax2.set_xlabel("Number of GEMMs Dispatched (k)")
+    ax2.set_ylabel("Total Wall Time (ms)")
+    ax2.set_title("e150 HiFi4 Count Linearity (solid=sync, dotted=readback)", loc="left")
+    ax2.grid(True, ls="--", lw=0.5)
+    ax2.legend(fontsize=8.0)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.90])
+    out = PLOTS_DIR / "11_gemm_timing_validation.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_12_telemetry_starvation() -> None:
+    p = DATA_DIR / "12_telemetry_starvation_results.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    acts = d.get("activities", {})
+    guards = d.get("guard_latency", [])
+    if not acts:
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.6))
+    fig.suptitle(
+        "Experiment 12: Python-Thread Telemetry GIL Starvation & Thermal-Guard Latency (Audit2 #2, #15)",
+        fontsize=12.2,
+        fontweight="bold",
+    )
+
+    names = list(acts.keys())
+    hz = [acts[k]["effective_hz"] for k in names]
+    gaps = [acts[k]["max_gap_s"] or 0.0 for k in names]
+    idx = np.arange(len(names))
+    ax1.bar(idx - 0.18, hz, 0.36, color=C_E150, label="Effective Sample Rate (Hz)")
+    ax1.axhline(4.0, color=C_GOOD, ls="--", lw=1.2, label="Nominal 4.0 Hz")
+    ax1.set_xticks(idx)
+    ax1.set_xticklabels([n.replace("_", "\n") for n in names], fontsize=7.8)
+    ax1.set_ylabel("Effective Sample Rate (Hz)")
+    ax1.set_title("Sampler Rate & Worst Blind Gap by Main-Thread Activity", loc="left")
+    ax1.grid(True, axis="y", ls="--", lw=0.5)
+    ax1b = ax1.twinx()
+    ax1b.bar(idx + 0.18, gaps, 0.36, color=C_DANGER, alpha=0.8, label="Max Blind Gap (s)")
+    ax1b.set_ylabel("Max Inter-Sample Blind Gap (s)", color=C_DANGER)
+    ax1b.tick_params(axis="y", colors=C_DANGER)
+    l1, lb1 = ax1.get_legend_handles_labels()
+    l2, lb2 = ax1b.get_legend_handles_labels()
+    ax1.legend(l1 + l2, lb1 + lb2, loc="upper right", fontsize=8.0)
+
+    if guards:
+        g_lbls = [g["activity"] for g in guards]
+        det = [g.get("detection_latency_s") or 0.0 for g in guards]
+        rct = [g.get("reaction_latency_s") or 0.0 for g in guards]
+        ix2 = np.arange(len(g_lbls))
+        ax2.bar(ix2, det, 0.45, color=C_WARN, label="Detection Latency (sampler blind time)")
+        ax2.bar(ix2, rct, 0.45, bottom=det, color=C_DANGER, label="Reaction Latency (cooperative check)")
+        for i, (a, b) in enumerate(zip(det, rct)):
+            ax2.text(i, a + b + 0.05, f"{a + b:.2f} s", ha="center", va="bottom", fontsize=9, fontweight="bold")
+        ax2.set_xticks(ix2)
+        ax2.set_xticklabels(g_lbls)
+        ax2.set_ylabel("Guard Latency (seconds)")
+        ax2.set_ylim(0, max([a + b for a, b in zip(det, rct)] or [1.0]) * 1.3)
+        ax2.set_title("Induced Thermal-Trip Detection & Reaction Latency", loc="left")
+        ax2.grid(True, axis="y", ls="--", lw=0.5)
+        ax2.legend(fontsize=8.5)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    out = PLOTS_DIR / "12_telemetry_gil_starvation.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_13_idle_floor_hysteresis() -> None:
+    p = DATA_DIR / "13_idle_floor_hysteresis_results.json"
+    tel_p = DATA_DIR / "13_idle_floor_hysteresis_telemetry.csv"
+    if not p.exists() or not tel_p.exists():
+        return
+    d = json.loads(p.read_text())
+    tel = load_csv(tel_p)
+    cards = d.get("cards", [])
+    if len(cards) < 2:
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.6))
+    fig.suptitle(
+        "Experiment 13: Idle Power Floor vs Silicon Temperature — Leakage vs State Hysteresis (Audit2 #3)",
+        fontsize=12.2,
+        fontweight="bold",
+    )
+
+    for ax, card, col in [(ax1, cards[0], C_E150), (ax2, cards[1], C_E75)]:
+        ct = card["card_type"]
+        pre = [r for r in tel if r["card_type"] == ct and r["phase"] == f"t13_{ct}_pre_idle"]
+        post = [r for r in tel if r["card_type"] == ct and r["phase"] == f"t13_{ct}_post_idle"]
+        tx0, px0 = xy_series(pre, "temp_c", "power_w")
+        tx1, px1 = xy_series(post, "temp_c", "power_w")
+        if tx0:
+            ax.scatter(tx0, px0, s=18, color=C_GOOD, alpha=0.8, label=f"Pre-stress idle (mean {card.get('pre_power_mean_w')} W)")
+        if tx1:
+            ax.scatter(tx1, px1, s=14, color=col, alpha=0.65, label=f"Post-stress cooldown (mean {card.get('post_power_mean_w')} W)")
+        fit = card.get("leakage_fit", {})
+        if fit and fit.get("temp_range_c"):
+            xs = np.linspace(fit["temp_range_c"][0], fit["temp_range_c"][1], 50)
+            ys = fit["p_at_40c_w"] + fit["w_per_c"] * (xs - 40.0)
+            ax.plot(xs, ys, "--", color=C_WARN, lw=1.8, label=f"Fit: {fit['p_at_40c_w']:.1f}W@40C + {fit['w_per_c']:.2f}W/°C (R²={fit['r2']})")
+        verdict = card.get("verdict", "")
+        delta = card.get("mean_post_minus_pre_at_equal_t_w")
+        sub = f"Verdict: {verdict}" + (f" (equal-T Δ = {delta:+.2f} W)" if delta is not None else "")
+        ax.set_title(f"Grayskull {ct} — {sub}", loc="left", fontsize=10.2)
+        ax.set_xlabel("ASIC Temperature (°C)")
+        ax.set_ylabel("Idle Board Power (W)")
+        ax.grid(True, ls="--", lw=0.5)
+        ax.legend(fontsize=8.0)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    out = PLOTS_DIR / "13_idle_floor_hysteresis.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
+def plot_14_multiprocess_scaling() -> None:
+    p14 = DATA_DIR / "14_multiprocess_scaling_results.json"
+    p08 = DATA_DIR / "08_free_running_scaling_results.json"
+    if not p14.exists():
+        return
+    d14 = json.loads(p14.read_text())
+    s14 = d14.get("summary", {})
+    if not s14:
+        return
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.5))
+    fig.suptitle(
+        "Experiment 14: Multi-Process Dual-Card Scaling (No Shared GIL) vs Threads & Lockstep (Audit2 #4)",
+        fontsize=12.2,
+        fontweight="bold",
+    )
+
+    cats, v0, v1, notes = [], [], [], []
+    if s14.get("solo_e150", {}).get("n") and s14.get("solo_e75", {}).get("n"):
+        a, b = s14["solo_e150"]["median"], s14["solo_e75"]["median"]
+        cats.append("Solo Sum\n(Exp 14 Ideal)")
+        v0.append(a)
+        v1.append(b)
+        notes.append(f"{a + b:.2f} TF\n(100.0%)")
+    if s14.get("dual_e150", {}).get("n") and s14.get("dual_e75", {}).get("n"):
+        a, b = s14["dual_e150"]["median"], s14["dual_e75"]["median"]
+        sc = s14.get("scaling_vs_solo_sum", 0.0) * 100.0
+        cats.append("Multi-Process\n(1 Proc / Card)")
+        v0.append(a)
+        v1.append(b)
+        notes.append(f"{a + b:.2f} TF\n({sc:.1f}%)")
+    elif s14.get("dual_e150", {}).get("n"):
+        a = s14["dual_e150"]["median"]
+        cats.append("Multi-Process\n(Exp 14 UMD Lock)")
+        v0.append(a)
+        v1.append(0.0)
+        notes.append(f"{a:.2f} TF\n(e75 hung)")
+    if p08.exists():
+        s08 = json.loads(p08.read_text()).get("summary", {})
+        for key, lbl in [("lockstep_dual", "Lockstep 3:2\n(Exp 08)"), ("free_dual", "2 Python Threads\n(Exp 08 GIL)")]:
+            if key in s08:
+                a, b = s08[key]["e150_tflops"]["median"], s08[key]["e75_tflops"]["median"]
+                sc = s08[key]["scaling_vs_solo_sum"] * 100.0
+                cats.append(lbl)
+                v0.append(a)
+                v1.append(b)
+                notes.append(f"{a + b:.2f} TF\n({sc:.1f}%)")
+
+    if cats:
+        idx = np.arange(len(cats))
+        ax1.bar(idx, v0, 0.5, color=C_E150, label="e150 TFLOP/s")
+        ax1.bar(idx, v1, 0.5, bottom=v0, color=C_E75, label="e75 TFLOP/s")
+        for i, note in enumerate(notes):
+            ax1.text(i, v0[i] + v1[i] + 0.7, note, ha="center", va="bottom", fontsize=8.8, fontweight="bold")
+        ax1.set_xticks(idx)
+        ax1.set_xticklabels(cats, fontsize=8.5)
+        ax1.set_ylim(0, max([a + b for a, b in zip(v0, v1)]) * 1.32)
+        ax1.set_ylabel("Combined Throughput (TFLOP/s)")
+        ax1.set_title("Dual-Card Scaling Across Dispatch Architectures", loc="left")
+        ax1.grid(True, axis="y", ls="--", lw=0.5)
+        ax1.legend(loc="upper center", ncol=2, fontsize=8.5)
+
+    # Panel 2: Per-card retention comparison
+    ret_lbls, r_e150, r_e75 = [], [], []
+    if "e150_retention" in s14:
+        ret_lbls.append("Multi-Process\n(Exp 14)")
+        r_e150.append(s14["e150_retention"] * 100.0)
+        r_e75.append(s14["e75_retention"] * 100.0)
+    if p08.exists():
+        s08 = json.loads(p08.read_text()).get("summary", {})
+        for key, lbl in [("lockstep_dual", "Lockstep 3:2\n(Exp 08)"), ("free_dual", "2 Threads\n(Exp 08)")]:
+            if key in s08:
+                ret_lbls.append(lbl)
+                r_e150.append(s08[key]["e150_retention"] * 100.0)
+                r_e75.append(s08[key]["e75_retention"] * 100.0)
+    if ret_lbls:
+        idx2 = np.arange(len(ret_lbls))
+        w = 0.35
+        b0 = ax2.bar(idx2 - w / 2, r_e150, w, color=C_E150, label="e150 retention (%)")
+        b1 = ax2.bar(idx2 + w / 2, r_e75, w, color=C_E75, label="e75 retention (%)")
+        for bars in (b0, b1):
+            for bar in bars:
+                h = bar.get_height()
+                ax2.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        ax2.axhline(100.0, color=C_GOOD, ls="--", lw=1.1, alpha=0.8)
+        ax2.set_xticks(idx2)
+        ax2.set_xticklabels(ret_lbls)
+        ax2.set_ylim(0, 120)
+        ax2.set_ylabel("Per-Card Throughput Retention (% of Solo)")
+        ax2.set_title("Per-Card Retention: Host GIL vs True Multi-Process", loc="left")
+        ax2.grid(True, axis="y", ls="--", lw=0.5)
+        ax2.legend()
+
+    plt.tight_layout(rect=[0, 0, 1, 0.92])
+    out = PLOTS_DIR / "14_multiprocess_dual_scaling.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print("Wrote", out)
+
+
 def main() -> int:
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     plot_01_thermal_stress()
@@ -803,6 +1074,10 @@ def main() -> int:
     plot_08_free_running_scaling()
     plot_09_overlapped_pipeline()
     plot_10_marginal_efficiency()
+    plot_11_gemm_timing_validation()
+    plot_12_telemetry_starvation()
+    plot_13_idle_floor_hysteresis()
+    plot_14_multiprocess_scaling()
     return 0
 
 
