@@ -1,0 +1,14 @@
+# Cloned upstream repositories, build trees, caches, and virtual environments
+repos/
+tools-venv/
+downloads/
+logs/
+
+# Python / editor / OS artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+*.swp
+*.swo
