@@ -50,3 +50,4 @@ tt-verify-hw
 - [`02_hardware_and_firmware_inventory.md`](02_hardware_and_firmware_inventory.md) — Hardware, KMD, hugepages, and firmware reference
 - [`03_build_setup_and_versions.md`](03_build_setup_and_versions.md) — Pinned versions, build fixes, and rollback steps
 - [`04_verification_and_quickstart.md`](04_verification_and_quickstart.md) — Live test results and daily usage guide
+- [`stress_tests/`](stress_tests/README.md) — Dual-card thermal/power/throughput stress tests, 4 novel hardware experiments (PCIe roofline, precision/fidelity Pareto, SHA-256 thermal SDC torture, heterogeneous `e150+e75` pipelining), raw datasets, and rendered plots

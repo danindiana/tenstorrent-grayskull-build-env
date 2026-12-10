@@ -1,0 +1,211 @@
+{
+  "experiment": "03_precision_fidelity_pareto",
+  "cards": [
+    {
+      "device_id": 0,
+      "card_type": "e150",
+      "matrix_n": 2048,
+      "entries": [
+        {
+          "dtype": "bfloat16",
+          "fidelity": "HiFi4",
+          "label": "bfloat16/HiFi4",
+          "tflops": 19.304,
+          "pcc_vs_fp32": 0.999321,
+          "rel_l2_error": 0.054161,
+          "avg_power_w": 103.59,
+          "tflops_per_watt": 0.1863,
+          "peak_temp_c": 41.41,
+          "gemms": 8992
+        },
+        {
+          "dtype": "bfloat16",
+          "fidelity": "HiFi2",
+          "label": "bfloat16/HiFi2",
+          "tflops": 20.63,
+          "pcc_vs_fp32": 0.999542,
+          "rel_l2_error": 0.033332,
+          "avg_power_w": 87.55,
+          "tflops_per_watt": 0.2356,
+          "peak_temp_c": 41.54,
+          "gemms": 9608
+        },
+        {
+          "dtype": "bfloat16",
+          "fidelity": "LoFi",
+          "label": "bfloat16/LoFi",
+          "tflops": 21.478,
+          "pcc_vs_fp32": 0.99963,
+          "rel_l2_error": 0.031825,
+          "avg_power_w": 77.61,
+          "tflops_per_watt": 0.2767,
+          "peak_temp_c": 41.15,
+          "gemms": 10004
+        },
+        {
+          "dtype": "bfloat8_b",
+          "fidelity": "HiFi4",
+          "label": "bfloat8_b/HiFi4",
+          "tflops": 26.123,
+          "pcc_vs_fp32": 0.984389,
+          "rel_l2_error": 0.229653,
+          "avg_power_w": 108.38,
+          "tflops_per_watt": 0.241,
+          "peak_temp_c": 44.03,
+          "gemms": 12168
+        },
+        {
+          "dtype": "bfloat8_b",
+          "fidelity": "HiFi2",
+          "label": "bfloat8_b/HiFi2",
+          "tflops": 28.426,
+          "pcc_vs_fp32": 0.98303,
+          "rel_l2_error": 0.24389,
+          "avg_power_w": 90.12,
+          "tflops_per_watt": 0.3154,
+          "peak_temp_c": 43.2,
+          "gemms": 13240
+        },
+        {
+          "dtype": "bfloat8_b",
+          "fidelity": "LoFi",
+          "label": "bfloat8_b/LoFi",
+          "tflops": 30.804,
+          "pcc_vs_fp32": 0.981704,
+          "rel_l2_error": 0.258273,
+          "avg_power_w": 79.68,
+          "tflops_per_watt": 0.3866,
+          "peak_temp_c": 42.69,
+          "gemms": 14348
+        },
+        {
+          "dtype": "bfloat4_b",
+          "fidelity": "HiFi2",
+          "label": "bfloat4_b/HiFi2",
+          "tflops": 33.364,
+          "pcc_vs_fp32": 0.407295,
+          "rel_l2_error": 0.933802,
+          "avg_power_w": 84.48,
+          "tflops_per_watt": 0.3949,
+          "peak_temp_c": 42.69,
+          "gemms": 15540
+        },
+        {
+          "dtype": "bfloat4_b",
+          "fidelity": "LoFi",
+          "label": "bfloat4_b/LoFi",
+          "tflops": 35.907,
+          "pcc_vs_fp32": 0.407295,
+          "rel_l2_error": 0.933802,
+          "avg_power_w": 73.67,
+          "tflops_per_watt": 0.4874,
+          "peak_temp_c": 41.98,
+          "gemms": 16724
+        }
+      ]
+    },
+    {
+      "device_id": 1,
+      "card_type": "e75",
+      "matrix_n": 2048,
+      "entries": [
+        {
+          "dtype": "bfloat16",
+          "fidelity": "HiFi4",
+          "label": "bfloat16/HiFi4",
+          "tflops": 13.429,
+          "pcc_vs_fp32": 0.999321,
+          "rel_l2_error": 0.054161,
+          "avg_power_w": 56.05,
+          "tflops_per_watt": 0.2396,
+          "peak_temp_c": 60.54,
+          "gemms": 6256
+        },
+        {
+          "dtype": "bfloat16",
+          "fidelity": "HiFi2",
+          "label": "bfloat16/HiFi2",
+          "tflops": 16.493,
+          "pcc_vs_fp32": 0.999542,
+          "rel_l2_error": 0.033332,
+          "avg_power_w": 52.44,
+          "tflops_per_watt": 0.3145,
+          "peak_temp_c": 61.5,
+          "gemms": 7684
+        },
+        {
+          "dtype": "bfloat16",
+          "fidelity": "LoFi",
+          "label": "bfloat16/LoFi",
+          "tflops": 17.43,
+          "pcc_vs_fp32": 0.99963,
+          "rel_l2_error": 0.031825,
+          "avg_power_w": 53.36,
+          "tflops_per_watt": 0.3267,
+          "peak_temp_c": 62.34,
+          "gemms": 8120
+        },
+        {
+          "dtype": "bfloat8_b",
+          "fidelity": "HiFi4",
+          "label": "bfloat8_b/HiFi4",
+          "tflops": 16.971,
+          "pcc_vs_fp32": 0.984389,
+          "rel_l2_error": 0.229653,
+          "avg_power_w": 54.5,
+          "tflops_per_watt": 0.3114,
+          "peak_temp_c": 64.45,
+          "gemms": 7904
+        },
+        {
+          "dtype": "bfloat8_b",
+          "fidelity": "HiFi2",
+          "label": "bfloat8_b/HiFi2",
+          "tflops": 22.709,
+          "pcc_vs_fp32": 0.98303,
+          "rel_l2_error": 0.24389,
+          "avg_power_w": 55.77,
+          "tflops_per_watt": 0.4072,
+          "peak_temp_c": 65.22,
+          "gemms": 10576
+        },
+        {
+          "dtype": "bfloat8_b",
+          "fidelity": "LoFi",
+          "label": "bfloat8_b/LoFi",
+          "tflops": 25.228,
+          "pcc_vs_fp32": 0.981704,
+          "rel_l2_error": 0.258273,
+          "avg_power_w": 53.99,
+          "tflops_per_watt": 0.4673,
+          "peak_temp_c": 65.02,
+          "gemms": 11748
+        },
+        {
+          "dtype": "bfloat4_b",
+          "fidelity": "HiFi2",
+          "label": "bfloat4_b/HiFi2",
+          "tflops": 26.71,
+          "pcc_vs_fp32": 0.407295,
+          "rel_l2_error": 0.933802,
+          "avg_power_w": 55.87,
+          "tflops_per_watt": 0.4781,
+          "peak_temp_c": 66.37,
+          "gemms": 12440
+        },
+        {
+          "dtype": "bfloat4_b",
+          "fidelity": "LoFi",
+          "label": "bfloat4_b/LoFi",
+          "tflops": 29.129,
+          "pcc_vs_fp32": 0.407295,
+          "rel_l2_error": 0.933802,
+          "avg_power_w": 53.12,
+          "tflops_per_watt": 0.5484,
+          "peak_temp_c": 66.88,
+          "gemms": 13568
+        }
+      ]
+    }
+  ]
+}

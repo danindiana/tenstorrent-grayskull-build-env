@@ -1,0 +1,209 @@
+{
+  "experiment": "02_pcie_roofline_asymmetry",
+  "cards": [
+    {
+      "device_id": 0,
+      "card_type": "e150",
+      "points": [
+        {
+          "matrix_n": 128,
+          "tensor_mb": 0.0312,
+          "arithmetic_intensity_flops_per_byte": 42.7,
+          "h2d_gbps": 0.4,
+          "d2h_gbps": 0.362,
+          "compute_ms": 0.047,
+          "e2e_ms": 0.216,
+          "compute_tflops": 0.088,
+          "e2e_tflops": 0.019,
+          "compute_time_fraction": 0.22
+        },
+        {
+          "matrix_n": 256,
+          "tensor_mb": 0.125,
+          "arithmetic_intensity_flops_per_byte": 85.3,
+          "h2d_gbps": 0.642,
+          "d2h_gbps": 0.888,
+          "compute_ms": 0.059,
+          "e2e_ms": 0.503,
+          "compute_tflops": 0.569,
+          "e2e_tflops": 0.067,
+          "compute_time_fraction": 0.117
+        },
+        {
+          "matrix_n": 512,
+          "tensor_mb": 0.5,
+          "arithmetic_intensity_flops_per_byte": 170.7,
+          "h2d_gbps": 0.733,
+          "d2h_gbps": 1.482,
+          "compute_ms": 0.111,
+          "e2e_ms": 1.59,
+          "compute_tflops": 2.429,
+          "e2e_tflops": 0.169,
+          "compute_time_fraction": 0.069
+        },
+        {
+          "matrix_n": 1024,
+          "tensor_mb": 2.0,
+          "arithmetic_intensity_flops_per_byte": 341.3,
+          "h2d_gbps": 0.575,
+          "d2h_gbps": 1.566,
+          "compute_ms": 0.289,
+          "e2e_ms": 9.353,
+          "compute_tflops": 7.419,
+          "e2e_tflops": 0.23,
+          "compute_time_fraction": 0.031
+        },
+        {
+          "matrix_n": 1536,
+          "tensor_mb": 4.5,
+          "arithmetic_intensity_flops_per_byte": 512.0,
+          "h2d_gbps": 0.569,
+          "d2h_gbps": 1.209,
+          "compute_ms": 0.618,
+          "e2e_ms": 20.947,
+          "compute_tflops": 11.723,
+          "e2e_tflops": 0.346,
+          "compute_time_fraction": 0.03
+        },
+        {
+          "matrix_n": 2048,
+          "tensor_mb": 8.0,
+          "arithmetic_intensity_flops_per_byte": 682.7,
+          "h2d_gbps": 0.548,
+          "d2h_gbps": 1.134,
+          "compute_ms": 1.298,
+          "e2e_ms": 38.669,
+          "compute_tflops": 13.234,
+          "e2e_tflops": 0.444,
+          "compute_time_fraction": 0.034
+        },
+        {
+          "matrix_n": 3072,
+          "tensor_mb": 18.0,
+          "arithmetic_intensity_flops_per_byte": 1024.0,
+          "h2d_gbps": 0.527,
+          "d2h_gbps": 0.948,
+          "compute_ms": 3.565,
+          "e2e_ms": 91.662,
+          "compute_tflops": 16.263,
+          "e2e_tflops": 0.633,
+          "compute_time_fraction": 0.039
+        },
+        {
+          "matrix_n": 4096,
+          "tensor_mb": 32.0,
+          "arithmetic_intensity_flops_per_byte": 1365.3,
+          "h2d_gbps": 0.521,
+          "d2h_gbps": 0.619,
+          "compute_ms": 7.185,
+          "e2e_ms": 170.454,
+          "compute_tflops": 19.129,
+          "e2e_tflops": 0.806,
+          "compute_time_fraction": 0.042
+        }
+      ]
+    },
+    {
+      "device_id": 1,
+      "card_type": "e75",
+      "points": [
+        {
+          "matrix_n": 128,
+          "tensor_mb": 0.0312,
+          "arithmetic_intensity_flops_per_byte": 42.7,
+          "h2d_gbps": 0.281,
+          "d2h_gbps": 0.293,
+          "compute_ms": 0.06,
+          "e2e_ms": 0.271,
+          "compute_tflops": 0.07,
+          "e2e_tflops": 0.015,
+          "compute_time_fraction": 0.221
+        },
+        {
+          "matrix_n": 256,
+          "tensor_mb": 0.125,
+          "arithmetic_intensity_flops_per_byte": 85.3,
+          "h2d_gbps": 0.418,
+          "d2h_gbps": 0.747,
+          "compute_ms": 0.078,
+          "e2e_ms": 0.636,
+          "compute_tflops": 0.429,
+          "e2e_tflops": 0.053,
+          "compute_time_fraction": 0.123
+        },
+        {
+          "matrix_n": 512,
+          "tensor_mb": 0.5,
+          "arithmetic_intensity_flops_per_byte": 170.7,
+          "h2d_gbps": 0.482,
+          "d2h_gbps": 1.139,
+          "compute_ms": 0.156,
+          "e2e_ms": 2.1,
+          "compute_tflops": 1.719,
+          "e2e_tflops": 0.128,
+          "compute_time_fraction": 0.074
+        },
+        {
+          "matrix_n": 1024,
+          "tensor_mb": 2.0,
+          "arithmetic_intensity_flops_per_byte": 341.3,
+          "h2d_gbps": 0.474,
+          "d2h_gbps": 1.287,
+          "compute_ms": 0.491,
+          "e2e_ms": 8.285,
+          "compute_tflops": 4.372,
+          "e2e_tflops": 0.259,
+          "compute_time_fraction": 0.059
+        },
+        {
+          "matrix_n": 1536,
+          "tensor_mb": 4.5,
+          "arithmetic_intensity_flops_per_byte": 512.0,
+          "h2d_gbps": 0.501,
+          "d2h_gbps": 1.095,
+          "compute_ms": 1.41,
+          "e2e_ms": 18.729,
+          "compute_tflops": 5.139,
+          "e2e_tflops": 0.387,
+          "compute_time_fraction": 0.075
+        },
+        {
+          "matrix_n": 2048,
+          "tensor_mb": 8.0,
+          "arithmetic_intensity_flops_per_byte": 682.7,
+          "h2d_gbps": 0.5,
+          "d2h_gbps": 1.091,
+          "compute_ms": 2.395,
+          "e2e_ms": 33.112,
+          "compute_tflops": 7.174,
+          "e2e_tflops": 0.519,
+          "compute_time_fraction": 0.072
+        },
+        {
+          "matrix_n": 3072,
+          "tensor_mb": 18.0,
+          "arithmetic_intensity_flops_per_byte": 1024.0,
+          "h2d_gbps": 0.469,
+          "d2h_gbps": 0.937,
+          "compute_ms": 8.76,
+          "e2e_ms": 87.758,
+          "compute_tflops": 6.619,
+          "e2e_tflops": 0.661,
+          "compute_time_fraction": 0.1
+        },
+        {
+          "matrix_n": 4096,
+          "tensor_mb": 32.0,
+          "arithmetic_intensity_flops_per_byte": 1365.3,
+          "h2d_gbps": 0.386,
+          "d2h_gbps": 0.549,
+          "compute_ms": 17.053,
+          "e2e_ms": 197.907,
+          "compute_tflops": 8.059,
+          "e2e_tflops": 0.694,
+          "compute_time_fraction": 0.086
+        }
+      ]
+    }
+  ]
+}
