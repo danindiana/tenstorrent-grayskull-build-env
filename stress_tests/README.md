@@ -27,7 +27,7 @@ All telemetry is sampled lock-free from the Linux kernel's `tenstorrent` `hwmon`
 | `dual_simultaneous` (60s, lockstep 3:2) | **e150 + e75** | 66,465 + 44,310 | **31.72 TF/s** (`19.03 + 12.69`) | `104.9 W` + `55.8 W` | `46.1 °C` / `69.4 °C` | `1202 MHz` / `523–1000 MHz` (avg `621 MHz`) |
 | `final_cooldown` (25s) | e150 / e75 | — | — | `54.1 W` / `42.1 W` | `44.0 °C` / `68.8 °C` | `1202 MHz` / `1000 MHz` |
 
-- **92.8% Lockstep Scaling (Sustained 60s):** `31.72 / (20.81 + 13.35) = 92.8%` under single-thread `3:2` lockstep dispatch (`96.4%` in Experiment 08's shorter 15s cooled-start windows).
+- **92.8% Lockstep Scaling (Sustained 60s):** `31.72 / (20.81 + 13.35) = 92.8%` under single-thread `3:2` lockstep dispatch (`96.4%` in Experiment 08's shorter 15s cooled-start windows). *(Run-to-run scaling varies by ~2–3 percentage points — e.g., `95.8%` vs. `92.8%` in Exp 01 and `97.9%` vs. `96.4%` in Exp 08 across separate sessions — reflecting normal `e75` starting-temperature and 56 W TDP-throttling variance.)*
 - **Power-Capped e75 vs Unthrottled e150:** The `e150` stays locked at `1202 MHz` (`~110 W`, `46.9 °C` peak), while every sustained `e75` number is power-capped at `~56 W` (`621–635 MHz` average AICLK, `69.4 °C` peak).
 - **Post-Stress Idle Elevation:** Both cards idle notably higher after stress (`54.1 W` vs `44.0 W` on `e150`; `42.1 W` vs `29.0 W` on `e75`) — investigated directly in Experiments 10 and 13.
 
@@ -64,8 +64,11 @@ All telemetry is sampled lock-free from the Linux kernel's `tenstorrent` `hwmon`
 
 ![Thermal SDC & Determinism Torture](plots/04_thermal_sdc_determinism.png)
 
-- **Non-Degenerate Edge-Case Patterns Verified:** Re-run post-`audit2.md` with three distinct, non-zero-output test patterns — `gaussian` (`832c77c71a5144e9`, `max_abs = 2.02`), phase-matched `checkerboard` (`8d18c6fc33e3c1e0`, `max_abs = 0.111`), and `walking_exponents` (`97b042b4dca11842`, `max_abs = 55,040.0`) — yielding pairwise-distinct SHA-256 digests that match **bit-for-bit across both SKUs** (`0` NaN/Inf).
-- **Sustained Heater Checkpoints:** Across **3,108 checkpoints** on `e150` (`32.2 → 40.8 °C`, `24,864` heater GEMMs) and **2,462 checkpoints** on `e75` (`45.4 → 54.1 °C`, `19,696` heater GEMMs): **0 bit mismatches and 0 NaN/Inf events**.
+- **Non-Degenerate High-Variety Patterns Verified Across Full 2-Stage MLP:** Re-run with three spatially rich, non-cancelling patterns whose final outputs (`sin(gelu(x @ w1) @ w2) + 0.1 * exp(...)`) each produce hundreds of distinct `bfloat16` values and pairwise-distinct SHA-256 digests matching **bit-for-bit across both SKUs** (`0` NaN/Inf):
+  - `gaussian`: `832c77c71a5144e9` (`746` unique bf16 values, `max_abs = 2.016`, `std = 0.550`)
+  - `checkerboard` (2D `(-1)^(i+j)` + aperiodic ramps + non-cancelling `w2`): `cc3d3903f3778084` (`324` unique bf16 values, `max_abs = 0.465`, `std = 0.207`)
+  - `walking_exponents` (`2^-6..2^0` exponent-band determinism check — intended for repeatability across exponent ranges, not as an accuracy benchmark): `19613d91774b7abd` (`199` unique bf16 values, `max_abs = 0.316`, `std = 0.037`)
+- **Sustained Heater Checkpoints:** Across **3,237 checkpoints** on `e150` (`32.1 → 40.7 °C`, `25,896` heater GEMMs) and **2,587 checkpoints** on `e75` (`45.4 → 55.2 °C`, `20,696` heater GEMMs): **0 bit mismatches and 0 NaN/Inf events**.
 - *(Caveat from `audit2.md`: this is a thermal self-consistency check on warm-started silicon, rather than an ambient cold-boot-to-max-temp sweep.)*
 
 ---

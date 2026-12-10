@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Novel Experiment 04 (Audited): Silent Data Corruption (SDC) & Thermal Determinism Torture.
 
-Implements audit fixes (#11, #12, #15, #16):
+Implements audit fixes (#11, #12, #15, #16, audit2 #8):
   - Exact FP32 reference matches device chain (removed torch.clamp mismatch)
   - Waits for reachable cooldown before starting each card and reports actual start temperature
-  - Adds multi-pattern data-sensitivity self-checks (Gaussian, all-zeros, alternating +/-0.05)
+  - Adds non-degenerate high-variety pattern checks (Gaussian, 2D checkerboard, walking exponents)
   - Guards min(temps)/max(temps) against empty checkpoint lists and always writes JSON in finally
 """
 
 from __future__ import annotations
 
 import hashlib
+import math
 import sys
 import time
 from pathlib import Path
@@ -39,19 +40,43 @@ def tensor_sha256(t: torch.Tensor) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def mlp_reference(x_p: torch.Tensor, w1_p: torch.Tensor, w2_p: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Exact FP32 2-stage MLP reference matching the device chain: sin(gelu(x@w1)@w2) + 0.1*exp(...)."""
+    with torch.no_grad():
+        h_ref = torch.nn.functional.gelu(x_p.float() @ w1_p.float())
+        y_ref = h_ref @ w2_p.float()
+        z_ref = torch.sin(y_ref) + torch.exp(y_ref) * 0.1
+    return y_ref, z_ref
+
+
 def build_test_patterns(n: int) -> Dict[str, tuple]:
-    """Build genuinely non-degenerate test patterns (audit2 #8)."""
+    """Build genuinely non-degenerate, high-variety test patterns across the full 2-stage MLP."""
     torch.manual_seed(314159)
-    # Phase-matched checkerboard: row/col alternating signs so x @ w1 sums constructively (non-zero!)
-    alt = torch.tensor([0.05, -0.05], dtype=torch.bfloat16)
-    x_cb = alt.repeat(n, n // 2)
-    w1_cb = alt.repeat(n, n // 2).T.contiguous()
-    w2_cb = alt.repeat(n, n // 2).T.contiguous()
-    # Walking-exponent scales spanning 2^-6 .. 2^0 across rows/cols
-    scales = torch.tensor([2.0 ** (-6 + (i % 7)) for i in range(n)], dtype=torch.bfloat16)
-    x_walk = (scales.unsqueeze(1) * 0.05).expand(n, n).contiguous()
-    w1_walk = (scales.unsqueeze(0) * 0.05).expand(n, n).contiguous()
-    w2_walk = torch.full((n, n), 0.02, dtype=torch.bfloat16)
+    inv_sqrt = 1.0 / math.sqrt(n)
+    ii = torch.arange(n, dtype=torch.float32).unsqueeze(1)
+    jj = torch.arange(n, dtype=torch.float32).unsqueeze(0)
+    i_int = torch.arange(n).unsqueeze(1)
+    j_int = torch.arange(n).unsqueeze(0)
+
+    # 2D sign checkerboard (-1)^(i+j) with aperiodic spatial envelopes and non-cancelling w2
+    sx = torch.where(((i_int + j_int) % 2) == 0, 1.0, -1.0)
+    x_cb = (sx * (0.4 + 0.6 * torch.sin(0.13 * ii + 0.29 * jj).abs()) * (1.8 * inv_sqrt)).to(torch.bfloat16)
+    w1_cb = (sx * (0.4 + 0.6 * torch.cos(0.17 * ii - 0.23 * jj).abs()) * (1.8 * inv_sqrt)).to(torch.bfloat16)
+    w2_cb = (torch.sin(0.11 * ii + 0.37 * jj) * (2.2 * inv_sqrt)).to(torch.bfloat16)
+
+    # Walking-exponent scales spanning 2^-6 .. 2^0 across 2D coprime indices with aperiodic signs
+    ex_x = -6 + ((i_int * 7 + j_int * 13) % 7)
+    sx_w = torch.where(torch.sin(0.19 * ii - 0.31 * jj) >= 0, 1.0, -1.0)
+    x_walk = (sx_w * torch.pow(2.0, ex_x.float()) * (4.5 * inv_sqrt)).to(torch.bfloat16)
+
+    ex_w1 = -6 + ((i_int * 11 + j_int * 5) % 7)
+    sw1_w = torch.where(torch.cos(0.23 * ii + 0.17 * jj) >= 0, 1.0, -1.0)
+    w1_walk = (sw1_w * torch.pow(2.0, ex_w1.float()) * (4.5 * inv_sqrt)).to(torch.bfloat16)
+
+    ex_w2 = -5 + ((i_int * 3 + j_int * 19) % 6)
+    sw2_w = torch.where(torch.sin(0.29 * ii + 0.41 * jj) >= 0, 1.0, -1.0)
+    w2_walk = (sw2_w * torch.pow(2.0, ex_w2.float()) * (6.5 * inv_sqrt)).to(torch.bfloat16)
+
     return {
         "gaussian": (
             torch.randn((n, n), dtype=torch.bfloat16) * 0.1,
@@ -76,10 +101,7 @@ def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder
     patterns = build_test_patterns(N)
 
     def run_pattern_once(x_p: torch.Tensor, w1_p: torch.Tensor, w2_p: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        with torch.no_grad():
-            h_ref = torch.nn.functional.gelu(x_p.float() @ w1_p.float())
-            y_ref = h_ref @ w2_p.float()
-            z_ref = torch.sin(y_ref) + torch.exp(y_ref) * 0.1
+        _, z_ref = mlp_reference(x_p, w1_p, w2_p)
 
         xt = ttnn.from_torch(x_p, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
         w1t = ttnn.from_torch(w1_p, dtype=ttnn.bfloat16, layout=ttnn.TILE_LAYOUT, device=dev)
@@ -115,6 +137,8 @@ def run_sdc_torture(dev, device_id: int, label: str, duration_s: float, recorder
         pattern_checks[pname] = {
             "sha256_prefix": tensor_sha256(out_p)[:16],
             "output_max_abs": round(out_p.float().abs().max().item(), 6),
+            "output_std": round(out_p.float().std().item(), 6),
+            "output_unique_bf16": int(torch.unique(out_p).numel()),
             "max_abs_diff_vs_fp32": round(diff, 6),
             "nan_or_inf": bool(torch.isnan(out_p).any().item() or torch.isinf(out_p).any().item()),
         }

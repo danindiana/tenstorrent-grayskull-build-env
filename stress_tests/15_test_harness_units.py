@@ -288,9 +288,28 @@ def test_sdc_alternating_pattern_is_nondegenerate(monkeypatch):
     spec = importlib.util.spec_from_file_location("exp04_pat", HERE / "04_thermal_sdc_determinism.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    pats = mod.build_test_patterns(64)
-    for name, (x, w1, _w2) in pats.items():
-        assert (x.float() @ w1.float()).abs().max().item() > 0, f"pattern {name} produced zero matmul"
+    for n in (64, 256):
+        z_zero = mod.mlp_reference(
+            torch.zeros((n, n), dtype=torch.bfloat16),
+            torch.zeros((n, n), dtype=torch.bfloat16),
+            torch.zeros((n, n), dtype=torch.bfloat16),
+        )[1].to(torch.bfloat16)
+        zero_sha = mod.tensor_sha256(z_zero)
+        pats = mod.build_test_patterns(n)
+        seen_shas = set()
+        for name, (x, w1, w2) in pats.items():
+            assert (x.float() @ w1.float()).abs().max().item() > 0, f"pattern {name} produced zero h1 at n={n}"
+            y_ref, z_ref = mod.mlp_reference(x, w1, w2)
+            assert y_ref.abs().max().item() > 1e-2, f"pattern {name} cancelled to zero after w2 at n={n}"
+            z_bf16 = z_ref.to(torch.bfloat16)
+            uniq = int(torch.unique(z_bf16).numel())
+            std = float(z_bf16.float().std().item())
+            sha = mod.tensor_sha256(z_bf16)
+            assert uniq >= 100, f"pattern {name} final output has too few unique values ({uniq}) at n={n}"
+            assert std > 1e-2, f"pattern {name} final output is nearly constant (std={std}) at n={n}"
+            assert sha != zero_sha, f"pattern {name} collapsed to all-zeros pipeline hash at n={n}"
+            assert sha not in seen_shas, f"pattern {name} collided with another pattern at n={n}"
+            seen_shas.add(sha)
 
 
 def test_sha256_is_bit_sensitive(monkeypatch):
@@ -365,9 +384,10 @@ def test_committed_data_not_older_than_script(script, data_fname):
 
 
 def test_committed_04_patterns_are_nondegenerate():
-    """Verify Experiment 04 committed data uses non-degenerate patterns with pairwise distinct hashes."""
+    """Verify Experiment 04 committed data uses non-degenerate patterns with rich, pairwise-distinct outputs."""
     d = json.loads((HERE / "data" / "04_sdc_determinism_results.json").read_text())
     expected_patterns = {"gaussian", "checkerboard", "walking_exponents"}
+    degenerate_zero_hash = "8d18c6fc33e3c1e0"  # constant sin(0)+0.1*exp(0)=0.1 hash for N=1024 bf16
     per_card_hashes = []
     for card in d["cards"]:
         checks = card["pattern_checks"]
@@ -375,6 +395,15 @@ def test_committed_04_patterns_are_nondegenerate():
         hashes = []
         for pname, info in checks.items():
             assert info["output_max_abs"] > 0, f"{card['card_type']} pattern {pname} collapsed to zero"
+            assert info.get("output_unique_bf16", 0) >= 100, (
+                f"{card['card_type']} pattern {pname} output has too few unique bf16 values: {info}"
+            )
+            assert (info.get("output_std") or 0.0) > 1e-2, (
+                f"{card['card_type']} pattern {pname} output is nearly constant: {info}"
+            )
+            assert info["sha256_prefix"] != degenerate_zero_hash, (
+                f"{card['card_type']} pattern {pname} produced the degenerate constant-0.1 hash"
+            )
             assert info["nan_or_inf"] is False
             hashes.append(info["sha256_prefix"])
         assert len(set(hashes)) == len(hashes), f"Duplicate pattern SHA-256 hashes on {card['card_type']}: {checks}"

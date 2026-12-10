@@ -253,7 +253,7 @@ The [`stress_tests/`](stress_tests/README.md) directory houses a comprehensive, 
 | **01** | [`01_sustained_thermal_stress.py`](stress_tests/01_sustained_thermal_stress.py) | `e150` `20.81 TF/s` (`110.1 W`, `1202 MHz`, `46.9 °C`); `e75` `13.35 TF/s` (TDP-capped `56.2 W`, `635 MHz`, `66.1 °C`); **3:2 lockstep dual `31.72 TF/s` (`92.8%` scaling)** | [`01_thermal_power_throughput_timeline.png`](stress_tests/plots/01_thermal_power_throughput_timeline.png) |
 | **02** | [`02_pcie_roofline_asymmetry.py`](stress_tests/02_pcie_roofline_asymmetry.py) | Single-GEMM workloads remain transfer-bound (`8.7–22.6×`) up to `N=4096`; batching exposes peak silicon compute | [`02_pcie_roofline_asymmetry.png`](stress_tests/plots/02_pcie_roofline_asymmetry.png) |
 | **03** | [`03_precision_fidelity_pareto.py`](stress_tests/03_precision_fidelity_pareto.py) | Precision × fidelity Pareto across `bf16` / `bf8_b` / `bf4_b` and `HiFi4` / `HiFi2` / `LoFi` | [`03_precision_fidelity_pareto.png`](stress_tests/plots/03_precision_fidelity_pareto.png) |
-| **04** | [`04_thermal_sdc_determinism.py`](stress_tests/04_thermal_sdc_determinism.py) | 3 distinct non-degenerate patterns + 5,570 checkpoints (`e150` + `e75`): **0 bit mismatches, 0 NaN/Inf**, bit-identical SHA-256 across both SKUs | [`04_thermal_sdc_determinism.png`](stress_tests/plots/04_thermal_sdc_determinism.png) |
+| **04** | [`04_thermal_sdc_determinism.py`](stress_tests/04_thermal_sdc_determinism.py) | 3 high-variety non-degenerate patterns (`199–746` unique bf16 outputs) + 5,824 checkpoints (`e150` + `e75`): **0 bit mismatches, 0 NaN/Inf**, bit-identical SHA-256 across both SKUs | [`04_thermal_sdc_determinism.png`](stress_tests/plots/04_thermal_sdc_determinism.png) |
 | **05** | [`05_dual_card_heterogeneous_pipeline.py`](stress_tests/05_dual_card_heterogeneous_pipeline.py) | Optimal asymmetric DP split `6:4` achieves **`36.96 TF/s`** (**+7.6%** over naive `5:5` `34.35 TF/s`, stdev `0.04–0.32`) | [`05_dual_card_pipeline_coupling.png`](stress_tests/plots/05_dual_card_pipeline_coupling.png) |
 | **06** | [`06_pcie_layout_isolation.py`](stress_tests/06_pcie_layout_isolation.py) | `ROW_MAJOR` removes host CPU tilization, boosting `e150` H2D **4.8–5.2×** (`2.78 GB/s`) & D2H **9.5×** (`7.76 GB/s`), exposing **2.8×** Gen4 ×16 vs Gen3 ×4 gap | [`06_pcie_layout_isolation.png`](stress_tests/plots/06_pcie_layout_isolation.png) |
 | **07** | [`07_accuracy_confound_isolation.py`](stress_tests/07_accuracy_confound_isolation.py) | True FP32 ref (`N=1024, 2048`): `bf4_b` **output** causes `86%` error (`PCC ~0.41`), while `bf4_b` inputs + `bf16` output incur `10–17%`; `HiFi2` beats `HiFi4` | [`07_accuracy_confound_isolation.png`](stress_tests/plots/07_accuracy_confound_isolation.png) |
@@ -323,7 +323,7 @@ python3 -m pytest 15_test_harness_units.py -v
 ```text
 tenstorrent-grayskull-build-env/
 ├── README.md                                 # This guide
-├── VERSION                                   # Release candidate version (1.0.0-rc.2)
+├── VERSION                                   # Release candidate version (1.0.0-rc.3)
 ├── CHANGELOG.md                              # Full release notes & history
 ├── assets/
 │   └── logo.png                              # Repository hero banner
@@ -356,4 +356,4 @@ tenstorrent-grayskull-build-env/
 
 ## Release Status
 
-- **Current Version:** [`v1.0.0-rc.2`](VERSION) — see [`CHANGELOG.md`](CHANGELOG.md) and [GitHub Releases](https://github.com/danindiana/tenstorrent-grayskull-build-env/releases) for full release candidate notes.
+- **Current Version:** [`v1.0.0-rc.3`](VERSION) — see [`CHANGELOG.md`](CHANGELOG.md) and [GitHub Releases](https://github.com/danindiana/tenstorrent-grayskull-build-env/releases) for full release candidate notes.

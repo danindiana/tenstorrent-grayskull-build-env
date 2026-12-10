@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.0.0-rc.3] — 2026-12-10
+
+Fix Experiment 04 second-stage `checkerboard` cancellation, upgrade full-MLP pattern diversity tests, and re-run Experiment 04 on live hardware.
+
+### Fixed
+- **Experiment 04 (`04_thermal_sdc_determinism.py`):**
+  - Replaced the previous `checkerboard` pattern (whose identical rows cancelled to `0` across `w2`, collapsing the final output to constant `sin(0) + 0.1*exp(0) = 0.1` and matching the old degenerate `8d18c6fc33e3c1e0` hash) and low-variety `walking_exponents` pattern with 2D aperiodic, non-cancelling patterns verified through the full 2-stage MLP (`mlp_reference()`).
+  - Recorded `output_unique_bf16` and `output_std` per pattern in `04_sdc_determinism_results.json`.
+  - Re-ran Experiment 04 live on both cards: `gaussian` (`832c77c71a5144e9`, `746` unique bf16 values, `std = 0.550`), `checkerboard` (`cc3d3903f3778084`, `324` unique bf16 values, `std = 0.207`), `walking_exponents` (`19613d91774b7abd`, `199` unique bf16 values, `std = 0.037`) — all bit-identical across `e150` and `e75`, with `0` bit mismatches and `0` NaN/Inf across `5,824` sustained checkpoints (`3,237` + `2,587`).
+- **Full-MLP Non-Degeneracy Assertions (`15_test_harness_units.py` — 63/63 passing):**
+  - `test_sdc_alternating_pattern_is_nondegenerate` now runs the full 2-stage MLP at `n=64` and `n=256`, requiring non-zero `y` after `w2`, `>= 100` unique `bfloat16` outputs, `std > 1e-2`, pairwise-distinct hashes, and non-equality with the all-zeros pipeline hash.
+  - `test_committed_04_patterns_are_nondegenerate` additionally rejects the known degenerate constant-`0.1` hash (`8d18c6fc33e3c1e0`) and requires `output_unique_bf16 >= 100` and `output_std > 1e-2` in committed JSON data.
+- **Documentation Notes (`stress_tests/README.md`, `README.md`):**
+  - Noted that `walking_exponents` is a determinism/exponent-range check rather than an accuracy benchmark, and noted normal ~2–3% run-to-run dual-card scaling variation across sessions (`95.8% → 92.8%` in Exp 01, `97.9% → 96.4%` in Exp 08) due to `e75` starting thermal state and TDP throttling.
+
+---
+
 ## [1.0.0-rc.2] — 2026-12-10
 
 Data-freshness, hardware re-validation, and claim-accuracy pass addressing all post-`v1.0.0-rc.1` review findings.
