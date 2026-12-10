@@ -65,7 +65,7 @@ def build_test_patterns(n: int) -> Dict[str, tuple]:
     w2_cb = (torch.sin(0.11 * ii + 0.37 * jj) * (2.2 * inv_sqrt)).to(torch.bfloat16)
 
     # Walking-exponent scales spanning 2^-6 .. 2^0 across 2D coprime indices with aperiodic signs
-    ex_x = -6 + ((i_int * 7 + j_int * 13) % 7)
+    ex_x = -6 + ((i_int * 3 + j_int * 13) % 7)
     sx_w = torch.where(torch.sin(0.19 * ii - 0.31 * jj) >= 0, 1.0, -1.0)
     x_walk = (sx_w * torch.pow(2.0, ex_x.float()) * (4.5 * inv_sqrt)).to(torch.bfloat16)
 

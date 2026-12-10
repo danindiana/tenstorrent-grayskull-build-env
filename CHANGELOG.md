@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.0.0] — 2026-12-10
+
+First stable release promoting the audited `v1.0.0-rc.3` build environment and 15-experiment dual-card Grayskull characterization suite, with two final Experiment 04 polish items.
+
+### Changed
+- **Experiment 04 (`04_thermal_sdc_determinism.py`):**
+  - Updated `walking_exponents` row multiplier from `7` (which reduced mod `7` to column-only exponent variation on `x_walk`) to `3` (`(i_int * 3 + j_int * 13) % 7`, true 2D coprime exponent sweep across both rows and columns).
+  - Re-ran Experiment 04 live on both cards and regenerated `plots/04_thermal_sdc_determinism.png`: `gaussian` (`832c77c71a5144e9`, `746` unique bf16 values), `checkerboard` (`cc3d3903f3778084`, `324` unique bf16 values), `walking_exponents` (`d4c48d295456c945`, `225` unique bf16 values) — bit-identical across `e150` and `e75`, with `0` bit mismatches and `0` NaN/Inf across `6,079` sustained checkpoints (`3,175` + `2,904`).
+- **Documentation (`stress_tests/README.md`, `README.md`):**
+  - Clarified that both `checkerboard` (constructive sign accumulation) and `walking_exponents` are bit-exact determinism/SDC checks rather than accuracy benchmarks.
+  - Promoted `VERSION` and GitHub Release badge to stable **`v1.0.0`** (`63/63` `pytest` passing on clean tree).
+
+---
+
 ## [1.0.0-rc.3] — 2026-12-10
 
 Fix Experiment 04 second-stage `checkerboard` cancellation, upgrade full-MLP pattern diversity tests, and re-run Experiment 04 on live hardware.

@@ -66,9 +66,9 @@ All telemetry is sampled lock-free from the Linux kernel's `tenstorrent` `hwmon`
 
 - **Non-Degenerate High-Variety Patterns Verified Across Full 2-Stage MLP:** Re-run with three spatially rich, non-cancelling patterns whose final outputs (`sin(gelu(x @ w1) @ w2) + 0.1 * exp(...)`) each produce hundreds of distinct `bfloat16` values and pairwise-distinct SHA-256 digests matching **bit-for-bit across both SKUs** (`0` NaN/Inf):
   - `gaussian`: `832c77c71a5144e9` (`746` unique bf16 values, `max_abs = 2.016`, `std = 0.550`)
-  - `checkerboard` (2D `(-1)^(i+j)` + aperiodic ramps + non-cancelling `w2`): `cc3d3903f3778084` (`324` unique bf16 values, `max_abs = 0.465`, `std = 0.207`)
-  - `walking_exponents` (`2^-6..2^0` exponent-band determinism check — intended for repeatability across exponent ranges, not as an accuracy benchmark): `19613d91774b7abd` (`199` unique bf16 values, `max_abs = 0.316`, `std = 0.037`)
-- **Sustained Heater Checkpoints:** Across **3,237 checkpoints** on `e150` (`32.1 → 40.7 °C`, `25,896` heater GEMMs) and **2,587 checkpoints** on `e75` (`45.4 → 55.2 °C`, `20,696` heater GEMMs): **0 bit mismatches and 0 NaN/Inf events**.
+  - `checkerboard` (2D `(-1)^(i+j)` + aperiodic ramps + non-cancelling `w2`; intended for bit-exact determinism/SDC checking, not accuracy, as constructive sign matching in `x` and `w1` gives `max_abs_diff_vs_fp32 = 0.163` vs. `max_abs = 0.465`): `cc3d3903f3778084` (`324` unique bf16 values, `max_abs = 0.465`, `std = 0.207`)
+  - `walking_exponents` (2D coprime `2^-6..2^0` exponent-band check — intended for determinism across exponent ranges, not as an accuracy benchmark): `d4c48d295456c945` (`225` unique bf16 values, `max_abs = 0.373`, `std = 0.038`)
+- **Sustained Heater Checkpoints:** Across **3,175 checkpoints** on `e150` (`31.0 → 40.4 °C`, `25,400` heater GEMMs) and **2,904 checkpoints** on `e75` (`44.5 → 56.6 °C`, `23,232` heater GEMMs): **0 bit mismatches and 0 NaN/Inf events**.
 - *(Caveat from `audit2.md`: this is a thermal self-consistency check on warm-started silicon, rather than an ambient cold-boot-to-max-temp sweep.)*
 
 ---
