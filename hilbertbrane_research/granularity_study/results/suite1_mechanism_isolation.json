@@ -1,0 +1,2547 @@
+{
+  "val_seeds": [
+    201,
+    202,
+    203
+  ],
+  "results": {
+    "S1_Base0_scalar3f_b1": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.775,
+          "std": 0.0374,
+          "min": 0.725,
+          "max": 0.815,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.255,
+          "std": 0.0108,
+          "min": 0.24,
+          "max": 0.265,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 0.595,
+          "std": 0.0589,
+          "min": 0.515,
+          "max": 0.655,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 0.2817,
+          "std": 0.1876,
+          "min": 0.1,
+          "max": 0.54,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.9217,
+          "std": 0.1038,
+          "min": 0.775,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.0783,
+          "std": 0.1038,
+          "min": 0.0,
+          "max": 0.225,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.815,
+          0.725,
+          0.785
+        ],
+        "T3_acc": [
+          0.24,
+          0.265,
+          0.26
+        ],
+        "T4_acc": [
+          0.655,
+          0.515,
+          0.615
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          0.1,
+          0.205,
+          0.54
+        ],
+        "T6_A_after": [
+          0.99,
+          0.775,
+          1.0
+        ],
+        "T6_forgetting": [
+          0.01,
+          0.225,
+          0.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 11.79
+    },
+    "S1_Shuffled3f_control": {
+      "summary": {
+        "T1_acc": {
+          "mean": 0.375,
+          "std": 0.2406,
+          "min": 0.195,
+          "max": 0.715,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.185,
+          "std": 0.0813,
+          "min": 0.07,
+          "max": 0.245,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.255,
+          "std": 0.0178,
+          "min": 0.24,
+          "max": 0.28,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 0.23,
+          "std": 0.1325,
+          "min": 0.05,
+          "max": 0.365,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 0.375,
+          "std": 0.2406,
+          "min": 0.195,
+          "max": 0.715,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 0.2133,
+          "std": 0.0741,
+          "min": 0.11,
+          "max": 0.28,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 0.22,
+          "std": 0.0389,
+          "min": 0.17,
+          "max": 0.265,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 0.2283,
+          "std": 0.1513,
+          "min": 0.015,
+          "max": 0.35,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.17,
+          "std": 0.0708,
+          "min": 0.07,
+          "max": 0.225,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.05,
+          "std": 0.1042,
+          "min": -0.045,
+          "max": 0.195,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          0.215,
+          0.715,
+          0.195
+        ],
+        "T2_acc": [
+          0.07,
+          0.24,
+          0.245
+        ],
+        "T3_acc": [
+          0.28,
+          0.245,
+          0.24
+        ],
+        "T4_acc": [
+          0.05,
+          0.365,
+          0.275
+        ],
+        "T5_pre_A": [
+          0.215,
+          0.715,
+          0.195
+        ],
+        "T5_adapt_B": [
+          0.11,
+          0.25,
+          0.28
+        ],
+        "T6_A_before": [
+          0.265,
+          0.17,
+          0.225
+        ],
+        "T6_B_acc": [
+          0.32,
+          0.35,
+          0.015
+        ],
+        "T6_A_after": [
+          0.07,
+          0.215,
+          0.225
+        ],
+        "T6_forgetting": [
+          0.195,
+          -0.045,
+          0.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 12.87
+    },
+    "S1_plus_M1_dense_local_only": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.825,
+          "std": 0.0628,
+          "min": 0.74,
+          "max": 0.89,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2667,
+          "std": 0.0085,
+          "min": 0.255,
+          "max": 0.275,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 0.5867,
+          "std": 0.0592,
+          "min": 0.515,
+          "max": 0.66,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 0.1967,
+          "std": 0.141,
+          "min": 0.02,
+          "max": 0.365,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.935,
+          "std": 0.0601,
+          "min": 0.855,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.065,
+          "std": 0.0601,
+          "min": 0.0,
+          "max": 0.145,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.74,
+          0.845,
+          0.89
+        ],
+        "T3_acc": [
+          0.255,
+          0.275,
+          0.27
+        ],
+        "T4_acc": [
+          0.66,
+          0.515,
+          0.585
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          0.02,
+          0.205,
+          0.365
+        ],
+        "T6_A_after": [
+          1.0,
+          0.855,
+          0.95
+        ],
+        "T6_forgetting": [
+          0.0,
+          0.145,
+          0.05
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 256
+      },
+      "wall_s": 13.61
+    },
+    "S1_plus_M2_vector_credit_only": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.7783,
+          "std": 0.0847,
+          "min": 0.685,
+          "max": 0.89,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2717,
+          "std": 0.0317,
+          "min": 0.24,
+          "max": 0.315,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.89,
+          0.685,
+          0.76
+        ],
+        "T3_acc": [
+          0.26,
+          0.315,
+          0.24
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 53.6
+    },
+    "S1_plus_M3_multitimescale_only": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.9433,
+          "std": 0.0165,
+          "min": 0.925,
+          "max": 0.965,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2667,
+          "std": 0.0094,
+          "min": 0.26,
+          "max": 0.28,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 0.58,
+          "std": 0.0495,
+          "min": 0.515,
+          "max": 0.635,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 0.3517,
+          "std": 0.1484,
+          "min": 0.205,
+          "max": 0.555,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.8233,
+          "std": 0.0651,
+          "min": 0.77,
+          "max": 0.915,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.1767,
+          "std": 0.0651,
+          "min": 0.085,
+          "max": 0.23,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.965,
+          0.925,
+          0.94
+        ],
+        "T3_acc": [
+          0.26,
+          0.26,
+          0.28
+        ],
+        "T4_acc": [
+          0.635,
+          0.515,
+          0.59
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          0.295,
+          0.205,
+          0.555
+        ],
+        "T6_A_after": [
+          0.785,
+          0.77,
+          0.915
+        ],
+        "T6_forgetting": [
+          0.215,
+          0.23,
+          0.085
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 10.46
+    },
+    "S1_plus_M4a_matrix_mem_only": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.775,
+          "std": 0.0374,
+          "min": 0.725,
+          "max": 0.815,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.4633,
+          "std": 0.092,
+          "min": 0.355,
+          "max": 0.58,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 0.595,
+          "std": 0.0589,
+          "min": 0.515,
+          "max": 0.655,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 0.2817,
+          "std": 0.1876,
+          "min": 0.1,
+          "max": 0.54,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.9217,
+          "std": 0.1038,
+          "min": 0.775,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.0783,
+          "std": 0.1038,
+          "min": 0.0,
+          "max": 0.225,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.815,
+          0.725,
+          0.785
+        ],
+        "T3_acc": [
+          0.355,
+          0.455,
+          0.58
+        ],
+        "T4_acc": [
+          0.655,
+          0.515,
+          0.615
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          0.1,
+          0.205,
+          0.54
+        ],
+        "T6_A_after": [
+          0.99,
+          0.775,
+          1.0
+        ],
+        "T6_forgetting": [
+          0.01,
+          0.225,
+          0.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 16,
+        "p_total": 12816,
+        "param_bytes_bf16": 25632,
+        "state_bytes_bf16_per_sample": 704,
+        "flops_per_tick_per_sample": 25728,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 10.87
+    },
+    "S1_plus_M4b_hopfield_only": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.775,
+          "std": 0.0374,
+          "min": 0.725,
+          "max": 0.815,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.8267,
+          "std": 0.1304,
+          "min": 0.645,
+          "max": 0.945,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 0.595,
+          "std": 0.0589,
+          "min": 0.515,
+          "max": 0.655,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 0.2817,
+          "std": 0.1876,
+          "min": 0.1,
+          "max": 0.54,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.9217,
+          "std": 0.1038,
+          "min": 0.775,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.0783,
+          "std": 0.1038,
+          "min": 0.0,
+          "max": 0.225,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.815,
+          0.725,
+          0.785
+        ],
+        "T3_acc": [
+          0.645,
+          0.89,
+          0.945
+        ],
+        "T4_acc": [
+          0.655,
+          0.515,
+          0.615
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          0.1,
+          0.205,
+          0.54
+        ],
+        "T6_A_after": [
+          0.99,
+          0.775,
+          1.0
+        ],
+        "T6_forgetting": [
+          0.01,
+          0.225,
+          0.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 16,
+        "p_total": 12816,
+        "param_bytes_bf16": 25632,
+        "state_bytes_bf16_per_sample": 960,
+        "flops_per_tick_per_sample": 25792,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 10.01
+    },
+    "S1_M2_plus_M1_dense_b32": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.8583,
+          "std": 0.1297,
+          "min": 0.675,
+          "max": 0.955,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.26,
+          "std": 0.0283,
+          "min": 0.24,
+          "max": 0.3,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0033,
+          "std": 0.0047,
+          "min": 0.0,
+          "max": 0.01,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.9967,
+          "std": 0.0047,
+          "min": 0.99,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.955,
+          0.945,
+          0.675
+        ],
+        "T3_acc": [
+          0.3,
+          0.24,
+          0.24
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.01
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          0.99
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 256
+      },
+      "wall_s": 42.48
+    },
+    "S1_M2_plus_M3_multitimescale": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.25,
+          "std": 0.0041,
+          "min": 0.245,
+          "max": 0.255,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.25,
+          0.245,
+          0.255
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 40.2
+    },
+    "S1_M2_plus_M4a_matrix_outer": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.7967,
+          "std": 0.1091,
+          "min": 0.705,
+          "max": 0.95,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.8783,
+          "std": 0.0891,
+          "min": 0.76,
+          "max": 0.975,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.735,
+          0.705,
+          0.95
+        ],
+        "T3_acc": [
+          0.9,
+          0.975,
+          0.76
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 16,
+        "p_total": 12816,
+        "param_bytes_bf16": 25632,
+        "state_bytes_bf16_per_sample": 704,
+        "flops_per_tick_per_sample": 25728,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 43.04
+    },
+    "S1_M2_plus_M4b_hopfield_slot": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 0.9117,
+          "std": 0.0437,
+          "min": 0.865,
+          "max": 0.97,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.95,
+          "std": 0.0432,
+          "min": 0.89,
+          "max": 0.99,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          0.9,
+          0.97,
+          0.865
+        ],
+        "T3_acc": [
+          0.97,
+          0.89,
+          0.99
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 1,
+        "n_blocks": 128,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 16,
+        "p_total": 12816,
+        "param_bytes_bf16": 25632,
+        "state_bytes_bf16_per_sample": 960,
+        "flops_per_tick_per_sample": 25792,
+        "interblock_comm_bytes_bf16_per_tick": 16128
+      },
+      "wall_s": 68.04
+    },
+    "S1_M2M3_plus_M5a_cons_only": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2567,
+          "std": 0.0155,
+          "min": 0.235,
+          "max": 0.27,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 0.5333,
+          "std": 0.1215,
+          "min": 0.44,
+          "max": 0.705,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.775,
+          "std": 0.1687,
+          "min": 0.585,
+          "max": 0.995,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.225,
+          "std": 0.1687,
+          "min": 0.005,
+          "max": 0.415,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.265,
+          0.235,
+          0.27
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          0.44,
+          0.705,
+          0.455
+        ],
+        "T6_A_after": [
+          0.745,
+          0.585,
+          0.995
+        ],
+        "T6_forgetting": [
+          0.255,
+          0.415,
+          0.005
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 256
+      },
+      "wall_s": 61.58
+    },
+    "S1_M2M3_plus_XdG_only": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2567,
+          "std": 0.0155,
+          "min": 0.235,
+          "max": 0.27,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.265,
+          0.235,
+          0.27
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_forgetting": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 256
+      },
+      "wall_s": 57.24
+    },
+    "S1_M2M3_plus_M5b_cons_and_XdG": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2567,
+          "std": 0.0155,
+          "min": 0.235,
+          "max": 0.27,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.265,
+          0.235,
+          0.27
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_forgetting": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 256
+      },
+      "wall_s": 56.33
+    },
+    "S1_M6_isolated_r0": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2717,
+          "std": 0.0143,
+          "min": 0.255,
+          "max": 0.29,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.27,
+          0.29,
+          0.255
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 4096,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 8704,
+        "param_bytes_bf16": 17408,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 17152,
+        "interblock_comm_bytes_bf16_per_tick": 0
+      },
+      "wall_s": 53.41
+    },
+    "S1_M6_hilbert_ring_r1": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2567,
+          "std": 0.0155,
+          "min": 0.235,
+          "max": 0.27,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.265,
+          0.235,
+          0.27
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 256
+      },
+      "wall_s": 47.65
+    },
+    "S1_M6_random_sparse_r1": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2283,
+          "std": 0.0094,
+          "min": 0.215,
+          "max": 0.235,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.215,
+          0.235,
+          0.235
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 8192,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 12800,
+        "param_bytes_bf16": 25600,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 25344,
+        "interblock_comm_bytes_bf16_per_tick": 256
+      },
+      "wall_s": 44.92
+    },
+    "S1_M6_dense_all_r3": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T3_acc": {
+          "mean": 0.2817,
+          "std": 0.0266,
+          "min": 0.25,
+          "max": 0.315,
+          "n": 3
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T5_adapt_B": {
+          "mean": 0.9967,
+          "std": 0.0024,
+          "min": 0.995,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        },
+        "T6_A_after": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 3
+        },
+        "T6_forgetting": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 3
+        }
+      },
+      "raw": {
+        "T1_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T2_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T3_acc": [
+          0.25,
+          0.315,
+          0.28
+        ],
+        "T4_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_pre_A": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T5_adapt_B": [
+          0.995,
+          1.0,
+          0.995
+        ],
+        "T6_A_before": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_B_acc": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "T6_A_after": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "T6_forgetting": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "resources": {
+        "D": 128,
+        "block_size": 32,
+        "n_blocks": 4,
+        "p_in": 4096,
+        "p_rec": 16384,
+        "p_out": 512,
+        "p_mem": 0,
+        "p_total": 20992,
+        "param_bytes_bf16": 41984,
+        "state_bytes_bf16_per_sample": 512,
+        "flops_per_tick_per_sample": 41728,
+        "interblock_comm_bytes_bf16_per_tick": 768
+      },
+      "wall_s": 42.12
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "theoretical_e150_hifi2_tflops": 132.94,
+  "theoretical_e150_lofi_tflops": 265.88,
+  "empirical_e150_hifi4_tflops": 33.65,
+  "empirical_e150_lofi_tflops": 41.61,
+  "device_mapping": {
+    "0": "e150",
+    "1": "e75"
+  },
+  "part_4a_utilization": [
+    {
+      "config": "HostStepped_PCIeEveryTick_D128_B32",
+      "M": 4,
+      "D": 128,
+      "B": 32,
+      "T": 10,
+      "resident": false,
+      "episode_ms": 2.327,
+      "ticks_per_sec": 4297.0,
+      "samples_ticks_per_sec": 137504.1,
+      "measured_tflops": 0.004506,
+      "pct_of_empirical_hifi4_peak": 0.0134,
+      "pct_of_theoretical_hifi2_peak": 0.0034,
+      "weight_kb_bf16": 32.0,
+      "pcie_bytes_per_episode": 163840
+    },
+    {
+      "config": "Resident_Tile_M1_D32_B32",
+      "M": 1,
+      "D": 32,
+      "B": 32,
+      "T": 20,
+      "resident": true,
+      "episode_ms": 1.05,
+      "cpu_fp32_ms": 0.731,
+      "speedup_vs_cpu": 0.7,
+      "ticks_per_sec": 19041.3,
+      "samples_ticks_per_sec": 609323.0,
+      "measured_tflops": 0.0026,
+      "pct_of_empirical_hifi4_peak": 0.008,
+      "pct_of_theoretical_hifi2_peak": 0.002,
+      "weight_kb_bf16": 4.0,
+      "pcie_bytes_per_episode": 2304
+    },
+    {
+      "config": "Resident_Tile_M1_D32_B256",
+      "M": 1,
+      "D": 32,
+      "B": 256,
+      "T": 20,
+      "resident": true,
+      "episode_ms": 1.078,
+      "cpu_fp32_ms": 0.863,
+      "speedup_vs_cpu": 0.8,
+      "ticks_per_sec": 18550.0,
+      "samples_ticks_per_sec": 4748791.7,
+      "measured_tflops": 0.0199,
+      "pct_of_empirical_hifi4_peak": 0.059,
+      "pct_of_theoretical_hifi2_peak": 0.015,
+      "weight_kb_bf16": 4.0,
+      "pcie_bytes_per_episode": 18432
+    },
+    {
+      "config": "Resident_Tile_M2_D64_B32",
+      "M": 2,
+      "D": 64,
+      "B": 32,
+      "T": 20,
+      "resident": true,
+      "episode_ms": 1.061,
+      "cpu_fp32_ms": 0.587,
+      "speedup_vs_cpu": 0.55,
+      "ticks_per_sec": 18855.4,
+      "samples_ticks_per_sec": 603372.3,
+      "measured_tflops": 0.0077,
+      "pct_of_empirical_hifi4_peak": 0.023,
+      "pct_of_theoretical_hifi2_peak": 0.006,
+      "weight_kb_bf16": 12.0,
+      "pcie_bytes_per_episode": 2304
+    },
+    {
+      "config": "Resident_Tile_M2_D64_B256",
+      "M": 2,
+      "D": 64,
+      "B": 256,
+      "T": 20,
+      "resident": true,
+      "episode_ms": 1.112,
+      "cpu_fp32_ms": 1.331,
+      "speedup_vs_cpu": 1.2,
+      "ticks_per_sec": 17989.9,
+      "samples_ticks_per_sec": 4605422.3,
+      "measured_tflops": 0.0585,
+      "pct_of_empirical_hifi4_peak": 0.174,
+      "pct_of_theoretical_hifi2_peak": 0.044,
+      "weight_kb_bf16": 12.0,
+      "pcie_bytes_per_episode": 18432
+    },
+    {
+      "config": "Resident_Tile_M4_D128_B32",
+      "M": 4,
+      "D": 128,
+      "B": 32,
+      "T": 20,
+      "resident": true,
+      "episode_ms": 1.092,
+      "cpu_fp32_ms": 0.663,
+      "speedup_vs_cpu": 0.61,
+      "ticks_per_sec": 18309.2,
+      "samples_ticks_per_sec": 585894.9,
+      "measured_tflops": 0.025,
+      "pct_of_empirical_hifi4_peak": 0.074,
+      "pct_of_theoretical_hifi2_peak": 0.019,
+      "weight_kb_bf16": 40.0,
+      "pcie_bytes_per_episode": 2304
+    },
+    {
+      "config": "Resident_Tile_M4_D128_B256",
+      "M": 4,
+      "D": 128,
+      "B": 256,
+      "T": 20,
+      "resident": true,
+      "episode_ms": 1.194,
+      "cpu_fp32_ms": 1.872,
+      "speedup_vs_cpu": 1.57,
+      "ticks_per_sec": 16755.2,
+      "samples_ticks_per_sec": 4289332.2,
+      "measured_tflops": 0.1827,
+      "pct_of_empirical_hifi4_peak": 0.543,
+      "pct_of_theoretical_hifi2_peak": 0.137,
+      "weight_kb_bf16": 40.0,
+      "pcie_bytes_per_episode": 18432
+    },
+    {
+      "config": "Resident_Tile_M16_D512_B256",
+      "M": 16,
+      "D": 512,
+      "B": 256,
+      "T": 10,
+      "resident": true,
+      "episode_ms": 1.597,
+      "cpu_fp32_ms": 4.713,
+      "speedup_vs_cpu": 2.95,
+      "ticks_per_sec": 6260.0,
+      "samples_ticks_per_sec": 1602559.1,
+      "measured_tflops": 0.9767,
+      "pct_of_empirical_hifi4_peak": 2.903,
+      "pct_of_theoretical_hifi2_peak": 0.735,
+      "weight_kb_bf16": 544.0,
+      "pcie_bytes_per_episode": 18432
+    },
+    {
+      "config": "Resident_Tile_M32_D1024_B256",
+      "M": 32,
+      "D": 1024,
+      "B": 256,
+      "T": 10,
+      "resident": true,
+      "episode_ms": 2.985,
+      "cpu_fp32_ms": 9.569,
+      "speedup_vs_cpu": 3.21,
+      "ticks_per_sec": 3350.5,
+      "samples_ticks_per_sec": 857718.6,
+      "measured_tflops": 2.0349,
+      "pct_of_empirical_hifi4_peak": 6.047,
+      "pct_of_theoretical_hifi2_peak": 1.531,
+      "weight_kb_bf16": 2112.0,
+      "pcie_bytes_per_episode": 18432
+    },
+    {
+      "config": "Resident_Tile_M64_D2048_B256",
+      "M": 64,
+      "D": 2048,
+      "B": 256,
+      "T": 10,
+      "resident": true,
+      "episode_ms": 6.273,
+      "cpu_fp32_ms": 41.884,
+      "speedup_vs_cpu": 6.68,
+      "ticks_per_sec": 1594.1,
+      "samples_ticks_per_sec": 408083.8,
+      "measured_tflops": 3.8191,
+      "pct_of_empirical_hifi4_peak": 11.349,
+      "pct_of_theoretical_hifi2_peak": 2.873,
+      "weight_kb_bf16": 8320.0,
+      "pcie_bytes_per_episode": 18432
+    },
+    {
+      "config": "Resident_Tile_M128_D4096_B256",
+      "M": 128,
+      "D": 4096,
+      "B": 256,
+      "T": 10,
+      "resident": true,
+      "episode_ms": 16.078,
+      "cpu_fp32_ms": 168.672,
+      "speedup_vs_cpu": 10.49,
+      "ticks_per_sec": 622.0,
+      "samples_ticks_per_sec": 159219.7,
+      "measured_tflops": 5.9185,
+      "pct_of_empirical_hifi4_peak": 17.588,
+      "pct_of_theoretical_hifi2_peak": 4.452,
+      "weight_kb_bf16": 33024.0,
+      "pcie_bytes_per_episode": 18432
+    },
+    {
+      "config": "Primitive_G3_MatrixOuter_B64",
+      "episode_ms": 0.039,
+      "state_bytes_bf16": 2048
+    },
+    {
+      "config": "Primitive_G4_HopfieldSoftmax_B64",
+      "episode_ms": 0.054,
+      "state_bytes_bf16": 4096
+    }
+  ],
+  "part_4b_agreement": {
+    "TileMin_M1_D32": {
+      "T2_21tick_e150_vs_fp32": {
+        "pcc": 0.994857,
+        "rel_l2": 0.104748,
+        "state_pcc": 0.995167
+      },
+      "T2_21tick_e75_vs_fp32": {
+        "pcc": 0.994857,
+        "rel_l2": 0.104748,
+        "state_pcc": 0.995167
+      },
+      "T2_cross_card_bit_exact": true,
+      "T3_G3_e150_vs_fp32": {
+        "pcc": 0.99893,
+        "rel_l2": 0.049391,
+        "raw_recall_acc": 0.9688
+      },
+      "T3_G3_e75_vs_fp32": {
+        "pcc": 0.99893,
+        "rel_l2": 0.049391,
+        "raw_recall_acc": 0.9688
+      },
+      "T3_cross_card_bit_exact": true
+    },
+    "TileMin_M2_D64": {
+      "T2_21tick_e150_vs_fp32": {
+        "pcc": 0.994018,
+        "rel_l2": 0.121073,
+        "state_pcc": 0.994916
+      },
+      "T2_21tick_e75_vs_fp32": {
+        "pcc": 0.994018,
+        "rel_l2": 0.121073,
+        "state_pcc": 0.994916
+      },
+      "T2_cross_card_bit_exact": true,
+      "T3_G3_e150_vs_fp32": {
+        "pcc": 0.998081,
+        "rel_l2": 0.061169,
+        "raw_recall_acc": 0.9688
+      },
+      "T3_G3_e75_vs_fp32": {
+        "pcc": 0.998081,
+        "rel_l2": 0.061169,
+        "raw_recall_acc": 0.9688
+      },
+      "T3_cross_card_bit_exact": true
+    },
+    "TileMin_M4_D128": {
+      "T2_21tick_e150_vs_fp32": {
+        "pcc": 0.992916,
+        "rel_l2": 0.125355,
+        "state_pcc": 0.994521
+      },
+      "T2_21tick_e75_vs_fp32": {
+        "pcc": 0.992916,
+        "rel_l2": 0.125355,
+        "state_pcc": 0.994521
+      },
+      "T2_cross_card_bit_exact": true,
+      "T3_G3_e150_vs_fp32": {
+        "pcc": 0.997728,
+        "rel_l2": 0.0715,
+        "raw_recall_acc": 0.9688
+      },
+      "T3_G3_e75_vs_fp32": {
+        "pcc": 0.997728,
+        "rel_l2": 0.0715,
+        "raw_recall_acc": 0.9688
+      },
+      "T3_cross_card_bit_exact": true
+    }
+  },
+  "part_4c_live_learning": {
+    "Grayskull_e150_TileMin_M1_D32_G3": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T3_acc": {
+          "mean": 0.9733,
+          "std": 0.0094,
+          "raw": [
+            0.98,
+            0.96,
+            0.98
+          ]
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_A_after": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_forgetting": {
+          "mean": 0.0,
+          "std": 0.0,
+          "raw": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nan_inf_events": 0,
+      "wall_s": 58.63
+    },
+    "Grayskull_e150_TileMin_M2_D64_G3": {
+      "summary": {
+        "T1_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T2_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T3_acc": {
+          "mean": 0.9783,
+          "std": 0.0094,
+          "raw": [
+            0.965,
+            0.985,
+            0.985
+          ]
+        },
+        "T4_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T5_pre_A": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T5_adapt_B": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_A_before": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_B_acc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_A_after": {
+          "mean": 1.0,
+          "std": 0.0,
+          "raw": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "T6_forgetting": {
+          "mean": 0.0,
+          "std": 0.0,
+          "raw": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "nan_inf_events": 0,
+      "wall_s": 60.69
+    }
+  },
+  "part_4d_dual_card": {
+    "D": 2048,
+    "B": 256,
+    "T": 8,
+    "solo_e150": {
+      "episodes": 3180,
+      "duration_s": 10.007,
+      "episodes_per_s": 317.79,
+      "tflops": 6.227
+    },
+    "solo_e75": {
+      "episodes": 2634,
+      "duration_s": 10.002,
+      "episodes_per_s": 263.34,
+      "tflops": 5.16
+    },
+    "dual_lockstep_3_2": {
+      "e150_episodes": 3126,
+      "e75_episodes": 2084,
+      "duration_s": 10.006,
+      "e150_tflops": 6.122,
+      "e75_tflops": 4.081,
+      "combined_tflops": 10.203,
+      "scaling_vs_solo_sum": 0.896
+    }
+  },
+  "telemetry_peaks": {
+    "0": {
+      "card_type": "e150",
+      "peak_temp_c": 37.25,
+      "peak_power_w": 57.0,
+      "n_samples": 654
+    },
+    "1": {
+      "card_type": "e75",
+      "peak_temp_c": 52.1,
+      "peak_power_w": 43.0,
+      "n_samples": 654
+    }
+  },
+  "aborted": null
+}
