@@ -1,0 +1,449 @@
+{
+  "stage": "R2-10_async_grayskull_remediated",
+  "pcie_topology": [
+    {
+      "device_id": 0,
+      "pci_bdf": "0000:01:00.0",
+      "current_link_speed": "16.0 GT/s PCIe",
+      "current_link_width": "16",
+      "max_link_speed": "16.0 GT/s PCIe",
+      "max_link_width": "16",
+      "subsystem_device": "0x0003"
+    },
+    {
+      "device_id": 1,
+      "pci_bdf": "0000:10:00.0",
+      "current_link_speed": "8.0 GT/s PCIe",
+      "current_link_width": "4",
+      "max_link_speed": "16.0 GT/s PCIe",
+      "max_link_width": "16",
+      "subsystem_device": "0x0007"
+    }
+  ],
+  "staleness_curve": [
+    {
+      "staleness_steps": 0,
+      "final_mae_mean": 0.009343035335877018,
+      "post_shift_pred_mae_mean": 0.23464631460489227,
+      "per_seed_final_mae": {
+        "28001": 0.009833783229893997,
+        "28002": 0.011374469006194396,
+        "28003": 0.0068208537715426605
+      }
+    },
+    {
+      "staleness_steps": 2,
+      "final_mae_mean": 0.009343035335877018,
+      "post_shift_pred_mae_mean": 0.2619674940030056,
+      "per_seed_final_mae": {
+        "28001": 0.009833783229893997,
+        "28002": 0.011374469006194396,
+        "28003": 0.0068208537715426605
+      }
+    },
+    {
+      "staleness_steps": 4,
+      "final_mae_mean": 0.01597027208958557,
+      "post_shift_pred_mae_mean": 0.28397206252473356,
+      "per_seed_final_mae": {
+        "28001": 0.011814215181846518,
+        "28002": 0.01964915690234829,
+        "28003": 0.0164474441845619
+      }
+    },
+    {
+      "staleness_steps": 8,
+      "final_mae_mean": 0.021395865722534022,
+      "post_shift_pred_mae_mean": 0.5114248349011006,
+      "per_seed_final_mae": {
+        "28001": 0.027040664093632854,
+        "28002": 0.00910313420926634,
+        "28003": 0.028043798864702874
+      }
+    },
+    {
+      "staleness_steps": 16,
+      "final_mae_mean": 1.132020136398553,
+      "post_shift_pred_mae_mean": 1.5709439049747607,
+      "per_seed_final_mae": {
+        "28001": 0.9070473846298898,
+        "28002": 1.4387406863695054,
+        "28003": 1.0502723381962638
+      }
+    }
+  ],
+  "scale_runs": [
+    {
+      "D": 1024,
+      "B": 64,
+      "T": 16,
+      "N_cf": 12,
+      "n_eps": 16,
+      "math_fidelity": "HiFi4",
+      "cold_start_e150_ms": 799.0251159999389,
+      "pcc_e150_vs_fp32": 0.991193950176239,
+      "pcc_e75_vs_fp32": 0.991193950176239,
+      "async_vs_logical_e150_speedup": 0.9804332736549356,
+      "online_p95_logical_e150_ms": 2.0677315001194074,
+      "online_p95_async_dual_ms": 2.2544817506968684,
+      "modes": {
+        "M1_CPU_Only": {
+          "total_ms": 63.87471300058678,
+          "online_p50_ms": 3.3339199999318225,
+          "online_p95_ms": 6.025670000553873,
+          "eps_per_sec": 250.4903622792484,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 45.0,
+          "mj_per_update": 718.5905212566013
+        },
+        "M2_Single_e75": {
+          "total_ms": 26.614182000230358,
+          "online_p50_ms": 1.3541184994210198,
+          "online_p95_ms": 2.6133989995287266,
+          "eps_per_sec": 601.1832338060028,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 31.0,
+          "mj_per_update": 206.25991050178527
+        },
+        "M3_Single_e150_OnlineOnly": {
+          "total_ms": 16.688220000105503,
+          "online_p50_ms": 1.0394699997959833,
+          "online_p95_ms": 1.0545764996550133,
+          "eps_per_sec": 958.7601313920147,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 0.0,
+          "est_power_w": 51.0,
+          "mj_per_update": null
+        },
+        "M4_LogicalModular_e150": {
+          "total_ms": 20.7863579998957,
+          "online_p50_ms": 1.0509974999877159,
+          "online_p95_ms": 2.0677315001194074,
+          "eps_per_sec": 769.7356121779623,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 51.0,
+          "mj_per_update": 265.02606449867017
+        },
+        "M5_SyncDual_e150_e75": {
+          "total_ms": 24.521053999706055,
+          "online_p50_ms": 1.049689499723172,
+          "online_p95_ms": 2.9968072501560528,
+          "eps_per_sec": 652.5005001902365,
+          "pcie_bytes": 1081344,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 82.0,
+          "mj_per_update": 502.6816069939741
+        },
+        "M6_BatchedDual_e150_e75": {
+          "total_ms": 24.532384999474743,
+          "online_p50_ms": 1.0437830001137627,
+          "online_p95_ms": 3.004008000516478,
+          "eps_per_sec": 652.1991237436789,
+          "pcie_bytes": 1081344,
+          "staleness_steps": 4,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 82.0,
+          "mj_per_update": 502.91389248923224
+        },
+        "M7_Async_e75_Replay": {
+          "total_ms": 19.94818499952089,
+          "online_p50_ms": 1.0470894994796254,
+          "online_p95_ms": 1.854813999898397,
+          "eps_per_sec": 802.0779835551095,
+          "pcie_bytes": 1081344,
+          "staleness_steps": 4,
+          "cf_work_fraction": 0.5,
+          "proposals_accepted": 4,
+          "proposals_dropped_stale": 0,
+          "est_power_w": 82.0,
+          "mj_per_update": 408.93779249017825
+        },
+        "M8_Async_e75_Counterfactual": {
+          "total_ms": 21.20119600022008,
+          "online_p50_ms": 1.0424659999443975,
+          "online_p95_ms": 2.2544817506968684,
+          "eps_per_sec": 754.6744060964255,
+          "pcie_bytes": 1081344,
+          "staleness_steps": 4,
+          "cf_work_fraction": 1.0,
+          "proposals_accepted": 4,
+          "proposals_dropped_stale": 0,
+          "est_power_w": 82.0,
+          "mj_per_update": 434.62451800451163
+        }
+      },
+      "telemetry": [
+        {
+          "device_id": 0,
+          "board_type": "e150",
+          "asic_temp_c": 31.5,
+          "power_w": 51.0,
+          "aiclk_mhz": 1202.0
+        },
+        {
+          "device_id": 1,
+          "board_type": "e75",
+          "asic_temp_c": 39.6,
+          "power_w": 31.0,
+          "aiclk_mhz": 1000.0
+        }
+      ]
+    },
+    {
+      "D": 2048,
+      "B": 64,
+      "T": 16,
+      "N_cf": 12,
+      "n_eps": 16,
+      "math_fidelity": "HiFi4",
+      "cold_start_e150_ms": -1.0,
+      "pcc_e150_vs_fp32": 0.9898160099983215,
+      "pcc_e75_vs_fp32": 0.9898160099983215,
+      "async_vs_logical_e150_speedup": 1.046575903632435,
+      "online_p95_logical_e150_ms": 5.485097499786207,
+      "online_p95_async_dual_ms": 4.770086000007723,
+      "modes": {
+        "M1_CPU_Only": {
+          "total_ms": 229.73700999955327,
+          "online_p50_ms": 12.097502499727852,
+          "online_p95_ms": 21.73125825038369,
+          "eps_per_sec": 69.64485173734573,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 45.0,
+          "mj_per_update": 2584.5413624949742
+        },
+        "M2_Single_e75": {
+          "total_ms": 69.95863399970403,
+          "online_p50_ms": 3.630127999713295,
+          "online_p95_ms": 6.636802999992142,
+          "eps_per_sec": 228.70658109287396,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 33.0,
+          "mj_per_update": 577.1587304975583
+        },
+        "M3_Single_e150_OnlineOnly": {
+          "total_ms": 47.02774199995474,
+          "online_p50_ms": 2.9407829997580848,
+          "online_p95_ms": 2.952930499759532,
+          "eps_per_sec": 340.2247124689805,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 0.0,
+          "est_power_w": 51.0,
+          "mj_per_update": null
+        },
+        "M4_LogicalModular_e150": {
+          "total_ms": 57.11596000037389,
+          "online_p50_ms": 2.9380130004028615,
+          "online_p95_ms": 5.485097499786207,
+          "eps_per_sec": 280.1318580637577,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 51.0,
+          "mj_per_update": 728.2284900047671
+        },
+        "M5_SyncDual_e150_e75": {
+          "total_ms": 64.82018000042444,
+          "online_p50_ms": 2.929521499936527,
+          "online_p95_ms": 7.481944749770264,
+          "eps_per_sec": 246.8367104178858,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 84.0,
+          "mj_per_update": 1361.2237800089133
+        },
+        "M6_BatchedDual_e150_e75": {
+          "total_ms": 65.32940699980827,
+          "online_p50_ms": 3.037997500086931,
+          "online_p95_ms": 7.302876749690768,
+          "eps_per_sec": 244.91267768658847,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 4,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 84.0,
+          "mj_per_update": 1371.9175469959737
+        },
+        "M7_Async_e75_Replay": {
+          "total_ms": 53.709777999756625,
+          "online_p50_ms": 2.960640500077716,
+          "online_p95_ms": 4.473322499734422,
+          "eps_per_sec": 297.8973400350398,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 4,
+          "cf_work_fraction": 0.5,
+          "proposals_accepted": 4,
+          "proposals_dropped_stale": 0,
+          "est_power_w": 84.0,
+          "mj_per_update": 1127.9053379948891
+        },
+        "M8_Async_e75_Counterfactual": {
+          "total_ms": 54.57412099985959,
+          "online_p50_ms": 2.958591499918839,
+          "online_p95_ms": 4.770086000007723,
+          "eps_per_sec": 293.1792524893102,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 4,
+          "cf_work_fraction": 1.0,
+          "proposals_accepted": 4,
+          "proposals_dropped_stale": 0,
+          "est_power_w": 84.0,
+          "mj_per_update": 1146.0565409970513
+        }
+      },
+      "telemetry": [
+        {
+          "device_id": 0,
+          "board_type": "e150",
+          "asic_temp_c": 32.4,
+          "power_w": 51.0,
+          "aiclk_mhz": 1202.0
+        },
+        {
+          "device_id": 1,
+          "board_type": "e75",
+          "asic_temp_c": 40.9,
+          "power_w": 33.0,
+          "aiclk_mhz": 1000.0
+        }
+      ]
+    },
+    {
+      "D": 2048,
+      "B": 64,
+      "T": 16,
+      "N_cf": 48,
+      "n_eps": 16,
+      "math_fidelity": "HiFi4",
+      "cold_start_e150_ms": -1.0,
+      "pcc_e150_vs_fp32": 0.9900728464126587,
+      "pcc_e75_vs_fp32": 0.9900728464126587,
+      "async_vs_logical_e150_speedup": 1.4381491398238224,
+      "online_p95_logical_e150_ms": 13.150443750191698,
+      "online_p95_async_dual_ms": 6.187434250023216,
+      "modes": {
+        "M1_CPU_Only": {
+          "total_ms": 343.0555960003403,
+          "online_p50_ms": 12.408147999849461,
+          "online_p95_ms": 48.90612849953868,
+          "eps_per_sec": 46.639670614742364,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 45.0,
+          "mj_per_update": 3859.3754550038284
+        },
+        "M2_Single_e75": {
+          "total_ms": 106.66907999984687,
+          "online_p50_ms": 3.6506319997897663,
+          "online_p95_ms": 15.653584749770744,
+          "eps_per_sec": 149.99660632699718,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 33.0,
+          "mj_per_update": 880.0199099987367
+        },
+        "M3_Single_e150_OnlineOnly": {
+          "total_ms": 47.26169600053254,
+          "online_p50_ms": 2.9531365003094834,
+          "online_p95_ms": 2.984539250292073,
+          "eps_per_sec": 338.5405381943914,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 0.0,
+          "est_power_w": 51.0,
+          "mj_per_update": null
+        },
+        "M4_LogicalModular_e150": {
+          "total_ms": 88.02348999961396,
+          "online_p50_ms": 2.964267499919515,
+          "online_p95_ms": 13.150443750191698,
+          "eps_per_sec": 181.76966171268796,
+          "pcie_bytes": 0,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 51.0,
+          "mj_per_update": 1122.299497495078
+        },
+        "M5_SyncDual_e150_e75": {
+          "total_ms": 101.54006399989157,
+          "online_p50_ms": 2.956834000087838,
+          "online_p95_ms": 16.539102000024286,
+          "eps_per_sec": 157.57327078321603,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 0,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 84.0,
+          "mj_per_update": 2132.341343997723
+        },
+        "M6_BatchedDual_e150_e75": {
+          "total_ms": 100.56389900000795,
+          "online_p50_ms": 2.9524755000238656,
+          "online_p95_ms": 16.320168750326047,
+          "eps_per_sec": 159.10282078461114,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 4,
+          "cf_work_fraction": 1.0,
+          "est_power_w": 84.0,
+          "mj_per_update": 2111.841879000167
+        },
+        "M7_Async_e75_Replay": {
+          "total_ms": 56.57267800052068,
+          "online_p50_ms": 2.9491989998859935,
+          "online_p95_ms": 5.3402399996684835,
+          "eps_per_sec": 282.82203645817754,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 4,
+          "cf_work_fraction": 0.5,
+          "proposals_accepted": 4,
+          "proposals_dropped_stale": 0,
+          "est_power_w": 84.0,
+          "mj_per_update": 1188.0262380109343
+        },
+        "M8_Async_e75_Counterfactual": {
+          "total_ms": 61.20609299978241,
+          "online_p50_ms": 2.9436589993565576,
+          "online_p95_ms": 6.187434250023216,
+          "eps_per_sec": 261.41188263816935,
+          "pcie_bytes": 2129920,
+          "staleness_steps": 4,
+          "cf_work_fraction": 1.0,
+          "proposals_accepted": 4,
+          "proposals_dropped_stale": 0,
+          "est_power_w": 84.0,
+          "mj_per_update": 1285.3279529954307
+        }
+      },
+      "telemetry": [
+        {
+          "device_id": 0,
+          "board_type": "e150",
+          "asic_temp_c": 33.2,
+          "power_w": 51.0,
+          "aiclk_mhz": 1202.0
+        },
+        {
+          "device_id": 1,
+          "board_type": "e75",
+          "asic_temp_c": 40.6,
+          "power_w": 33.0,
+          "aiclk_mhz": 1000.0
+        }
+      ]
+    }
+  ]
+}

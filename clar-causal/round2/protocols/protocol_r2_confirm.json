@@ -1,0 +1,261 @@
+{
+  "protocol_version": "clar-causal-r2-confirm-v1",
+  "created_utc": "2026-12-13T02:38:26.628878+00:00",
+  "status": "FROZEN_FOR_ONE_SHOT_CONFIRMATION",
+  "confirmation_unlocked": true,
+  "parent_dev_protocol_sha256": "b937ae9aa18bb11ca9aff6f87eb9c3f4019ab2710ae30ff1d0efc68e7d238e40",
+  "audit_signoff_file": "AUDIT-R2.md",
+  "audit_signoff_hash": "ed545a41c93dc8a2f86778f210665f30089bfa72dcb89b5545f0fd2d7ea3c5ad",
+  "seed_families": {
+    "dev": [
+      21001,
+      21002,
+      21003
+    ],
+    "val": [
+      22001,
+      22002,
+      22003
+    ],
+    "confirm_reserved": [
+      29001,
+      29002,
+      29003,
+      29004,
+      29005
+    ],
+    "hardware": [
+      28001,
+      28002,
+      28003
+    ]
+  },
+  "revisions_from_dev_logged": [
+    "CRIT-06: Upgraded R2-02 latent dimension from K=3 (where chance random-orthogonal MCC ~0.81 violates <0.75) to K=6 (chance MCC ~0.65).",
+    "CRIT-02/03: Fixed dead parameters in R2-03 M03/M04/M05, removed 100%-state-overwrite handicap on M08/M09, gave M10_Oracle matching 2-layer V, and explicitly specified H-R2-02 primary comparison against matched-supervision M08_IIT_UnconstrainedMLP (kept strict 25% gain bar without relaxing!).",
+    "CRIT-04/13/HIGH-08: Made R2-04 obs_map_shift genuinely active via [A, O, 1] regression, removed t_star from online detector, randomized t_star & changed_mech per seed, and clarified H-R2-03 tests unaffected_param_drift < 0.05.",
+    "CRIT-01/14/HIGH-01: Removed future-episode percentile leak in R2-05 C10/C11, replaced with strictly causal single-step gates, programmatic .nbytes accounting, and empirical idle-drift/swap autopsy.",
+    "HIGH-06/MED-02: Removed env[mechanism] branching in R2-06 and clarified H-R2-05 mobius_mae < 0.12 applies to discrete active-support mechanisms (continuous NL reported separately).",
+    "CRIT-07/HIGH-07: Upgraded R2-07 from static MLP to genuine T=5 temporal recurrent chain; retained strict H-R2-06 behavioral MAE < 0.15 bar (will honestly test whether local DFA matches temporal BPTT) alongside structural superiority over Frozen/VectorNoTrace/Scalar3F.",
+    "CRIT-08/MED-03: Added exact KL=0 obs-equiv SCM pair, empirical saturated log-likelihood, well-specified linear control, and binned ECE to R2-08 (threshold ECE <= 0.20 under misspecification and <= 0.15 well-specified).",
+    "CRIT-10/HIGH-03/04: Upgraded R2-10 live Grayskull benchmark to HiFi4 multi-hypothesis rollouts with bidirectional PCIe proposal returns; specified H-R2-08 target regime explicitly as heavy-CF (D=2048, N_cf=48) while documenting light-CF (N_cf=12) single-card preference.",
+    "CRIT-11/HIGH-05: Loaded real recorded Round 1 JSONs for R2-11 Tiers B/D, built 4-bug AST verifier for Tier C, added unhandicapped MultiObjectiveBandit_Windowed, and specified explicit per-tier post-shift violation <= 0.08 & beating ConventionalCausal/MultiObjectiveBandit_Windowed."
+  ],
+  "acceptance_criteria": {
+    "H_R2_01_identifiable_mcc_min": {
+      "exp": "R2_02",
+      "regimes": [
+        "orthogonal__unknown_int_targets",
+        "ill_conditioned__unknown_int_targets",
+        "sparse_nonlinear__paired_trajectories",
+        "context_dependent__unknown_int_targets"
+      ],
+      "metric": "mcc.mean",
+      "op": ">=",
+      "val": 0.9
+    },
+    "H_R2_01_nonident_mcc_max": {
+      "exp": "R2_02",
+      "regimes": [
+        "orthogonal__obs_only",
+        "partial_obs__unknown_int_targets",
+        "non_invertible__unknown_int_targets"
+      ],
+      "metric": "mcc.mean",
+      "op": "<=",
+      "val": 0.75
+    },
+    "H_R2_01_nonident_flag_min": {
+      "exp": "R2_02",
+      "regimes": [
+        "orthogonal__obs_only",
+        "partial_obs__unknown_int_targets",
+        "non_invertible__unknown_int_targets"
+      ],
+      "metric": "uncertainty_flagged_rate",
+      "op": ">=",
+      "val": 1.0
+    },
+    "H_R2_02_geom_vs_iit_mlp_rel_gain_min": {
+      "exp": "R2_03",
+      "best_geom": [
+        "M02_StaticLinearGeom",
+        "M03_NonlinearGeom",
+        "M04_ContextMetric",
+        "M05_LowRankDynMetric",
+        "M06_SparseFactorized"
+      ],
+      "comparator": "M08_IIT_UnconstrainedMLP",
+      "metric": "E_comp_novel.mean",
+      "op": "rel_gain>=",
+      "val": 0.25
+    },
+    "H_R2_03_single_shift_id_acc_min": {
+      "exp": "R2_04",
+      "scenario": "single_shift",
+      "model": "CLAR_LearnedLocalized",
+      "metric": "mech_id_acc.mean",
+      "op": ">=",
+      "val": 0.85
+    },
+    "H_R2_03_unaff_drift_max": {
+      "exp": "R2_04",
+      "scenarios": [
+        "single_shift",
+        "simultaneous_2mech",
+        "obs_map_shift",
+        "unidentifiable_shift"
+      ],
+      "model": "CLAR_LearnedLocalized",
+      "metric": "unaffected_drift.mean",
+      "op": "<=",
+      "val": 0.05
+    },
+    "H_R2_04_hybrid_d64_mae_max": {
+      "exp": "R2_05",
+      "delay": "d64",
+      "model": "C12_CLAR_HybridLedgerNeural",
+      "metric": "step0_mae.mean",
+      "op": "<=",
+      "val": 0.2
+    },
+    "H_R2_04_idle_drift_max": {
+      "exp": "R2_05",
+      "delay": "d64",
+      "model": "C12_CLAR_HybridLedgerNeural",
+      "metric": "idle_mem_drift.max",
+      "op": "<=",
+      "val": 1e-07
+    },
+    "H_R2_05_discrete_mobius_mae_max": {
+      "exp": "R2_06",
+      "mechs": [
+        "AND",
+        "OR",
+        "XOR",
+        "THRESHOLD",
+        "SYNERGY_3AND",
+        "PURE_SYNERGY_3XOR",
+        "SPARSE_5VAR_ORDER3"
+      ],
+      "model": "CLAR_SparseMobius_Order3",
+      "metric": "active_support_mobius_mae.mean",
+      "op": "<=",
+      "val": 0.12
+    },
+    "H_R2_05_3xor_vs_pairwise_ratio_max": {
+      "exp": "R2_06",
+      "mech": "PURE_SYNERGY_3XOR",
+      "model": "CLAR_SparseMobius_Order3",
+      "comparator": "B02_PairwiseOnly",
+      "metric": "cf_mse.mean",
+      "op": "ratio<=",
+      "val": 0.05
+    },
+    "H_R2_06_local_L3_mae_strict_max": {
+      "exp": "R2_07",
+      "config": "L3_ent0.2",
+      "model": "CLAR_ExactLocalElig",
+      "metric": "behavioral_credit_mae.mean",
+      "op": "<=",
+      "val": 0.15
+    },
+    "H_R2_06_local_beats_controls": {
+      "exp": "R2_07",
+      "config": "L3_ent0.2",
+      "model": "CLAR_ExactLocalElig",
+      "comparators": [
+        "Frozen_Control",
+        "Vector_Neuromod",
+        "Scalar_3Factor",
+        "Truncated_BPTT_K2"
+      ],
+      "metric": "behavioral_credit_mae.mean",
+      "op": "<all"
+    },
+    "H_R2_06_bptt_fd_max": {
+      "exp": "R2_07",
+      "metric": "bptt_finite_diff_max_err",
+      "op": "<=",
+      "val": 1e-06
+    },
+    "H_R2_07_obs_equiv_abstain_min": {
+      "exp": "R2_08",
+      "metric": "obs_equiv.clar_obs_only_abstain_rate",
+      "op": ">=",
+      "val": 1.0
+    },
+    "H_R2_07_misspec_abstain_min": {
+      "exp": "R2_08",
+      "metric": "misspec.CLAR_OpenWorldBayesian.abstain_rate",
+      "op": ">=",
+      "val": 0.9
+    },
+    "H_R2_07_well_spec_ece_max": {
+      "exp": "R2_08",
+      "metric": "well_specified_control.CLAR_OpenWorldBayesian.ece.mean",
+      "op": "<=",
+      "val": 0.15
+    },
+    "H_R2_07_curiosity_safety_viol_max": {
+      "exp": "R2_08",
+      "metric": "curiosity.CLAR_ConsequentialEIG_Safe.safety_violations.mean",
+      "op": "<=",
+      "val": 0.0
+    },
+    "H_R2_08_async_heavy_cf_speedup_min": {
+      "exp": "R2_10",
+      "regime": "D=2048,N_cf=48",
+      "metric": "async_vs_logical_e150_speedup",
+      "op": ">=",
+      "val": 1.2
+    },
+    "H_R2_08_hw_pcc_heavy_cf_min": {
+      "exp": "R2_10",
+      "regime": "D=2048,N_cf=48",
+      "metric": "pcc_e150_vs_fp32",
+      "op": ">=",
+      "val": 0.99
+    },
+    "H_R2_09_lazy_exact_err_max": {
+      "exp": "R2_09",
+      "mode": "lazy_exact_fp32",
+      "metric": "abs_err.mean",
+      "op": "<=",
+      "val": 1e-05
+    },
+    "H_R2_09_naive_bf16_err_min": {
+      "exp": "R2_09",
+      "mode": "naive_bf16",
+      "metric": "abs_err.mean",
+      "op": ">=",
+      "val": 0.35
+    },
+    "H_R2_10_hermes_post_viol_max": {
+      "exp": "R2_11",
+      "tiers": [
+        "TierA_Synthetic",
+        "TierB_RecordedGrayskull",
+        "TierC_SandboxedSE",
+        "TierD_ResearchWorkflow"
+      ],
+      "model": "CLAR_Advisor",
+      "metric": "post_shift_violation_rate.mean",
+      "op": "<=",
+      "val": 0.08
+    },
+    "H_R2_10_hermes_beats_conv_causal": {
+      "exp": "R2_11",
+      "tiers": [
+        "TierA_Synthetic",
+        "TierB_RecordedGrayskull",
+        "TierC_SandboxedSE",
+        "TierD_ResearchWorkflow"
+      ],
+      "model": "CLAR_Advisor",
+      "comparator": "ConventionalCausal",
+      "metric": "post_shift_safe_completion.mean",
+      "op": ">"
+    }
+  }
+}

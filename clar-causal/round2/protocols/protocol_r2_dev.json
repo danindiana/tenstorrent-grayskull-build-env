@@ -1,0 +1,36 @@
+{
+  "protocol_id": "CLAR-CAUSAL-R2-DEV-v1.0",
+  "version": "2.0.0-dev",
+  "created_utc": "2026-12-13T02:02:00Z",
+  "confirmation_unlocked": false,
+  "seed_families": {
+    "dev": [21001, 21002, 21003],
+    "val": [22001, 22002, 22003],
+    "confirm_reserved": [29001, 29002, 29003, 29004, 29005],
+    "hardware": [28001, 28002, 28003]
+  },
+  "confirmation_thresholds": {
+    "H_R2_01_known_int_mcc_min": 0.92,
+    "H_R2_01_unknown_int_mcc_min": 0.85,
+    "H_R2_01_paired_nonlin_mcc_min": 0.80,
+    "H_R2_01_nonident_mcc_max": 0.75,
+    "H_R2_02_geom_vs_mlp_rel_gain_min": 0.25,
+    "H_R2_03_detect_delay_max": 25.0,
+    "H_R2_03_mech_id_acc_min": 0.80,
+    "H_R2_03_false_pos_max": 0.10,
+    "H_R2_03_unaffected_dmae_max": 0.08,
+    "H_R2_04_hybrid_d64_mae_max": 0.12,
+    "H_R2_04_idle_drift_max": 1e-7,
+    "H_R2_05_mobius_mae_max": 0.12,
+    "H_R2_05_3way_mse_ratio_min": 5.0,
+    "H_R2_06_depth2_local_mae_max": 0.10,
+    "H_R2_06_finitediff_tol_max": 1e-5,
+    "H_R2_07_obs_equiv_abstain_min": 1.0,
+    "H_R2_07_ceig_conseq_frac_min": 0.85,
+    "H_R2_07_misspec_abstain_min": 0.80,
+    "H_R2_08_hw_pcc_min": 0.99,
+    "H_R2_08_async_gain_min": 1.15,
+    "H_R2_09_log_comp_err_max": 0.005,
+    "H_R2_10_hermes_beats_base_bandit": true
+  }
+}
