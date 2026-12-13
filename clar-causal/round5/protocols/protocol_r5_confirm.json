@@ -1,0 +1,46 @@
+{
+  "protocol_id": "CLAR-CAUSAL-R5-CONFIRM-V1",
+  "round": 5,
+  "status": "FROZEN_ONE_SHOT_CONFIRMATION_PROTOCOL",
+  "audit_verdict": "PASS_WITH_LIMITATIONS",
+  "one_shot_execution_rule": "Execute --split confirm EXACTLY ONCE after manifest SHA-256 verification. Zero post-confirmation tuning or re-runs.",
+  "splits": {
+    "confirm_r5_02_reliability": {
+      "seeds_range": [59001, 59060],
+      "n_seeds": 60,
+      "primary_regime": "equal_norm",
+      "primary_mean_mae_threshold": 0.15,
+      "per_seed_failure_rule": "mae >= 0.35 or recall < 0.90",
+      "cp95_upper_bound_target": 0.05,
+      "all_five_regimes_reported": [
+        "equal_norm",
+        "low_norm_signal",
+        "rotated_reflected",
+        "ill_conditioned",
+        "nonlinear_obs"
+      ]
+    },
+    "confirm_standard": {
+      "seeds_range": [59001, 59020],
+      "n_seeds": 20,
+      "experiments": ["R5-01", "R5-03", "R5-04", "R5-05", "R5-06", "R5-07"],
+      "generators": [
+        "G5_confirm_0", "G5_confirm_1", "G5_confirm_2", "G5_confirm_3", "G5_confirm_4",
+        "G5_confirm_5", "G5_confirm_6", "G5_confirm_7", "G5_confirm_8", "G5_confirm_9"
+      ]
+    },
+    "confirm_live_llm": {
+      "experiments": ["R5-09", "R5-10"],
+      "model": "qwen3:4b-q4_K_M",
+      "decoding": "/no_think, temperature=0.0, seed=42, frozen weights",
+      "task_split": "LLM_confirm_tasks",
+      "n_tasks": 18,
+      "families": ["software_bug (6)", "causal_math (6)", "systems_config (6)"]
+    },
+    "confirm_hardware": {
+      "experiment": "R5-08",
+      "devices": ["grayskull_e150_dev0", "grayskull_e75_dev1"],
+      "artifact": "results/r5_08_resident_grayskull.json"
+    }
+  }
+}

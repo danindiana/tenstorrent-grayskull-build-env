@@ -1,0 +1,43 @@
+{
+  "original_code_reproduction_deltas": {
+    "R4_01_M2_mse_delta": 0.0,
+    "R4_02_E1_mae_delta": 0.019972742877001654,
+    "R4_03_seed49012_mae_delta": 0.0,
+    "R4_10_seed49001_delta": 0.0
+  },
+  "seed_49012_forensic_diagnosis": {
+    "reproduced_recall": 0.6111111111111112,
+    "reproduced_mae": 1.931676093076006,
+    "learned_key_rank_picked": 5,
+    "C_cross_singular_values": [
+      1.8439,
+      1.2555,
+      1.1974,
+      0.8014,
+      0.6893,
+      0.3824,
+      0.1339,
+      0.0319
+    ],
+    "diagnosis": "Rank-3 candidate (missing 4th key dimension) or sign-flip local basin won training MSE due to finite-sample C_cross SNR (~2.9) when summing 39 noise steps; exact 4th singular value S_3 overlaps noise floor S_4!"
+  },
+  "clean_room_independent_replications": {
+    "R4_02_norm_free_unit_sphere_recall": 1.0
+  },
+  "r4_level3_mechanism_audit": {
+    "changed_meta_params": [
+      "gamma (forgetting factor)",
+      "lam (L1/ridge shrinkage)",
+      "drift_tau (reset threshold)",
+      "solver (online_sgd | dense_rls | sparse_drift_rls)"
+    ],
+    "task_params_reset_each_task": false,
+    "task_warm_start_shared_identically_with_M1a_M1b": true,
+    "shift_timestamp_leakage": false,
+    "r4_confirm_compute_ratio_M3_vs_M1b": 2.862,
+    "open_r5_scientific_questions": [
+      "Does M3 still beat M1b/M2 when total FLOPs are STRICTLY MATCHED (giving M1b/M2/ensemble the same 2.86x FLOP budget)?",
+      "Does psi_trained transfer to a FRESH learner with theta_0 and ZERO source ledger access (R5-04 & R5-06)?"
+    ]
+  }
+}

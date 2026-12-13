@@ -1,0 +1,23 @@
+{
+  "manifest_id": "CLAR-CAUSAL-R5-IMPL-MANIFEST-V1",
+  "frozen_utc": "2026-12-13T07:21:20Z",
+  "file_count": 16,
+  "files": {
+    "reference/metrics_r5.py": "c94d6bf69f55d9512a7d3c6424b108edea4fbf291678cf0d1c7dc8c4605a2177",
+    "protocols/seed_guard_r5.py": "c7a1402c443273473cc191eab50fdecbd9f1bd4ebc536096526bb10e607f2073",
+    "minimal/clar_minimal.py": "73f774ca7034cdb1460990ec578e217d0090db2c10e7322cb6c409aef81ba7ea",
+    "minimal/benchmark_minimal.py": "b4a96d3db68f80a0eb3c39aa88f367b07fea92ca64bf3acea21cd6cc977185d3",
+    "cooperation/higher_order_cooperation.py": "679c38fd0193f8386af6a8960b32fb5fb6672fd1dfd75c01c1c61f2bce523fbc",
+    "retrospective/reliable_retrospective.py": "88ab375860bbaed4057a5081a1d28edc8bdc29c4d5434bad18a7b1de14dc3807",
+    "meta-learning/meta_learning_loader.py": "aa4f4d2091995131159596547c2216d774f1db00ceee17255f137e9f857b9283",
+    "meta-learning/factorial_isolation.py": "2fed861f7955c222302b463735f0110bb39b58c283b98085e4e930e14952c4cb",
+    "meta-learning/compute_matched_meta.py": "7ee39bf2a6fa9a13c5e56dccaef1b4cf97581257c6ba0d08c6720f42d2c506c9",
+    "transplantation/policy_transplant.py": "abd86f661e853fd9afb15f4b36a9bd4e5c24fafb4a64af9edf8d2cccd949a4f0",
+    "operators/operator_composition.py": "87eb662232f66055d3cc35e5a15b6611cf5ef3e2db16148ef946037ce045a4fd",
+    "procedures/procedure_library.py": "be456526b4a028ae65f2365befa008596d8ec199c78f352a7958c6aa9eb40a4a",
+    "hardware/resident_grayskull_r5.py": "694e437e56d20769a71a2e8b442496d65b4b2be9317614917fbf38f8c43c0e35",
+    "hermes/live_hermes_agent.py": "ffe98abbaebcaa78aefa43a9e9bf06116e4f7a62f224fa13cdf561cdf3303437",
+    "benchmarks/live_llm_benchmark.py": "bcb90fc3e2a767fcc3e619f7b1e9f193d4a3985e9147666b6545655d4bf242fd",
+    "experiments/run_r5_suite.py": "34b008ef5c31969420613e98cc1ad76897df4612ad181429f95f944bc9f72374"
+  }
+}

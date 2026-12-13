@@ -1,0 +1,40 @@
+{
+  "protocol_id": "CLAR-CAUSAL-R5-DEV-V1",
+  "round": 5,
+  "status": "FROZEN_DEV_VAL_PROTOCOL",
+  "splits": {
+    "dev": {
+      "seeds_standard": [51001, 51002, 51003, 51004, 51005],
+      "seeds_r5_02_reliability": [
+        51001, 51002, 51003, 51004, 51005, 51006, 51007, 51008, 51009, 51010,
+        51011, 51012, 51013, 51014, 51015, 51016, 51017, 51018, 51019, 51020,
+        51021, 51022, 51023, 51024, 51025, 51026, 51027, 51028, 51029, 51030
+      ],
+      "generators": ["G5_dev_0", "G5_dev_1", "G5_dev_2", "G5_dev_3", "G5_dev_4", "G5_dev_5"],
+      "live_llm_split": "LLM_dev_tasks"
+    },
+    "val": {
+      "seeds": [52001, 52002, 52003, 52004, 52005, 52006, 52007, 52008, 52009, 52010],
+      "generators": ["G5_val_0", "G5_val_1", "G5_val_2", "G5_val_3"],
+      "live_llm_split": "LLM_val_tasks"
+    },
+    "hardware": {
+      "seeds": [51008],
+      "devices": ["grayskull_e150_dev0", "grayskull_e75_dev1"]
+    },
+    "confirm_reserved_locked": {
+      "seeds_r5_02_range": [59001, 59060],
+      "seeds_standard_range": [59001, 59020],
+      "generators": [
+        "G5_confirm_0", "G5_confirm_1", "G5_confirm_2", "G5_confirm_3", "G5_confirm_4",
+        "G5_confirm_5", "G5_confirm_6", "G5_confirm_7", "G5_confirm_8", "G5_confirm_9"
+      ],
+      "live_llm_split": "LLM_confirm_tasks",
+      "locked_until": "separate_context_audit_pass_and_manifest_freeze"
+    }
+  },
+  "historical_retired_seeds": {
+    "rounds_1_to_4": "19001..49020",
+    "diagnostic_only_dev": [49012]
+  }
+}
