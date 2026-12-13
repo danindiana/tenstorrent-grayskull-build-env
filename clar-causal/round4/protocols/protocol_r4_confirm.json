@@ -1,0 +1,47 @@
+{
+  "protocol_id": "CLAR-CAUSAL-R4-CONFIRM-v1",
+  "frozen_utc": "2026-12-13T06:09:13.944474+00:00",
+  "confirmation_unlocked": true,
+  "audit_disposition": "PASS_WITH_LIMITATIONS",
+  "audit_signoff_hash": "019f62a9243bd5df282d3dff618507c96cbf70a2864298415af1b7fb434a1c6e",
+  "implementation_manifest_sha256": "2d5d68402445759addd6fb435c479b281e9705e6477c695ad9d9747ac8ebacdf",
+  "seed_families": {
+    "confirm": [
+      49001,
+      49002,
+      49003,
+      49004,
+      49005,
+      49006,
+      49007,
+      49008,
+      49009,
+      49010,
+      49011,
+      49012,
+      49013,
+      49014,
+      49015,
+      49016,
+      49017,
+      49018,
+      49019,
+      49020
+    ]
+  },
+  "graph_topologies": {
+    "confirm": [
+      "G4_confirm_0",
+      "G4_confirm_1",
+      "G4_confirm_2",
+      "G4_confirm_3",
+      "G4_confirm_4",
+      "G4_confirm_5",
+      "G4_confirm_6",
+      "G4_confirm_7",
+      "G4_confirm_8",
+      "G4_confirm_9"
+    ]
+  },
+  "one_shot_rule": "Execute run_r4_suite.py --split confirm EXACTLY ONCE; report all results verbatim regardless of pass/fail."
+}

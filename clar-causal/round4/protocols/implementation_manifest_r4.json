@@ -1,0 +1,25 @@
+{
+  "manifest_id": "CLAR-CAUSAL-R4-IMPL-MANIFEST-v1",
+  "frozen_utc": "2026-12-13T06:09:13.943883+00:00",
+  "n_python_files": 18,
+  "files": {
+    "cooperation/cooperative_learning.py": "b32aea364a031340e8475e7d35ce01483add544ca8fc70b51c2793abfc2a12e7",
+    "experiments/run_r4_suite.py": "85f91f97332a3035d367d55b8dcf6c7859bbc562430afd98e9d99df7ba1472ab",
+    "hardware/precision_aware_grayskull.py": "375be2e7d090680448b53cf11bc9ba1fdf2585b1c81b53f5237f7049c21f2b07",
+    "hermes/hermes_r4_eval.py": "371125d55b7a34576cff62799cdf3b401a996cc17e2a65fcd4a21e8a39b55b5c",
+    "hybrid/minimality_benchmark.py": "991234f7c9a9bd71d917a5dec21e1bf84b6a61dd0c3a53b793d539069e6dda51",
+    "interactions/generalized_discovery.py": "f1b37f39d47e8e2113457bda1fede4f522da8c459abff6244eda05c2d3f7b860",
+    "learning-policies/adaptive_learning.py": "4c82b7bf3d857c5e73c4a37bf24f765098408756362b5f23a922453a2fddf34e",
+    "meta-learning/level3_metalearner.py": "081ebb9aa32f71697beea31472c30c5aa45570c789a1530cbe57ebaecd983f9b",
+    "mutation-tests/test_mutations_r4.py": "98443cc403348f1552041f637eb7b4561d25c2593e59b502f7d9cdb9cffea889",
+    "operators/semantic_contracts_r4.py": "07555515baf19d17ea5ba791590f75242814b55ebb4ee588e2bfe1f736800d0b",
+    "procedural/procedural_learner.py": "cbfa7d6a3e848d066d81f9be2c35d45cd1f8c7a04fdef9bca7a1fb303edc5e89",
+    "protocols/seed_guard_r4.py": "3f7331d7e0f228fb85bba62989bf2d944ef683bc1ee1e86bdc64af9ed17185ca",
+    "reference/metrics_r4.py": "f6b164d963a7790524faa85a0342424ae94ffd7bab79e563777f8abb2ddece76",
+    "regression-corpus/test_r3_regression_corpus.py": "8659bbce1387a78bea3409595018766e2ac43b2800cd016414fa44d9e3bb3c05",
+    "salience/adversarial_salience.py": "f2067cfdba379c4bc2d2302a4f0af90d9a8534764adb4453e6f4c15bb58cdf15",
+    "salience/retrospective_discovery.py": "0810c5d9b25e3ad6f1998b703f0e12e238504dd827e952cd9a896e6f8922f3f7",
+    "solver-selection/adaptive_solver.py": "f4f1ec7fd22023fdadb71409179a04819c996f9c74663593ee0b3b48fea19e53",
+    "tests/test_r4_units.py": "a94456d2c9197eee950ff8b8bd0e12d8bc499e6dac2a5f01a0d2549eb19e5435"
+  }
+}

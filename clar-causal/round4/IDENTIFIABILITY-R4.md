@@ -1,0 +1,14 @@
+# CLAR-Causal Round 4 — Identifiability Boundaries & Non-Identifiable Regimes (`IDENTIFIABILITY-R4`)
+
+1. **Prospective vs. Retrospective Salience Non-Identifiability (`R4-02`, `R4-03`):**
+   - When an observation $X_{t_A}$ at time $t_A$ is drawn from the exact same marginal distribution as distractors ($P(X_{t_A}) = P(X_{\mathrm{dist}})$) and becomes causally consequential ONLY jointly with a future clue $X_{t_B}$ ($t_B > t_A$) or outcome $R_T$, **prospective online salience $S_{\mathrm{on}}(t_A \mid H_{t_A})$ is mathematically non-identifiable** (Bayes-optimal online recall equals chance $1/T$).
+   - By contrast, **retrospective salience $S_{\mathrm{ret}}(t_A \mid H_T)$** IS identifiable from the exact ledger $\mathcal E_T$ once clue $B$ and $R_T$ arrive! Confusing retrospective recoverability with prospective online competence is an anti-failure violation.
+2. **Norm-Free Delayed Credit Identifiability (`R4-02`):**
+   - Under unit-normalized observations $x'_t = x_t / (\|x_t\| + \epsilon)$ or smaller-norm consequential events (`0.5×` distractor norm), unsupervised L2-norm-max initialization (`R3-04`) loses identifiability (`0%` recall). Identifying the consequential event requires **outcome-coupled (reward-contrastive) or context-conditioned retrieval** using the joint covariance $\operatorname{Cov}(X'_t a_t, R_T)$ — which remains identifiable whenever the consequential context direction is non-orthogonal to the action-modulated outcome!
+3. **Generalized Functional ANOVA vs. Causal Interaction Identifiability (`R4-04`):**
+   - Under independent product measure $P(X) = \prod_i P_i(X_i)$ (Gaussian/Uniform), orthogonal Hermite/Legendre expansions uniquely identify statistical interaction subsets $S^*$.
+   - Under **correlated / confounded observational inputs** ($X_i = \rho U + \sqrt{1-\rho^2}\epsilon_i$), statistical polynomial regression suffers non-identifiable collinearity and spurious false discoveries (`FDR > 0.40`), which becomes identifiable ONLY under active interventions $do(X_S)$!
+4. **Level-III Meta-Learning vs. Level-I Memory Accumulation (`R4-10`):**
+   - Observing faster learning across tasks is NOT identifiable as Level-III meta-learning if the learner simultaneously accumulates more stored historical data $\mathcal H_t$ than a memoryless baseline. Identifiability of Level-III improvement requires a **paired Level-I control** receiving the **exact same accumulated history $\mathcal H_t$** with frozen learning policy $\psi_0$ on **unseen task generators**.
+5. **Empirical vs. Worst-Case Precision Bounds (`R4-08`):**
+   - On Tenstorrent Grayskull BF16 `HiFi4`, calibrated quantile bounds $\epsilon_\alpha$ provide **probabilistic verification** (e.g., 99% coverage under i.i.d. activation distributions), NOT rigorous worst-case Lipschitz bounds; we report actual empirical argmax disagreement directly against FP64 CPU ground truth.

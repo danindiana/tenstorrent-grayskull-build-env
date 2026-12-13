@@ -1,0 +1,60 @@
+{
+  "1_compositional_sufficiency": {
+    "reexec_mcc": 0.9645553030943798,
+    "saved_mcc": 0.9645553030943798,
+    "delta_mcc": 0.0,
+    "reexec_delayed_mae": 0.07980569879232595,
+    "saved_delayed_mae": 0.07980569879232595,
+    "reset_count": 0,
+    "kappa_disc_del": 0.0,
+    "kappa_disc_rev": 0.0008572587424942046,
+    "classification": "ORIGINAL_CODE_REPRODUCED_EXACT"
+  },
+  "2_classical_spectral_vs_neural": {
+    "clar_mae": 0.07980569879232595,
+    "classical_spectral_mae": 0.10330268311530964,
+    "modular_bptt_mae": 0.08381142175128303,
+    "saved_classical_spectral_mae": 0.10330268311530964,
+    "delta": 0.0,
+    "classification": "ORIGINAL_CODE_REPRODUCED_EXACT"
+  },
+  "3_delayed_high_norm_shortcut": {
+    "clar_spectral_d64_s39001_mae": 0.12276367647984647,
+    "top_norm_is_step0_raw_obs": 0.9591836734693877,
+    "top_norm_is_step0_unit_normalized": 0.0,
+    "classification": "INDEPENDENTLY_FALSIFIED_SHORTCUT_CONFIRMED"
+  },
+  "4_hybrid_local_global": {
+    "global_bptt_fin": 0.08484147431477511,
+    "hybrid_every16_fin": 0.14430882083165794,
+    "hybrid_every16_compute_ratio": 0.6461538461538462,
+    "pure_local_fin": 0.21945124581255254,
+    "classification": "ORIGINAL_CODE_REPRODUCED_EXACT"
+  },
+  "5_binary_higher_order_k64": {
+    "clar_f1": 1.0,
+    "clar_cf_mse": 1.2962793686986698e-05,
+    "hier_f1": 0.5,
+    "classification": "ORIGINAL_CODE_REPRODUCED_EXACT"
+  },
+  "6_semantic_interface_adaptation": {
+    "orth_raw_cka": 1.0000000000000004,
+    "orth_raw_err": 2.7800114053588802,
+    "orth_iit_err": 0.006455331556506492,
+    "nl_iit_err": 0.09399560912769284,
+    "classification": "ORIGINAL_CODE_REPRODUCED_EXACT"
+  },
+  "7_precision_argmax_disagreement": {
+    "w5_d3072_e150_pcc": 0.9988188607993495,
+    "w5_d3072_e150_action_agree": 0.875,
+    "w5_d3072_disagreement_pct": 12.5,
+    "classification": "INSPECTED_FROM_LIVE_R3_HARDWARE_ARTIFACT"
+  },
+  "8_hermes_handwritten_rule_superiority": {
+    "A02_DeterministicRule_comp": 1.0,
+    "A09_PersistentCLAR_comp": 0.921875,
+    "A05_ExactEventLog_comp": 0.90625,
+    "A02_beats_A09": true,
+    "classification": "ORIGINAL_CODE_REPRODUCED_EXACT"
+  }
+}
