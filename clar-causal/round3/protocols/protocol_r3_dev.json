@@ -1,0 +1,91 @@
+{
+  "protocol_version": "clar-causal-r3-dev-v1",
+  "created_utc": "2026-12-13T02:57:26.308379+00:00",
+  "status": "DEVELOPMENT_ONLY_CONFIRMATION_LOCKED",
+  "confirmation_unlocked": false,
+  "seed_families": {
+    "dev": [
+      31001,
+      31002,
+      31003,
+      31004,
+      31005
+    ],
+    "dev20": [
+      31001,
+      31002,
+      31003,
+      31004,
+      31005,
+      31006,
+      31007,
+      31008,
+      31009,
+      31010,
+      31011,
+      31012,
+      31013,
+      31014,
+      31015,
+      31016,
+      31017,
+      31018,
+      31019,
+      31020
+    ],
+    "val": [
+      32001,
+      32002,
+      32003,
+      32004,
+      32005
+    ],
+    "confirm_reserved": [
+      39001,
+      39002,
+      39003,
+      39004,
+      39005
+    ],
+    "hardware": [
+      38001,
+      38002,
+      38003
+    ]
+  },
+  "graph_topologies": {
+    "dev": [
+      "G_dev_0",
+      "G_dev_1",
+      "G_dev_2",
+      "G_dev_3",
+      "G_dev_4"
+    ],
+    "val": [
+      "G_val_0",
+      "G_val_1",
+      "G_val_2",
+      "G_val_3",
+      "G_val_4"
+    ],
+    "confirm_reserved": [
+      "G_confirm_0",
+      "G_confirm_1",
+      "G_confirm_2",
+      "G_confirm_3",
+      "G_confirm_4"
+    ]
+  },
+  "historical_excluded_seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    29001,
+    29002,
+    29003,
+    29004,
+    29005
+  ]
+}

@@ -1,0 +1,15 @@
+# CLAR-Causal Round 3 — Causal Information Provenance Ledger (`CAUSAL-INFORMATION-LEDGER-R3`)
+
+Classifies EVERY Round 3 experiment by exact learner-side vs. evaluator-only information access (`L0`–`L4`):
+
+| Experiment | Regime | Learner Receives | Strictly Excluded (Evaluator-Only) | Enforced By |
+|---|---|---|---|---|
+| **R3-01 / R3-02** (Unified Persistent CLAR) | **L2–L4** | Mixed obs $X_t$, actions $A_t$, irregular $\Delta t_{\mathrm{env}}$, vector outcomes $\mathbf R_t$, unknown-target interventional blocks | Mixing matrix $Q_t$, true permutation $\Pi$, true support $S^*$, shift times $t^*$, changed mech IDs, hidden confounders $U_t$ | Schema allowlists + `MUT-R3-01..05` |
+| **R3-03** (Unknown Higher-Order Discovery) | **L3** | Uniform binary interventional inputs $A \in \{0,1\}^K$ and noisy outcomes $R$ ($K \in \{8,16,32,64\}$; Walsh-Hadamard orthogonality validity boundary explicitly declared!) | True active subsets $S^*$, true interaction orders $|S^*|$, number of interactions, ground-truth $\beta^*_S$ | Schema allowlist + `MUT-R3-04` |
+| **R3-04** (Delayed Credit Reliability) | **L2** | Strictly causal prefix $(X_{\le t}, A_{\le t}, \Delta t_{\le t})$ and episode terminal $R_T$ (20 dev seeds!) | True consequential step $t=0$, rotation $Q$, future obs $X_{>t}$, privileged retrieval targets | Prefix invariance `MUT-R3-13` + `.nbytes` `MUT-R3-09` |
+| **R3-05** (Hybrid Local + Global Learning) | **L1–L2** | Online sequence $(X_t, A_t)$, terminal $\mathbf R_T$, replay buffer $\mathcal E_t$ (sample-weighted FLOP parity!) | Global BPTT tape inside online local step (`_local_online_step` structurally isolated!) | `MUT-R3-06` gradient cosine check |
+| **R3-06** (Semantic Learning Interfaces) | **L2** | Upstream latent stream $h'_t = F'(X_t)$ + small calibration intervention set $(x_b, x_s, i, \mathbf R_{cf})$ | True upstream permutation/rotation matrix $P_{\mathrm{swap}}$ | `MUT-R3-07` |
+| **R3-07** (10-Regime Persistent Trajectory) | **L4** | Continuous nonstationary stream $(X_t, A_t, \Delta t, \mathbf R_t)$ with **ZERO resets** | Regime boundaries $t^*$, regime IDs (including recurrence), shift type (`mech` vs `obs` vs `unidentifiable`) | `MUT-R3-02`, `MUT-R3-05`, `MUT-R3-11` |
+| **R3-08** (Adaptive Grayskull Scheduler) | **HW** | Runtime metadata `(D, N_cf, queue_depth, target_sla, snap_ver)` + live BF16 tensors | Unversioned/stale proposals (`K > K_max` or mismatched `snap_ver` rejected!) | `MUT-R3-10`, `MUT-R3-17` |
+| **R3-09** (Strong Competitors & Ablations) | **L2–L4** | **100% identical** data, interventions, storage accounting, and compute budgets across CLAR & `StrongLedgerCausal` | Privileged `OracleCausal` explicitly isolated & tagged `privileged_oracle=True` | `MUT-R3-15` |
+| **R3-10** (Persistent Hermes Advisory) | **L2–L4** | Real Python AST + sandboxed unit-test verdicts across 12 bug families (chronological & unseen families!) + real recorded telemetry | Base LLM weights **never modified**; future task verdicts strictly hidden; zero fabricated tables | `MUT-R3-12`, `MUT-R3-16` |

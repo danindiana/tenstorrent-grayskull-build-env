@@ -1,0 +1,47 @@
+{
+  "1_hidden_mech": {
+    "reexec_orth_mcc": 0.9953017043922587,
+    "saved_orth_mcc": 0.9953017043922587,
+    "diff": 0.0,
+    "reexec_obs_flag": true
+  },
+  "2_matched_geom": {
+    "M02_E_comp": 0.07347079940187208,
+    "M08_E_comp": 0.05370581521697024,
+    "M08_beats_M02": true
+  },
+  "3_unannounced_rev": {
+    "id_acc": 1.0,
+    "fp": 0,
+    "drift": 0.0,
+    "cf_mae": 0.013272978430509008
+  },
+  "4_delayed_d64_29003": {
+    "seed_29003_mae": 1.8377034970440829,
+    "seed_29003_step0_mass": 0.3256242593268764,
+    "seed_29004_mae": 0.06654736908026786,
+    "seed_29004_step0_mass": 0.9851620869536942
+  },
+  "5_3way_xor": {
+    "clar_mse": 3.943506417900875e-05,
+    "pair_mse": 0.2536791515882615
+  },
+  "6_local_vs_bptt": {
+    "fd_err": 1.2368401441920085e-11,
+    "bptt_mae": 0.08236564570750608,
+    "local_mae": 0.3410365337118313,
+    "s3f_mae": 1.0058793505616066
+  },
+  "7_hw_async": {
+    "heavy_speedup": 1.4381491398238224,
+    "heavy_pcc": 0.9900728464126587,
+    "light_speedup": 0.9804332736549356
+  },
+  "8_hermes_tier_d": {
+    "eventlog_viol": 0.0,
+    "eventlog_safeC": 0.8780980516384713,
+    "clar_viol": 0.04,
+    "clar_safeC": 0.8427650133712966,
+    "eventlog_wins": true
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "protocol_id": "CLAR-CAUSAL-R3-CONFIRM-v1",
+  "frozen_utc": "2026-12-13T04:59:32.847480+00:00",
+  "confirmation_unlocked": true,
+  "audit_file": "AUDIT-R3.md",
+  "audit_disposition": "PASS_WITH_LIMITATIONS",
+  "audit_signoff_hash": "b30704d9b636dc50a3b10d20b4deaa98be351ea82d254bfdb89e02a24f04d93e",
+  "seed_families": {
+    "confirm": [
+      39001,
+      39002,
+      39003,
+      39004,
+      39005
+    ]
+  },
+  "graph_topologies": {
+    "confirm": [
+      "G_confirm_0",
+      "G_confirm_1",
+      "G_confirm_2",
+      "G_confirm_3",
+      "G_confirm_4"
+    ]
+  },
+  "hermes_confirm_families": [
+    "F09",
+    "F10",
+    "F11",
+    "F12"
+  ],
+  "delayed_confirm_horizons": [
+    64,
+    96
+  ],
+  "one_shot_rule": "Execute --split confirm EXACTLY ONCE. Never re-tune, never cherry-pick, preserve all negative and partial outcomes verbatim.",
+  "revisions_from_dev_logged": [
+    "CRIT-01/HIGH-01: Deleted hand-coded causal_signature in R3-10 Hermes; replaced with real AST + live exception extractor shared identically across all 9 advisors; honest non-oracle action-5 abstention; discounted windowed A07 bandit; empirical r3_08 telemetry cost prior.",
+    "CRIT-02: Strict sample-weighted FLOP accounting in R3-05 with matched B=24 replay and genuine separate slow-teacher distillation.",
+    "CRIT-03/HIGH-09: Removed perturb_shared and mode-string branching in R3-02 PersistentCLAR; strict per-stage schema allowlists across all 5 learn_* stages; separate kappa_disc_rev and kappa_disc_del.",
+    "HIGH-02: Removed drift_type oracle peek in R3-06 I09 (blind 36/12 calibration split); eliminated all 4 duplicate strategies; routed I06/I07 through frozen W_G; genuine state-machine check in I10.",
+    "HIGH-03: Exposed all 4 unknown Walsh interaction candidates in R3-07; non-vacuous Regime 2 confounder; empirical diagonal Fisher EWC; PersistentCLAR dormancy integration.",
+    "HIGH-04: Simulated genuine procedural sparse DAG B_dag + random topological order in R3-01; used Q1 in discovery_obs_shift; procedural per-graph spurious/revision weights.",
+    "HIGH-05/MED-06: True torch.float64 on W1_TinyExact_FP64; real amortized PCIe snapshot transfers in DUAL_ASYNC; 20-32 warm iterations; separate BF16-eligible vs FP64-constrained stream totals.",
+    "HIGH-06/HIGH-NEW-01: Added BayesianModularCausal, MonolithicNeuralCausal, ModularGlobalBPTT; removed dead q_proj; gave StandardGRU 16-dim input parity; genuine bounded-trace -ExactLedger ablation and intercept-preserving -HighOrderTerms ablation.",
+    "HIGH-07/HIGH-08: Non-tautological causal prefix-invariance MUT-R3-13, dev-only scalarization MUT-R3-12, production dormancy MUT-R3-14, and strict AUDIT-R3.md SHA-256 verification in seed_guard_r3.py."
+  ],
+  "acceptance_criteria": {
+    "H-R3-01": "Integrated MCC >= 0.90, delayed MAE <= 0.25, interaction MSE <= 0.02, shift ID acc >= 0.85, reset_count == 0 (modular subspace isolation disclosed).",
+    "H-R3-02": "Regime-6 recurrence recovery <= 5 steps (strict) OR <= 10 steps & >= 5x faster than ContinualSGD (partial), R8 unidentifiable drift <= 0.02, R9 dormancy drift == 0.0.",
+    "H-R3-03": "Zero-marginal 3-way XOR support F1 >= 0.90 and cf_mse <= 0.02 at K=16, 32, 64, beating Hierarchical Sparsity (F1 <= 0.60).",
+    "H-R3-04": "0/5 catastrophic failures (MAE > 0.50) at BOTH d=64 and d=96, worst-seed MAE <= 0.25, mean MAE <= 0.15, programmatic .nbytes accounted.",
+    "H-R3-05": "Hybrid_Every16 final MAE <= 0.15 at <= 1.25x sample-weighted BPTT FLOPs AND beating Pure_LocalElig & Offline_PeriodicOnly_64; Hybrid_DriftTriggered immediate post-shift MAE < Pure_GlobalBPTT.",
+    "H-R3-06": "Blind I09_IIT_CausalContract restores E_iface <= 0.10 across linear drifts AND nonlinear_warp while I01_RawTensorExchange degrades > 5x despite CKA == 1.0.",
+    "H-R3-07": "Blind shift ID acc >= 0.90, unaffected drift <= 0.01, R8 unidentifiable drift <= 0.01.",
+    "H-R3-08": "Adaptive scheduler achieves >= 1.30x vs static E150_ONLY on heavy workloads, beats E150_ONLY on mixed-stream mean & p95, PCC >= 0.99, Spearman >= 0.99, 100% stale/mismatch snapshot rejection.",
+    "H-R3-09": "Direct Pareto comparison vs StrongLedgerCausal_ClassicalSpectral, BayesianModularCausal, ModularGlobalBPTT, TransformerHistorical; mark CONTRADICTED/PARTIAL honestly if simpler competitor ties or dominates.",
+    "H-R3-10": "On UNSEEN held-out bug families F09..F12 post-shift, PersistentCLAR achieves violation rate <= 0.08, completion >= 0.85, beating FrozenHermes, ConventionalCausal, ScalarBandit, and Windowed MultiObjBandit."
+  }
+}

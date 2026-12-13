@@ -1,0 +1,12 @@
+# CLAR-Causal Round 3 — Typed Interface & Concurrency Contract (`INTERFACE-CONTRACT-R3`)
+
+Extends Round 2's Callosum contract to **compositional state ownership, interface versioning, module replacement, abstention propagation, and conflict resolution**:
+
+| Contract Property | Formal Specification | Enforcement |
+|---|---|---|
+| **Shared State Ownership** | `H_t, E_t, M_t, Theta_local` owned by online substrate (`e150` / online worker); `E_ledger` owned by CPU Callosum (append-only); `G_t` structural proposals computed by async worker (`e75`) and committed ONLY via atomic Callosum version check. | `AsyncSnapshotGuard`, `PersistentCLAR` |
+| **Version Compatibility** | Every message carries `(schema_ver: int, model_epoch: int, iface_ver: int, snap_id: int, t_env_s: float)`. A proposal with `schema_ver != cur`, `iface_ver != cur`, or `current_ep - snap.t_env_ep > K_max` (`K_max = 4`) is **rejected deterministically** and logged in `dropped_stale` / `dropped_version`. | `MUT-R3-07`, `test_snapshot_version_reject` |
+| **Update Ordering** | Online forward pass -> local eligibility update ($n_{\mathrm{local}}$) -> append to $\mathcal E_t$ -> async snapshot dispatch -> bounded-staleness proposal commit ($n_{\mathrm{global}}$). Global commits never race with in-flight online forward passes. | `ClockBundleR3` monotonic counters |
+| **Module Replacement (`R3-06`)** | When upstream module $F_\theta \to F'_{\theta'}$ changes, `iface_ver` increments; downstream $G_\psi$ freezes updates until interchange-calibrated adapter $T_{\mathrm{adapt}}$ passes $\mathcal E_{\mathrm{iface}} \le \tau_{\mathrm{cal}}$. | `interfaces/semantic_contracts.py`, `MUT-R3-06` |
+| **Abstention Propagation** | If any module outputs `abstain=True` ($p_{\mathrm{misspec}} > 0.5$ or non-identifiable rank/collinearity), downstream executive policy falls back to safe constrained abstention (`A_ABSTAIN_VERIFY` in Hermes / zero causal weight update in `R3-07`)—never silent point extrapolation. | `hermes/persistent_hermes_r3.py`, `integrated/persistent_trajectory.py`, `MUT-R3-11` |
+| **Competing Learning Signals** | When local eligibility $\Delta\theta_{\mathrm{local}}$ and global replay $\Delta\theta_{\mathrm{global}}$ conflict (negative cosine or mechanism shift detected), localized revision (`REVISE_MECHANISM`) takes precedence ONLY on implicated channels; unaffected channels remain frozen. | `hybrid-learning/two_timescale.py`, `MUT-R3-10` |
