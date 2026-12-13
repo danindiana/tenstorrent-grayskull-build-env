@@ -1,0 +1,168 @@
+{
+  "stage": "G_CC11_grayskull_hardware",
+  "hw_info": {
+    "e150_grid": "12x9 (108 cores)",
+    "e75_grid": "11x8 (88 cores)"
+  },
+  "telemetry_before": [
+    {
+      "device_id": 0,
+      "board_type": "e150",
+      "asic_temp_c": "29.1",
+      "power_w": " 15.0",
+      "voltage_v": "0.74",
+      "current_a": " 19.0",
+      "aiclk_mhz": " 250"
+    },
+    {
+      "device_id": 1,
+      "board_type": "e75",
+      "asic_temp_c": "37.8",
+      "power_w": " 16.0",
+      "voltage_v": "0.74",
+      "current_a": " 20.0",
+      "aiclk_mhz": " 250"
+    }
+  ],
+  "telemetry_after": [
+    {
+      "device_id": 0,
+      "board_type": "e150",
+      "asic_temp_c": "33.2",
+      "power_w": " 44.0",
+      "voltage_v": "0.86",
+      "current_a": " 51.0",
+      "aiclk_mhz": "1202"
+    },
+    {
+      "device_id": 1,
+      "board_type": "e75",
+      "asic_temp_c": "41.3",
+      "power_w": " 31.0",
+      "voltage_v": "0.76",
+      "current_a": " 42.0",
+      "aiclk_mhz": "1000"
+    }
+  ],
+  "g1_bf16_decay_silicon": {
+    "n_steps": 500,
+    "dt_step_s": 0.01,
+    "tau_s": 10.0,
+    "exact_fp64_final": 0.6065306597126334,
+    "e150_naive_bf16_final": 1.0,
+    "e150_naive_abs_err": 0.3934693402873666,
+    "e150_lazy_guard_final": 0.63671875,
+    "e150_lazy_abs_err": 0.030188090287366576,
+    "e150_lazy_hw_ops": 25
+  },
+  "g2_scaling_matrix": [
+    {
+      "D": 64,
+      "B": 64,
+      "T": 16,
+      "cpu_fp32_ms": 0.5497843333538791,
+      "e150_single_ms": 32.40303249996638,
+      "e75_single_ms": 29.414504666685087,
+      "e150_speedup_vs_cpu": 0.016967064220129693,
+      "single_e150_with_4cf_ms": 33.34386883333688,
+      "dual_e150_e75_het_ms": 33.29400916667661,
+      "dual_pcie_callosum_ms": 0.20338199995724912,
+      "dual_vs_single_e150_ratio": 0.9985046826176806,
+      "callosum_bytes_per_ep": 8192,
+      "e150_pcc": 0.9968946576118469,
+      "e150_max_abs_err": 0.06614607572555542,
+      "e75_pcc": 0.9968946576118469,
+      "dual_pcc": 0.9968946576118469
+    },
+    {
+      "D": 128,
+      "B": 64,
+      "T": 16,
+      "cpu_fp32_ms": 0.6355341666524813,
+      "e150_single_ms": 34.58818800000548,
+      "e75_single_ms": 31.39392200000657,
+      "e150_speedup_vs_cpu": 0.018374312255165857,
+      "single_e150_with_4cf_ms": 34.28106016667698,
+      "dual_e150_e75_het_ms": 35.08060949999011,
+      "dual_pcie_callosum_ms": 0.2199335000341307,
+      "dual_vs_single_e150_ratio": 1.0233233549203455,
+      "callosum_bytes_per_ep": 16384,
+      "e150_pcc": 0.9966016411781311,
+      "e150_max_abs_err": 0.07287682592868805,
+      "e75_pcc": 0.9966016411781311,
+      "dual_pcc": 0.9966016411781311
+    },
+    {
+      "D": 256,
+      "B": 64,
+      "T": 16,
+      "cpu_fp32_ms": 0.968028333318216,
+      "e150_single_ms": 35.8108523333461,
+      "e75_single_ms": 32.27776166666748,
+      "e150_speedup_vs_cpu": 0.02703170324758828,
+      "single_e150_with_4cf_ms": 35.937468000004934,
+      "dual_e150_e75_het_ms": 36.484316666663595,
+      "dual_pcie_callosum_ms": 0.2467945000717009,
+      "dual_vs_single_e150_ratio": 1.0152166720999538,
+      "callosum_bytes_per_ep": 32768,
+      "e150_pcc": 0.9971484541893005,
+      "e150_max_abs_err": 0.06433665752410889,
+      "e75_pcc": 0.9971484541893005,
+      "dual_pcc": 0.9971484541893005
+    },
+    {
+      "D": 512,
+      "B": 64,
+      "T": 16,
+      "cpu_fp32_ms": 2.164561500004917,
+      "e150_single_ms": 35.361047833362136,
+      "e75_single_ms": 32.14400866666741,
+      "e150_speedup_vs_cpu": 0.06121316059991625,
+      "single_e150_with_4cf_ms": 35.917242499976965,
+      "dual_e150_e75_het_ms": 35.91025750002549,
+      "dual_pcie_callosum_ms": 0.29102350003995525,
+      "dual_vs_single_e150_ratio": 0.9998055251610287,
+      "callosum_bytes_per_ep": 65536,
+      "e150_pcc": 0.9968857765197754,
+      "e150_max_abs_err": 0.06926432251930237,
+      "e75_pcc": 0.9968857765197754,
+      "dual_pcc": 0.9968857765197754
+    },
+    {
+      "D": 1024,
+      "B": 64,
+      "T": 16,
+      "cpu_fp32_ms": 5.332804499971644,
+      "e150_single_ms": 37.402418000018166,
+      "e75_single_ms": 33.70034933334409,
+      "e150_speedup_vs_cpu": 0.14257913752979964,
+      "single_e150_with_4cf_ms": 37.52579766667926,
+      "dual_e150_e75_het_ms": 38.3057881666673,
+      "dual_pcie_callosum_ms": 0.4225539999727819,
+      "dual_vs_single_e150_ratio": 1.0207854475717282,
+      "callosum_bytes_per_ep": 131072,
+      "e150_pcc": 0.9969756603240967,
+      "e150_max_abs_err": 0.08729225397109985,
+      "e75_pcc": 0.9969756603240967,
+      "dual_pcc": 0.9969756603240967
+    },
+    {
+      "D": 2048,
+      "B": 64,
+      "T": 16,
+      "cpu_fp32_ms": 12.381176166665378,
+      "e150_single_ms": 40.772096999982445,
+      "e75_single_ms": 35.99087183332964,
+      "e150_speedup_vs_cpu": 0.3036678777319378,
+      "single_e150_with_4cf_ms": 41.37178933334932,
+      "dual_e150_e75_het_ms": 42.04642633332393,
+      "dual_pcie_callosum_ms": 0.6001184999983403,
+      "dual_vs_single_e150_ratio": 1.016306691367366,
+      "callosum_bytes_per_ep": 262144,
+      "e150_pcc": 0.9961795806884766,
+      "e150_max_abs_err": 0.10838466882705688,
+      "e75_pcc": 0.9961795806884766,
+      "dual_pcc": 0.9961795806884766
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "stage": "C_baselines_dev",
+  "seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005
+  ],
+  "results": {
+    "CC-01": {
+      "B01_Random": {
+        "main_mae_mean": 1.4540755665228664,
+        "offdiag_leak_mean": 0.8793367311877539
+      },
+      "B02_Uniform": {
+        "main_mae_mean": 2.014098272545757,
+        "offdiag_leak_mean": 0.02479660917227787
+      },
+      "B05_ConvElig_Scalar3F": {
+        "main_mae_mean": 0.5814596049283803,
+        "offdiag_leak_mean": 1.4185403950716196
+      },
+      "B08_FixedRes": {
+        "main_mae_mean": 0.13075728186508917,
+        "offdiag_leak_mean": 0.025305727524350653
+      },
+      "B12_EventLog_Pooled": {
+        "main_mae_mean": 0.017161291711985528,
+        "offdiag_leak_mean": 0.01175563298943329
+      },
+      "B13_ObsCGM_Marginal": {
+        "main_mae_mean": 0.06945524131432441,
+        "offdiag_leak_mean": 1.1978331803085591
+      },
+      "B14_IntCGM": {
+        "main_mae_mean": 0.0265181560721671,
+        "offdiag_leak_mean": 0.019450900607929346
+      },
+      "B10_NeuralMLP_BP": {
+        "main_mae_mean": 0.014050674438476563,
+        "offdiag_leak_mean": 0.01210288850707002
+      }
+    },
+    "CC-02_d32_20s": {
+      "B02_Uniform": {
+        "t0_mae_mean": 2.000399424729788,
+        "dist_leak_mean": 0.03041144310113434
+      },
+      "B03_Recency": {
+        "t0_mae_mean": 2.000000001167288,
+        "dist_leak_mean": 0.7897541038820305
+      },
+      "B04_TDLambda_085": {
+        "t0_mae_mean": 1.99998375418742,
+        "dist_leak_mean": 0.18415983329269614
+      },
+      "B05_ConvElig_SingleTau": {
+        "t0_mae_mean": 1.998897674760271,
+        "dist_leak_mean": 0.1615297235452557
+      },
+      "B08_FixedRes": {
+        "t0_mae_mean": 1.9999999998807527,
+        "dist_leak_mean": 0.30321427598013806
+      },
+      "B09_LinRes_MultiTau": {
+        "t0_mae_mean": 1.9060563361736844,
+        "dist_leak_mean": 0.24848617448971608
+      },
+      "B11_AssocMem_Ungated": {
+        "t0_mae_mean": 1.999973763135276,
+        "dist_leak_mean": 0.18074604289064747
+      },
+      "B10_GRU_BPTT": {
+        "t0_mae_mean": 1.894288111867176,
+        "dist_leak_mean": 0.17884334959917597
+      },
+      "B06_RUDDER": {
+        "t0_mae_mean": 1.876099542511834,
+        "dist_leak_mean": 0.6129804977112345
+      },
+      "B12_EventLog_FullHistory": {
+        "t0_mae_mean": 0.17782101146689022,
+        "dist_leak_mean": 0.0753410718185438
+      }
+    },
+    "CC-03_Confounded": {
+      "B13_ObsCGM": {
+        "credit_mean": 1.1363443424603106,
+        "mae_mean": 2.13634434246031,
+        "sign_acc": 0.0
+      },
+      "B06_RUDDER_Pooled": {
+        "credit_mean": 0.7365874345501141,
+        "mae_mean": 1.736587434550114,
+        "sign_acc": 0.0
+      },
+      "B12_EventLog_Pooled": {
+        "credit_mean": 0.7365879106418369,
+        "mae_mean": 1.736587910641837,
+        "sign_acc": 0.0
+      },
+      "B14_IntCGM": {
+        "credit_mean": -0.9435441527112239,
+        "mae_mean": 0.3094416872147283,
+        "sign_acc": 1.0
+      }
+    },
+    "CC-04": {
+      "AND::B02_AdditiveLinear": {
+        "iab_mae": 1.0,
+        "cf_mse": 0.06283074130438734
+      },
+      "AND::B07_COCOA_SingleAction": {
+        "iab_mae": 1.0,
+        "cf_mse": 0.06391824925811831
+      },
+      "AND::B08_FixedRes": {
+        "iab_mae": 0.01091406089294189,
+        "cf_mse": 8.950288170613674e-05
+      },
+      "AND::B14_IntCGM_Factorial": {
+        "iab_mae": 0.010885504142695356,
+        "cf_mse": 8.941879928625997e-05
+      },
+      "OR::B02_AdditiveLinear": {
+        "iab_mae": 1.0,
+        "cf_mse": 0.0629756948659738
+      },
+      "OR::B07_COCOA_SingleAction": {
+        "iab_mae": 1.0,
+        "cf_mse": 0.06317830549055463
+      },
+      "OR::B08_FixedRes": {
+        "iab_mae": 0.010855113153572904,
+        "cf_mse": 8.930281495193621e-05
+      },
+      "OR::B14_IntCGM_Factorial": {
+        "iab_mae": 0.01088307464960805,
+        "cf_mse": 8.941126754605923e-05
+      },
+      "XOR::B02_AdditiveLinear": {
+        "iab_mae": 2.0,
+        "cf_mse": 0.25152601159400234
+      },
+      "XOR::B07_COCOA_SingleAction": {
+        "iab_mae": 2.0,
+        "cf_mse": 0.2516315375370298
+      },
+      "XOR::B08_FixedRes": {
+        "iab_mae": 0.010860624038837053,
+        "cf_mse": 8.9215220672814e-05
+      },
+      "XOR::B14_IntCGM_Factorial": {
+        "iab_mae": 0.010882271848093783,
+        "cf_mse": 8.940871099966776e-05
+      },
+      "INHIBITION::B02_AdditiveLinear": {
+        "iab_mae": 1.0,
+        "cf_mse": 0.06297558375183465
+      },
+      "INHIBITION::B07_COCOA_SingleAction": {
+        "iab_mae": 1.0,
+        "cf_mse": 0.06315497882998611
+      },
+      "INHIBITION::B08_FixedRes": {
+        "iab_mae": 0.010853042561531124,
+        "cf_mse": 8.931288031943012e-05
+      },
+      "INHIBITION::B14_IntCGM_Factorial": {
+        "iab_mae": 0.010883511183776595,
+        "cf_mse": 8.941195713935259e-05
+      }
+    },
+    "CC-06_Spurious": {
+      "B06_RUDDER": {
+        "credit_a_mae": 1.9301039147199783,
+        "spurious_credit_abs": 1.0149314790599056,
+        "ood_mse": 4.601419216050965
+      },
+      "B10_NeuralMLP_Pooled": {
+        "credit_a_mae": 0.19754066467285156,
+        "spurious_credit_abs": 0.08740228600800037,
+        "ood_mse": 0.2501715876028454
+      },
+      "B14_IntCGM": {
+        "credit_a_mae": 0.044672559176694195,
+        "spurious_credit_abs": 0.0,
+        "ood_mse": 0.26228915897030713
+      }
+    }
+  }
+}

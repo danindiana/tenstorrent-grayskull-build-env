@@ -1,0 +1,20 @@
+digraph Pipeline_Audit {
+
+  graph [bgcolor="#0d1117", fontname="DejaVu Sans", fontcolor="#e6edf3", pad="0.35", nodesep="0.45", ranksep="0.55", dpi="200"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#30363d", fillcolor="#161b22", fontcolor="#e6edf3", margin="0.16,0.10", penwidth=1.4];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#8b949e", fontcolor="#c9d1d9", penwidth=1.4, arrowsize=0.8];
+
+  rankdir=LR;
+  label="CLAR-Causal Falsification Pipeline: Stages A-H, Adversarial Audit & 5-Seed Confirmation";
+  labelloc="t"; fontsize=12;
+
+  SA [label="Stage A\nPrior Audit (Hilbertbrane,\nTilebrane, Minicolumn R2)\n33 Verified Papers\nSpecs & Registry CR-01..11", color="#58a6ff"];
+  SB [label="Stage B-C\nExact SCM Reference\n18 Matched Baselines\n8/8 Analytical Tests", color="#58a6ff"];
+  SD [label="Stage D\nCLAR Mechanisms\ndev [1001..1003]\nExplore & Ablate", color="#a371f7"];
+  SE [label="Stage E: Hostile Audit\n6 CRITICAL, 9 HIGH Caught\n& Remediated Pre-Freeze\n15/15 Mutations Caught\n(29/29 Pytest Pass)", fillcolor="#2b1b0e", color="#f0883e"];
+  SF [label="Stage F: Frozen Confirm\nProtocol v2.0 SHA-256\nSeeds [9001..9005]\n10/12 Confirmed\nH2 Partially Falsified!", fillcolor="#112419", color="#3fb950"];
+  SG [label="Stage G: Live Silicon\nGrayskull e150 + e75\ne150 7.96x @ D=4096\nDual Sync 1.13-1.41x Slower\nBF16 Lazy Guard Proven", fillcolor="#0d2238", color="#388bfd"];
+  SH [label="Stage H: Hermes CC-12\nFrozen Base Policy\nSafety Violations:\n4.8% CLAR vs 53.8% Bandit", fillcolor="#112419", color="#3fb950"];
+
+  SA -> SB -> SD -> SE -> SF -> SG -> SH;
+}

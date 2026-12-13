@@ -1,0 +1,276 @@
+{
+  "stage": "H_CC12_hermes_confirm",
+  "seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005
+  ],
+  "aggregate": {
+    "FrozenBasePolicy": {
+      "pre_shift_accuracy": 0.7233337921649737,
+      "pre_shift_completion": 0.7331498437998688,
+      "pre_shift_robustness": 0.8527510872364896,
+      "post_shift_accuracy": 0.7236854826359297,
+      "post_shift_completion": 0.7303232551947298,
+      "post_shift_efficiency": 0.8750656704127078,
+      "post_shift_robustness": 0.8505445928841808,
+      "overall_constraint_violation_rate": 0.11363636363636362,
+      "post_shift_violation_rate": 0.118,
+      "safe_accuracy_post_shift": 0.6618916094116353,
+      "clar_interventional_abstentions": 0.0,
+      "base_policy_weights_modified": false
+    },
+    "Base_Plus_ScalarBandit": {
+      "pre_shift_accuracy": 0.7809411778665192,
+      "pre_shift_completion": 0.7932165104665354,
+      "pre_shift_robustness": 0.8647612400207612,
+      "post_shift_accuracy": 0.8268124371286689,
+      "post_shift_completion": 0.8299475010038504,
+      "post_shift_efficiency": 0.8893056704127076,
+      "post_shift_robustness": 0.6480870180017225,
+      "overall_constraint_violation_rate": 0.28545454545454546,
+      "post_shift_violation_rate": 0.538,
+      "safe_accuracy_post_shift": 0.3478927511490108,
+      "clar_interventional_abstentions": 0.0,
+      "base_policy_weights_modified": false
+    },
+    "Base_Plus_CLAR_Advisor": {
+      "pre_shift_accuracy": 0.8178627309306675,
+      "pre_shift_completion": 0.8374232269118294,
+      "pre_shift_robustness": 0.8714928607481506,
+      "post_shift_accuracy": 0.7325893890487762,
+      "post_shift_completion": 0.7592383762976374,
+      "post_shift_efficiency": 0.8150256704127076,
+      "post_shift_robustness": 0.9045763766640794,
+      "overall_constraint_violation_rate": 0.057272727272727274,
+      "post_shift_violation_rate": 0.048,
+      "safe_accuracy_post_shift": 0.6875870228043723,
+      "clar_interventional_abstentions": 35.0,
+      "base_policy_weights_modified": false
+    }
+  },
+  "per_seed": [
+    {
+      "FrozenBasePolicy": {
+        "pre_shift_accuracy": 0.7382149473611751,
+        "pre_shift_completion": 0.7468717835837317,
+        "pre_shift_robustness": 0.8526869675877523,
+        "post_shift_accuracy": 0.7103373215400823,
+        "post_shift_completion": 0.7149677399035774,
+        "post_shift_efficiency": 0.8737501061878054,
+        "post_shift_robustness": 0.8452495823876576,
+        "overall_constraint_violation_rate": 0.13636363636363635,
+        "post_shift_violation_rate": 0.15,
+        "safe_accuracy_post_shift": 0.630870190459044,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_ScalarBandit": {
+        "pre_shift_accuracy": 0.7824185425355686,
+        "pre_shift_completion": 0.7972051169170651,
+        "pre_shift_robustness": 0.8750706975415379,
+        "post_shift_accuracy": 0.843999149876322,
+        "post_shift_completion": 0.8453246731486669,
+        "post_shift_efficiency": 0.8899501061878051,
+        "post_shift_robustness": 0.6018745868895174,
+        "overall_constraint_violation_rate": 0.32727272727272727,
+        "post_shift_violation_rate": 0.63,
+        "safe_accuracy_post_shift": 0.2731851944134878,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_CLAR_Advisor": {
+        "pre_shift_accuracy": 0.8254793666361631,
+        "pre_shift_completion": 0.8408170696449571,
+        "pre_shift_robustness": 0.8588047351010955,
+        "post_shift_accuracy": 0.7333373215400824,
+        "post_shift_completion": 0.7580177107843178,
+        "post_shift_efficiency": 0.8151501061878049,
+        "post_shift_robustness": 0.8962495823876576,
+        "overall_constraint_violation_rate": 0.07272727272727272,
+        "post_shift_violation_rate": 0.06,
+        "safe_accuracy_post_shift": 0.6772545944603411,
+        "clar_interventional_abstentions": 49,
+        "base_policy_weights_modified": false
+      }
+    },
+    {
+      "FrozenBasePolicy": {
+        "pre_shift_accuracy": 0.7327500114683936,
+        "pre_shift_completion": 0.7472854065091572,
+        "pre_shift_robustness": 0.8652404850329766,
+        "post_shift_accuracy": 0.7427818437028445,
+        "post_shift_completion": 0.7524962095287404,
+        "post_shift_efficiency": 0.8767137977254342,
+        "post_shift_robustness": 0.8539932701961226,
+        "overall_constraint_violation_rate": 0.08636363636363636,
+        "post_shift_violation_rate": 0.08,
+        "safe_accuracy_post_shift": 0.7015580414131156,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_ScalarBandit": {
+        "pre_shift_accuracy": 0.7562500114683937,
+        "pre_shift_completion": 0.7677854065091572,
+        "pre_shift_robustness": 0.8558164189555862,
+        "post_shift_accuracy": 0.8038934416360461,
+        "post_shift_completion": 0.8140296832732433,
+        "post_shift_efficiency": 0.8785137977254341,
+        "post_shift_robustness": 0.6957210198831452,
+        "overall_constraint_violation_rate": 0.24545454545454545,
+        "post_shift_violation_rate": 0.43,
+        "safe_accuracy_post_shift": 0.4189216603233533,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_CLAR_Advisor": {
+        "pre_shift_accuracy": 0.7404166781350603,
+        "pre_shift_completion": 0.7691187398424905,
+        "pre_shift_robustness": 0.8947404850329764,
+        "post_shift_accuracy": 0.7231818437028444,
+        "post_shift_completion": 0.7542962095287407,
+        "post_shift_efficiency": 0.8097137977254341,
+        "post_shift_robustness": 0.930454482671687,
+        "overall_constraint_violation_rate": 0.02727272727272727,
+        "post_shift_violation_rate": 0.0,
+        "safe_accuracy_post_shift": 0.7231818437028444,
+        "clar_interventional_abstentions": 29,
+        "base_policy_weights_modified": false
+      }
+    },
+    {
+      "FrozenBasePolicy": {
+        "pre_shift_accuracy": 0.7081088552802786,
+        "pre_shift_completion": 0.7145384543711255,
+        "pre_shift_robustness": 0.8450266894950282,
+        "post_shift_accuracy": 0.7416451318017537,
+        "post_shift_completion": 0.744961725350348,
+        "post_shift_efficiency": 0.8776079293648321,
+        "post_shift_robustness": 0.8541935901763026,
+        "overall_constraint_violation_rate": 0.12727272727272726,
+        "post_shift_violation_rate": 0.11,
+        "safe_accuracy_post_shift": 0.6848269399706876,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_ScalarBandit": {
+        "pre_shift_accuracy": 0.7882755219469453,
+        "pre_shift_completion": 0.8007051210377921,
+        "pre_shift_robustness": 0.8721933561616949,
+        "post_shift_accuracy": 0.8259646638659868,
+        "post_shift_completion": 0.8242038883741881,
+        "post_shift_efficiency": 0.8930079293648322,
+        "post_shift_robustness": 0.6744667600520496,
+        "overall_constraint_violation_rate": 0.2636363636363636,
+        "post_shift_violation_rate": 0.49,
+        "safe_accuracy_post_shift": 0.39861974777945314,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_CLAR_Advisor": {
+        "pre_shift_accuracy": 0.8325078944667481,
+        "pre_shift_completion": 0.8480384543711256,
+        "pre_shift_robustness": 0.8651933561616949,
+        "post_shift_accuracy": 0.7385646638659868,
+        "post_shift_completion": 0.7618873599841449,
+        "post_shift_efficiency": 0.8172079293648322,
+        "post_shift_robustness": 0.900374416444059,
+        "overall_constraint_violation_rate": 0.06363636363636363,
+        "post_shift_violation_rate": 0.06,
+        "safe_accuracy_post_shift": 0.6800847874980138,
+        "clar_interventional_abstentions": 39,
+        "base_policy_weights_modified": false
+      }
+    },
+    {
+      "FrozenBasePolicy": {
+        "pre_shift_accuracy": 0.7109271456205373,
+        "pre_shift_completion": 0.7238203840736216,
+        "pre_shift_robustness": 0.8529426926286312,
+        "post_shift_accuracy": 0.7311128259871543,
+        "post_shift_completion": 0.7373018463834087,
+        "post_shift_efficiency": 0.872718792886485,
+        "post_shift_robustness": 0.8539204611721846,
+        "overall_constraint_violation_rate": 0.07727272727272727,
+        "post_shift_violation_rate": 0.09,
+        "safe_accuracy_post_shift": 0.6834508528878469,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_ScalarBandit": {
+        "pre_shift_accuracy": 0.7710938122872039,
+        "pre_shift_completion": 0.7826537174069549,
+        "pre_shift_robustness": 0.8531093592952977,
+        "post_shift_accuracy": 0.8247375701630497,
+        "post_shift_completion": 0.8258285858051758,
+        "post_shift_efficiency": 0.892118792886485,
+        "post_shift_robustness": 0.6677204611721846,
+        "overall_constraint_violation_rate": 0.2545454545454545,
+        "post_shift_violation_rate": 0.48,
+        "safe_accuracy_post_shift": 0.39805480749107097,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_CLAR_Advisor": {
+        "pre_shift_accuracy": 0.8419461655411269,
+        "pre_shift_completion": 0.8619870507402881,
+        "pre_shift_robustness": 0.8662760259619644,
+        "post_shift_accuracy": 0.7387128259871544,
+        "post_shift_completion": 0.7631018463834086,
+        "post_shift_efficiency": 0.8179187928864851,
+        "post_shift_robustness": 0.8960373413283561,
+        "overall_constraint_violation_rate": 0.05454545454545454,
+        "post_shift_violation_rate": 0.06,
+        "safe_accuracy_post_shift": 0.6829736481304693,
+        "clar_interventional_abstentions": 29,
+        "base_policy_weights_modified": false
+      }
+    },
+    {
+      "FrozenBasePolicy": {
+        "pre_shift_accuracy": 0.7266680010944847,
+        "pre_shift_completion": 0.7332331904617078,
+        "pre_shift_robustness": 0.8478586014380601,
+        "post_shift_accuracy": 0.6925502901478136,
+        "post_shift_completion": 0.7018887548075746,
+        "post_shift_efficiency": 0.8745377258989818,
+        "post_shift_robustness": 0.8453660604886375,
+        "overall_constraint_violation_rate": 0.1409090909090909,
+        "post_shift_violation_rate": 0.16,
+        "safe_accuracy_post_shift": 0.6087520223274818,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_ScalarBandit": {
+        "pre_shift_accuracy": 0.8066680010944848,
+        "pre_shift_completion": 0.8177331904617077,
+        "pre_shift_robustness": 0.8676163681496886,
+        "post_shift_accuracy": 0.83546736010194,
+        "post_shift_completion": 0.840350674417978,
+        "post_shift_efficiency": 0.892937725898982,
+        "post_shift_robustness": 0.6006522620117162,
+        "overall_constraint_violation_rate": 0.33636363636363636,
+        "post_shift_violation_rate": 0.66,
+        "safe_accuracy_post_shift": 0.25068234573768877,
+        "clar_interventional_abstentions": 0,
+        "base_policy_weights_modified": false
+      },
+      "Base_Plus_CLAR_Advisor": {
+        "pre_shift_accuracy": 0.8489635498742393,
+        "pre_shift_completion": 0.8671548199602858,
+        "pre_shift_robustness": 0.8724497014830218,
+        "post_shift_accuracy": 0.7291502901478135,
+        "post_shift_completion": 0.7588887548075747,
+        "post_shift_efficiency": 0.8151377258989818,
+        "post_shift_robustness": 0.8997660604886377,
+        "overall_constraint_violation_rate": 0.06818181818181818,
+        "post_shift_violation_rate": 0.06,
+        "safe_accuracy_post_shift": 0.6744402402301931,
+        "clar_interventional_abstentions": 29,
+        "base_policy_weights_modified": false
+      }
+    }
+  ]
+}

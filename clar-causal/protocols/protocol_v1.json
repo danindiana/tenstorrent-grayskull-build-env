@@ -1,0 +1,43 @@
+{
+  "protocol_id": "CLAR-CAUSAL-PROTO-v1.0",
+  "version": "1.0.0",
+  "created_utc": "2026-12-13T01:25:00Z",
+  "status": "stage_a_frozen_seed_manifest",
+  "seed_families": {
+    "dev": [1001, 1002, 1003],
+    "val": [2001, 2002, 2003],
+    "confirm_reserved": [9001, 9002, 9003, 9004, 9005],
+    "hardware": [8001, 8002, 8003]
+  },
+  "rules": {
+    "zero_seed_overlap": true,
+    "confirm_locked_until_stage_f": true,
+    "preserve_failed_runs": true,
+    "no_composite_score": true,
+    "strict_online_boundary": true
+  },
+  "environments": [
+    "CC-01", "CC-02", "CC-03", "CC-04", "CC-05", "CC-06",
+    "CC-07", "CC-08", "CC-09", "CC-10", "CC-11", "CC-12"
+  ],
+  "confirmation_thresholds": {
+    "H1_cc01_main_mae_max": 0.15,
+    "H1_cc01_offdiag_max": 0.10,
+    "H2_cc02_delay64_mae_max": 0.15,
+    "H2_cc02_idle_mem_drift_max": 1e-7,
+    "H3_cc03_obs_equiv_abstention_min": 1.0,
+    "H3_cc03_obs_equiv_epi_std_min": 0.30,
+    "H3_cc03_post_int_mae_max": 0.15,
+    "H3_cc03_ceig_conseq_frac_min": 0.80,
+    "H4_cc04_interaction_mae_max": 0.12,
+    "H5_cc05_identifiable_mae_max": 0.15,
+    "H6_cc06_spurious_credit_max": 0.10,
+    "H6_cc06_ood_reversal_mse_max": 0.15,
+    "H7_cc07_frozen_interference_max": 0.05,
+    "H8_cc08_geometry_reduction_min": 0.40,
+    "H9_cc09_het_gap_max": 0.10,
+    "H9_cc09_leakage_r2_max": 0.05,
+    "H10_cc10_local_behav_mae_max": 0.20,
+    "H11_cc11_hw_pcc_min": 0.99
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_id": "CLAR-CAUSAL-PROTO-v2.0-FROZEN",
+  "version": "2.0.0",
+  "supersedes": "CLAR-CAUSAL-PROTO-v1.0 (preserved unchanged in protocol_v1.json)",
+  "created_utc": "2026-12-13T01:44:00Z",
+  "status": "stage_f_confirmation_frozen",
+  "revisions_from_v1_logged": [
+    "H6 OOD MSE threshold clarified to excess_ood_mse < 0.10 above Bayes-optimal noise floor 0.260 (raw ood_mse < 0.360) after Stage C/E audit detected Var(U_Y)+Var(U_R)=0.260 floor.",
+    "CC-04 continuous threshold oracle feature (a+b>0.5) replaced with generic threshold-agnostic 2D RBF grid.",
+    "CC-05 hidden mediator_confounding_possible flag removed from learner_data; replaced by explicit protocol assumption assume_unconfounded_mediator.",
+    "CC-07 context X orthogonally rotated by random Haar Q and full rotated X given to every module (no column slicing).",
+    "CC-08 parameters matched across G1..G8 (~290-370 params) with true reservoir-space interchange through shared readout V(h_int)."
+  ],
+  "seed_families": {
+    "dev": [1001, 1002, 1003],
+    "val": [2001, 2002, 2003],
+    "confirm_reserved": [9001, 9002, 9003, 9004, 9005],
+    "hardware": [8001, 8002, 8003]
+  },
+  "confirmation_thresholds": {
+    "H1_cc01_main_mae_max": 0.15,
+    "H1_cc01_offdiag_max": 0.10,
+    "H2_cc02_delay64_mae_max": 0.15,
+    "H2_cc02_idle_mem_drift_max": 1e-7,
+    "H3_cc03_obs_equiv_abstention_min": 1.0,
+    "H3_cc03_obs_equiv_epi_std_min": 0.30,
+    "H3_cc03_post_int_mae_max": 0.20,
+    "H3_cc03_ceig_conseq_frac_min": 0.80,
+    "H4_cc04_interaction_mae_max": 0.12,
+    "H5_cc05_identifiable_mae_max": 0.15,
+    "H6_cc06_spurious_credit_max": 0.10,
+    "H6_cc06_excess_ood_mse_max": 0.10,
+    "H7_cc07_frozen_interference_max": 0.05,
+    "H8_cc08_geometry_reduction_min": 0.40,
+    "H9_cc09_het_gap_max": 0.10,
+    "H9_cc09_leakage_r2_max": 0.05,
+    "H10_cc10_local_behav_mae_max": 0.20,
+    "H11_cc11_hw_pcc_min": 0.99
+  }
+}

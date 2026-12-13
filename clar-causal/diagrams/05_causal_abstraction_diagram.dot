@@ -1,0 +1,37 @@
+digraph Causal_Abstraction {
+
+  graph [bgcolor="#0d1117", fontname="DejaVu Sans", fontcolor="#e6edf3", pad="0.35", nodesep="0.45", ranksep="0.55", dpi="200"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#30363d", fillcolor="#161b22", fontcolor="#e6edf3", margin="0.16,0.10", penwidth=1.4];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#8b949e", fontcolor="#c9d1d9", penwidth=1.4, arrowsize=0.8];
+
+  rankdir=TB;
+  label="CC-08: Commuting Causal Abstraction Diagram & Matched-Parameter Results (5 Confirm Seeds)";
+  labelloc="t"; fontsize=12;
+
+  subgraph cluster_comm {
+    label="Approximate Commuting Diagram:  T o F^(I_i)  ~=  G^(do(Z_i=z)) o T";
+    style="rounded,dashed"; color="#58a6ff"; fontcolor="#58a6ff";
+    H_BASE [label="Concrete Entangled Reservoir\nh_base = tanh(Q [Z1, Z2, nuis])", fillcolor="#0d2238", color="#58a6ff"];
+    H_INT  [label="Concrete Subspace Interchange\nh_int = h_base + T_i^+(T_i(h_src) - T_i(h_base))", fillcolor="#181326", color="#a371f7"];
+    Z_BASE [label="Abstract SCM State\n(Z1_base, Z2_base)", fillcolor="#112419", color="#3fb950"];
+    Z_INT  [label="Abstract Atomic Intervention\ndo(Z_i = Z_i_src) -> R*(do(Z_i))", fillcolor="#112419", color="#3fb950"];
+    {rank=same; H_BASE; H_INT;}
+    {rank=same; Z_BASE; Z_INT;}
+    H_BASE -> H_INT [label="Concrete Swap I_i(h_src)", color="#a371f7"];
+    H_BASE -> Z_BASE [label="Abstraction Map T(h)", color="#e3b341"];
+    H_INT  -> Z_INT  [label="Shared Readout V(h_int)\nvs R*(do(Z_i))", color="#e3b341"];
+    Z_BASE -> Z_INT  [label="Abstract Intervention do(Z_i)", color="#3fb950"];
+  }
+
+  subgraph cluster_res {
+    label="5-Seed Confirmation Outcomes (Parameter-Matched ~256-370 Params)";
+    style="rounded"; color="#30363d"; fontcolor="#c9d1d9";
+    RES_BAD [label="Anti-Failure Proof (306 Params)\nG8 Unconstrained MLP: Obs MSE = 0.0074\nBUT delta_abs = 1.789 · delta_leak = 1.113 (FAIL!)", fillcolor="#2c1215", color="#f85149"];
+    RES_FIX [label="G1 Fixed Identity (306 Params)\nObs MSE = 0.0074\ndelta_abs = 1.629 · delta_leak = 0.375 (FAIL!)", fillcolor="#2c1d12", color="#f0883e"];
+    RES_GOOD [label="Deployable Causal Geometries (256-370 Params)\nG4 SparseProj: delta_abs = 0.131 (-92%)\nG6 Factorized: delta_abs = 0.143 · delta_leak = 0.0068 (-99%)\nG2 StaticOrth: delta_abs = 0.134 · delta_leak = 0.0346\n(Approaches Privileged G7 IIT: delta_abs = 0.123)", fillcolor="#112419", color="#3fb950"];
+    {rank=same; RES_BAD; RES_FIX; RES_GOOD;}
+  }
+
+  Z_BASE -> RES_BAD [style=invis];
+  Z_INT -> RES_GOOD [style=invis];
+}

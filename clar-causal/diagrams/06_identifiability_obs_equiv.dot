@@ -1,0 +1,37 @@
+digraph Obs_Equiv {
+
+  graph [bgcolor="#0d1117", fontname="DejaVu Sans", fontcolor="#e6edf3", pad="0.35", nodesep="0.45", ranksep="0.55", dpi="200"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#30363d", fillcolor="#161b22", fontcolor="#e6edf3", margin="0.16,0.10", penwidth=1.4];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#8b949e", fontcolor="#c9d1d9", penwidth=1.4, arrowsize=0.8];
+
+  rankdir=TB;
+  label="CC-03 & Identifiability: Exact Observationally Equivalent Pair (KL = 0) & Consequential EIG";
+  labelloc="t"; fontsize=12;
+
+  subgraph cluster_m1 {
+    label="Model M1: Unconfounded Positive";
+    style="rounded"; color="#3fb950"; fontcolor="#3fb950";
+    U1 [label="U ~ Bern(0.5)"];
+    A1 [label="A ~ Bern(0.5)"];
+    R1 [label="R | A\nC^(M1)(1,0) = +0.70", fillcolor="#112419", color="#3fb950"];
+    A1 -> R1 [color="#3fb950", label="+0.70"];
+  }
+
+  subgraph cluster_m2 {
+    label="Model M2: Confounded Negative";
+    style="rounded"; color="#f85149"; fontcolor="#f85149";
+    U2 [label="Unobserved U ~ Bern(0.5)", fillcolor="#2c1215", color="#f85149"];
+    A2 [label="A = U (Confounded)"];
+    R2 [label="R | A, U\nC^(M2)(1,0) = -0.15", fillcolor="#2c1215", color="#f85149"];
+    U2 -> A2 [color="#f85149", style=dashed];
+    U2 -> R2 [color="#f85149", style=dashed];
+    A2 -> R2 [color="#f85149", label="-0.15"];
+  }
+
+  OBS_EQ [label="IDENTICAL Observational Joint P(A, R) to 1e-15\nP(1,1)=0.425 · P(1,0)=0.075 · P(0,1)=0.075 · P(0,0)=0.425\nSharp Manski Bounds: [-0.15, +0.85] (Spans Zero!)\nCLAR Obs-Only: P(M1)=0.50 · epi_std=0.425 · ABSTAIN = 100%", fillcolor="#1c1910", color="#d29922"];
+  CEIG [label="Consequential Active Curiosity (C-EIG)\n100% Interventions Allocated to do(A) vs 0% Noisy-TV\n40 Interventions -> P(M2 | D_int) = 0.99999999 · Abstain = 0%", fillcolor="#112419", color="#3fb950"];
+
+  R1 -> OBS_EQ [color="#d29922"];
+  R2 -> OBS_EQ [color="#d29922"];
+  OBS_EQ -> CEIG [color="#3fb950", label="Randomized do(A) Cuts U -> A"];
+}

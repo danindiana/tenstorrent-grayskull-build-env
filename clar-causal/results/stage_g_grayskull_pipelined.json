@@ -1,0 +1,32 @@
+{
+  "stage": "G_pipelined_dual_card",
+  "results": [
+    {
+      "D": 1024,
+      "B": 64,
+      "T": 16,
+      "N_cf": 16,
+      "single_e150_ms_per_ep": 1.9072923000067021,
+      "pipelined_dual_ms_per_ep": 1.9762343999900622,
+      "dual_pipelined_speedup": 0.9651144115375652
+    },
+    {
+      "D": 2048,
+      "B": 64,
+      "T": 16,
+      "N_cf": 16,
+      "single_e150_ms_per_ep": 5.546312700016642,
+      "pipelined_dual_ms_per_ep": 4.828837700006261,
+      "dual_pipelined_speedup": 1.14858130353179
+    },
+    {
+      "D": 2048,
+      "B": 256,
+      "T": 16,
+      "N_cf": 16,
+      "single_e150_ms_per_ep": 9.658821700008957,
+      "pipelined_dual_ms_per_ep": 9.034032299996397,
+      "dual_pipelined_speedup": 1.0691595269161047
+    }
+  ]
+}

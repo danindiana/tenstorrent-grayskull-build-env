@@ -1,0 +1,57 @@
+digraph CLAR_Arch {
+
+  graph [bgcolor="#0d1117", fontname="DejaVu Sans", fontcolor="#e6edf3", pad="0.35", nodesep="0.45", ranksep="0.55", dpi="200"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#30363d", fillcolor="#161b22", fontcolor="#e6edf3", margin="0.16,0.10", penwidth=1.4];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#8b949e", fontcolor="#c9d1d9", penwidth=1.4, arrowsize=0.8];
+
+  rankdir=LR;
+  label="CLAR-Causal: Operator Decomposition, Callosum Boundary & Hardware Mapping";
+  labelloc="t"; fontsize=13;
+
+  subgraph cluster_env {
+    label="Environment / Hermes Harness (Host CPU)";
+    style="rounded,dashed"; color="#388bfd"; fontcolor="#58a6ff";
+    OBS [label="Observations x_t\nAction a_t · Physical dt_env\n(5 Distinct Clocks CR-01)", fillcolor="#0d2238", color="#388bfd"];
+    VER [label="Deterministic Verifier\nVerified Vector Outcome R_t in R^K\n(Retrospective Only!)", fillcolor="#2b1b0e", color="#d29922"];
+  }
+
+  subgraph cluster_s1 {
+    label="Substrate S1 — Persistent Reservoir & Memory (e150 Optimal)";
+    style="rounded,filled"; fillcolor="#111923"; color="#2ea043"; fontcolor="#3fb950";
+    F [label="F: Diagonal Multiscale Reservoir\nh_(t+1) = alpha(dt) h_t + gamma tanh(...)\n(CR-02 · Lazy BF16 Guard)", color="#3fb950"];
+    E [label="E: Multiscale Eligibility Bank\ne_(t+1,l) = alpha_l(dt) e_(t,l) + phi_l\n(CR-03 · Mechanism-Isolated)", color="#3fb950"];
+    P [label="P: Occupancy-Masked Soft Memory\nM_(t+1) = (1-g_t) M_t + g_t M_hat_t\n(CR-04 · 0.0 Idle Drift)", color="#3fb950"];
+  }
+
+  subgraph cluster_callosum {
+    label="THE CALLOSUM (Typed Contract v1.0.0 · CR-10)";
+    style="rounded,filled"; fillcolor="#1c1910"; color="#d29922"; fontcolor="#e3b341";
+    CAL_ON [label="Online Channel\nELIGIBILITY_STATE\nASSOCIATIVE_RESULT\n[BLOCKS R_>t, hidden U, oracle DAG]", color="#d29922"];
+    CAL_RET [label="Retrospective Channel\nVERIFIED_OUTCOME\nSTRUCTURED_CREDIT\nLEARNING_SIGNAL (Zero BPTT)", color="#f0883e"];
+  }
+
+  subgraph cluster_s2 {
+    label="Substrate S2 — Causal Credit & Valuation (Logical Split on e150 > Dual e75)";
+    style="rounded,filled"; fillcolor="#181326"; color="#a371f7"; fontcolor="#bc8cff";
+    V [label="V: Vector Outcome Predictor\nR_hat_t(do(a)) in R^K\n(CR-06 · Zero Scalar Collapse)", color="#a371f7"];
+    POST [label="Structural Posterior P(G, theta | D)\nMutilated do-Likelihood\nAbstains on Non-Identifiable (CR-07)", color="#a371f7"];
+    C [label="C: Non-Additive Credit Tensor\n(C^(1), C^(2)=I_AB, C^med, Sigma^epi, Sigma^alea)\n(CR-08)", color="#a371f7"];
+    PI [label="pi: Executive Decision Boundary\nConstrained Pareto / Chebyshev / C-EIG\n(CR-09 · Scalarization ONLY Here)", fillcolor="#1b2618", color="#3fb950"];
+  }
+
+  OBS -> F [label="EVENT_OBS"];
+  OBS -> E;
+  F -> P [label="g_t"];
+  E -> CAL_ON [color="#3fb950"];
+  P -> CAL_ON [color="#3fb950"];
+  CAL_ON -> V [color="#e3b341", label="Leakage R^2=0.0003"];
+  CAL_ON -> PI [color="#e3b341"];
+  V -> PI [label="R_hat, Sigma_epi"];
+  VER -> CAL_RET [color="#f0883e"];
+  CAL_RET -> POST [color="#f0883e"];
+  POST -> C [color="#a371f7"];
+  V -> C [style=dashed];
+  C -> CAL_RET [color="#f0883e", label="L_(t,m,k)"];
+  CAL_RET -> E [color="#f0883e", style=dashed, label="Local 3-Factor\n(No BPTT)"];
+  PI -> OBS [color="#58a6ff", label="do(a_(t+1))"];
+}

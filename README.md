@@ -31,6 +31,7 @@
 [SFPI Recovery](#deep-dive-solving-the-sfpi-v600-404--python-310-linking-issues) •
 [Stress Suite](#dual-card-stress-test--characterization-suite) •
 [Hilbertbrane Research](hilbertbrane_research/README.md) •
+[CLAR-Causal Research](clar-causal/README.md) •
 [Key Discoveries](#six-core-empirical-findings) •
 [Troubleshooting](#troubleshooting-safety--rollback) •
 [Repo Map](#repository-map) •
@@ -349,16 +350,26 @@ tenstorrent-grayskull-build-env/
     ├── 15_test_harness_units.py              # 63-test hardware-free pytest suite (63/63 pass)
     ├── data/                                 # Raw JSON & CSV telemetry/benchmark datasets
     └── plots/                                # 14 rendered 180-DPI PNG plots (01–14)
-└── hilbertbrane_research/                    # Independent neuromorphic morphogenesis research
-    ├── README.md                             # Research index & highlights
-    ├── FINAL-REPORT.md                       # Conclusions, 7-dimension analysis & roadmap
-    ├── RESULTS.md                            # Complete Stage A, D & E positive/negative findings
-    ├── HARDWARE-FINDINGS.md                  # Physical dual-Grayskull Tilebrane-CMS results
-    ├── HYPOTHESES.md / LITERATURE.md         # 12 ranked hypotheses & 15 verified citations
-    ├── FORMAL-MODELS.md / EXPERIMENTS.md     # Symbolic models & frozen protocols
-    ├── RESEARCH-LOG.md / MANIFEST.json       # Chronological log & SHA-256 manifest
-    ├── src/ · tests/ · results/ · plots/     # Executable code, tests, raw data & 180-DPI plots
-    └── granularity_study/                    # Companion mechanism & granularity sweep (Suites 1–4)
+├── hilbertbrane_research/                    # Independent neuromorphic morphogenesis research
+│   ├── README.md                             # Research index & highlights
+│   ├── FINAL-REPORT.md                       # Conclusions, 7-dimension analysis & roadmap
+│   ├── RESULTS.md                            # Complete Stage A, D & E positive/negative findings
+│   ├── HARDWARE-FINDINGS.md                  # Physical dual-Grayskull Tilebrane-CMS results
+│   ├── HYPOTHESES.md / LITERATURE.md         # 12 ranked hypotheses & 15 verified citations
+│   ├── FORMAL-MODELS.md / EXPERIMENTS.md     # Symbolic models & frozen protocols
+│   ├── RESEARCH-LOG.md / MANIFEST.json       # Chronological log & SHA-256 manifest
+│   ├── src/ · tests/ · results/ · plots/     # Executable code, tests, raw data & 180-DPI plots
+│   └── granularity_study/                    # Companion mechanism & granularity sweep (Suites 1–4)
+└── clar-causal/                              # Structured Causal Credit Learning & Assignment Reservoir
+    ├── assets/logo.png                       # Custom CLAR-Causal dark header banner
+    ├── README.md                             # Verbose overview, embedded diagrams & reproducibility guide
+    ├── FINAL-REPORT.md / RESULTS.md          # PI synthesis & 5-seed confirmation tables (H1–H12)
+    ├── HARDWARE.md / AUDIT.md                # Live Grayskull e150+e75 benchmarks & hostile fidelity audit
+    ├── SPEC.md · FORMAL-SEMANTICS.md · ...   # Construct registry, SCMs, identifiability & 33 verified papers
+    ├── reference/ · environments/ · clar/    # Exact SCM reference, 18 baselines & CLAR implementation
+    ├── tests/ · mutation-tests/              # 29/29 passing tests (15/15 deliberate mutations caught)
+    ├── protocols/ · results/ · diagrams/     # SHA-256 protocols, raw JSON logs & 7 rendered diagrams/plots
+    └── checkpoints/                          # Reserved checkpoint directory
 ```
 
 *(Local machine artifacts — `repos/`, `tools-venv/`, `downloads/`, `logs/` — are excluded via [`.gitignore`](.gitignore). All tracked files are privacy-sanitized: zero local hostnames, usernames, board serial numbers, or credentials.)*
