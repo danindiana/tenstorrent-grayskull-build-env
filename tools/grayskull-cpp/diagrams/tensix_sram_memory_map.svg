@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111a2e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="560" rx="14" fill="url(#bg2)"/>
+  <rect x="16" y="16" width="1088" height="528" rx="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="40" y="54" fill="#f8fafc" font-size="22" font-weight="700">Grayskull Tensix L1 SRAM Allocation &amp; Memory Hierarchy Audit</text>
+  <text x="40" y="76" fill="#94a3b8" font-size="13">Per-core 1,024 KiB SRAM budget (e150: 108 MiB total · e75: 88 MiB total) vs 2.82–4.45 GiB model weights in 8-bank LPDDR4</text>
+
+  <!-- Left Panel: Per-Core 1 MiB L1 SRAM Stack -->
+  <rect x="38" y="100" width="510" height="424" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="56" y="128" fill="#38bdf8" font-size="15" font-weight="700">Per-Core Tensix L1 SRAM Map (1,024 KiB / Core)</text>
+  <text x="56" y="146" fill="#94a3b8" font-size="11.5">Peak decode allocation on DRAM-worker + 8×2 SwiGLU cores (Qwen3-4B / DeepSeek-7B)</text>
+
+  <!-- Stacked bar (1024 KiB = 340px height, ~0.332 px/KiB) -->
+  <!-- Top: Firmware/Kernel/Stack ~174 KiB = 58px -->
+  <rect x="64" y="166" width="190" height="58" rx="4" fill="#334155" stroke="#64748b" stroke-width="1"/>
+  <text x="76" y="191" fill="#e2e8f0" font-size="11.5" font-weight="700">FW + RISC-V Kernels</text>
+  <text x="76" y="208" fill="#94a3b8" font-size="10.5">~174 KiB (reserved)</text>
+
+  <!-- Free Headroom ~160-273 KiB = 64px -->
+  <rect x="64" y="226" width="190" height="62" rx="4" fill="#0f291e" stroke="#10b981" stroke-dasharray="5,3" stroke-width="1.2"/>
+  <text x="76" y="252" fill="#34d399" font-size="11.5" font-weight="700">Safe L1 Headroom</text>
+  <text x="76" y="269" fill="#6ee7b7" font-size="10.5">~160–273 KiB free</text>
+
+  <!-- Triple-buffered DRAM Matmul CBs ~350-500 KiB = 132px -->
+  <rect x="64" y="290" width="190" height="128" rx="4" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="76" y="320" fill="#fef3c7" font-size="12" font-weight="700">Triple-Buffered L1 CBs</text>
+  <text x="76" y="338" fill="#fde68a" font-size="10.5">in0 (2×) + in1 (3×) + out/interm</text>
+  <text x="76" y="355" fill="#fbbf24" font-size="11" font-weight="600">~350–580 KiB / DRAM core</text>
+  <text x="76" y="373" fill="#fde68a" font-size="10">Streams 8-bank weights @ 96 GB/s</text>
+  <text x="76" y="390" fill="#fde68a" font-size="10">(in1_block_tiles × 3 in SRAM)</text>
+
+  <!-- 16-Core WIDTH_SHARDED SwiGLU + Activations ~124-236 KiB = 62px -->
+  <rect x="64" y="420" width="190" height="62" rx="4" fill="#172554" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="76" y="443" fill="#dbeafe" font-size="11.5" font-weight="700">L1 SwiGLU + Decode Acts</text>
+  <text x="76" y="460" fill="#93c5fd" font-size="10.5">4B: 124 KiB/c · 7B: 236 KiB/c</text>
+  <text x="76" y="474" fill="#60a5fa" font-size="9.5">Q/K/V, Attn (kv≤256), gate/up/mid</text>
+
+  <!-- ROW_MAJOR L1 Norms 3.4 KiB = 22px (labeled) -->
+  <rect x="64" y="484" width="190" height="24" rx="4" fill="#065f46" stroke="#34d399" stroke-width="1.2"/>
+  <text x="76" y="500" fill="#ecfdf5" font-size="10.5" font-weight="700">ROW_MAJOR L1 Norms: 3.4 KiB/c</text>
+
+  <!-- Right annotations inside Left Panel -->
+  <text x="272" y="188" fill="#cbd5e1" font-size="12" font-weight="700">Usable L1 Budget: ~850 KiB/core</text>
+  <text x="272" y="206" fill="#94a3b8" font-size="11">Total chip SRAM:</text>
+  <text x="272" y="222" fill="#e2e8f0" font-size="11">• e150 (12×9 = 108 cores): 108 MiB</text>
+  <text x="272" y="238" fill="#e2e8f0" font-size="11">• e75  (11×8 =  88 cores):  88 MiB</text>
+
+  <rect x="270" y="256" width="260" height="114" rx="7" fill="#172033" stroke="#0891b2" stroke-width="1.1"/>
+  <text x="282" y="276" fill="#67e8f9" font-size="12" font-weight="700">Why 4B/7B Weights Can't Sit in SRAM</text>
+  <text x="282" y="295" fill="#cbd5e1" font-size="11">• Qwen3-0.6B: 0.60 GB (5.5× SRAM)</text>
+  <text x="282" y="312" fill="#cbd5e1" font-size="11">• Qwen3-4B:   2.82 GB (26× SRAM)</text>
+  <text x="282" y="329" fill="#cbd5e1" font-size="11">• DeepSeek-7B: 4.45 GB (41× SRAM)</text>
+  <text x="282" y="352" fill="#34d399" font-size="10.5" font-weight="600">→ Optimal strategy: stream weights via</text>
+  <text x="282" y="365" fill="#34d399" font-size="10.5" font-weight="600">   L1 triple-buffered CBs, pin hot state!</text>
+
+  <rect x="270" y="384" width="260" height="124" rx="7" fill="#1f1629" stroke="#c084fc" stroke-width="1.1"/>
+  <text x="282" y="404" fill="#e9d5ff" font-size="12" font-weight="700">Audit Catch: 32× Norm Compression</text>
+  <text x="282" y="423" fill="#cbd5e1" font-size="11">• TILE [1,1,32,D] norms: 160–224 KiB</text>
+  <text x="282" y="439" fill="#f87171" font-size="10.5">  (73 norms = 11.5–20.6 MiB → L1 OOM!)</text>
+  <text x="282" y="458" fill="#cbd5e1" font-size="11">• ROW_MAJOR [1,1,D/32,32]: 5–7 KiB</text>
+  <text x="282" y="474" fill="#34d399" font-size="10.5" font-weight="600">  (73 norms = 365 KiB = 3.38 KiB/core!)</text>
+  <text x="282" y="495" fill="#fde68a" font-size="10.5">  Zero DRAM fetches + saved 2.1 ms/tok</text>
+
+  <!-- Right Panel: Hardware Quirk & Safety Audit Summary -->
+  <rect x="568" y="100" width="514" height="424" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="586" y="128" fill="#fbbf24" font-size="15" font-weight="700">Verified Grayskull v0.55.0 Kernel Audit Findings</text>
+
+  <!-- Finding 1 -->
+  <rect x="586" y="146" width="478" height="82" rx="7" fill="#1e293b" stroke="#34d399" stroke-width="1.1"/>
+  <text x="600" y="166" fill="#34d399" font-size="12" font-weight="700">✓ PASS: L1-Resident Decode + Adaptive L1→DRAM Attention</text>
+  <text x="600" y="184" fill="#cbd5e1" font-size="11">• kv_pad ≤ 256: Q/K/V, K_rep, V_rep, scores, probs live in L1 SRAM</text>
+  <text x="600" y="200" fill="#cbd5e1" font-size="11">• kv_pad ≥ 512: auto-switches to DRAM (verified 240-tok transition,</text>
+  <text x="600" y="216" fill="#cbd5e1" font-size="11">  zero L1 OOM on 88-core e75 and 28-head DeepSeek-R1 7B)</text>
+
+  <!-- Finding 2 -->
+  <rect x="586" y="240" width="478" height="82" rx="7" fill="#2b161b" stroke="#f87171" stroke-width="1.1"/>
+  <text x="600" y="260" fill="#fca5a5" font-size="12" font-weight="700">✗ QUIRK CAUGHT: 2D Sharded RMSNorm NOC Deadlock</text>
+  <text x="600" y="278" fill="#e2e8f0" font-size="11">• layernorm_multi_core_sharded() on 8×2 grid (block_ht=1) sets</text>
+  <text x="600" y="294" fill="#e2e8f0" font-size="11">  use_two_stage_reduce=true &amp; hangs on Tensix NOC semaphore</text>
+  <text x="600" y="310" fill="#86efac" font-size="11">→ Mitigation: L1-interleaved RMSNorm + ROW_MAJOR L1 norms</text>
+
+  <!-- Finding 3 -->
+  <rect x="586" y="334" width="478" height="82" rx="7" fill="#2b161b" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="600" y="354" fill="#fcd34d" font-size="12" font-weight="700">✗ QUIRK CAUGHT: Qwen2 / DeepSeek-R1 Large QK Outlier Drift</text>
+  <text x="600" y="372" fill="#e2e8f0" font-size="11">• Qwen2 b_qkv outliers (±100) overflow scale_mask_softmax_in_place</text>
+  <text x="600" y="388" fill="#e2e8f0" font-size="11">  and drift under SDPA q_chunk_size=64 on Grayskull v0.55.0</text>
+  <text x="600" y="404" fill="#86efac" font-size="11">→ Mitigation: HiFi4 + safe mul/add/softmax + 32×32 SDPA prefill</text>
+
+  <!-- Finding 4 -->
+  <rect x="586" y="428" width="478" height="80" rx="7" fill="#172033" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="600" y="448" fill="#93c5fd" font-size="12" font-weight="700">✓ VERIFIED: Kernel Bounds &amp; Multi-Turn Hardening</text>
+  <text x="600" y="466" fill="#cbd5e1" font-size="11">• group_attn_matmul: verified B=32 only (cannot use for B=1)</text>
+  <text x="600" y="482" fill="#cbd5e1" font-size="11">• 8-way hierarchical concat_strips_safe() prevents RISC-V arg overflow</text>
+  <text x="600" y="498" fill="#cbd5e1" font-size="11">• flock() UMD guard + SA_RESTART SIGINT + try/catch turn safety</text>
+</svg>

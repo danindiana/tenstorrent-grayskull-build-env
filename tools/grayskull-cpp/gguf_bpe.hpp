@@ -546,10 +546,19 @@ public:
             }
             return out;
         }
-        // Qwen3 ChatML
+        // Qwen3 ChatML (strip prior <think>...</think> blocks on historical assistant turns)
         std::string out;
         for (size_t i = 0; i < messages.size(); ++i) {
-            out += "<|im_start|>" + messages[i].role + "\n" + messages[i].content + "<|im_end|>\n";
+            std::string content = messages[i].content;
+            if (messages[i].role == "assistant") {
+                auto end_pos = content.rfind("</think>");
+                if (end_pos != std::string::npos) {
+                    content = content.substr(end_pos + 8);
+                    auto first = content.find_first_not_of(" \t\r\n");
+                    if (first != std::string::npos) content = content.substr(first);
+                }
+            }
+            out += "<|im_start|>" + messages[i].role + "\n" + content + "<|im_end|>\n";
         }
         if (add_generation_prompt) {
             out += "<|im_start|>assistant\n";

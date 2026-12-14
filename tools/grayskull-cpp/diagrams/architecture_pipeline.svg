@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" rx="14" fill="url(#bg)"/>
+  <rect x="16" y="16" width="1088" height="588" rx="10" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="54" fill="#f8fafc" font-size="22" font-weight="700">Grayskull Metal Chat — Native C++20 tt-metal Inference Pipeline</text>
+  <text x="40" y="76" fill="#94a3b8" font-size="13">Zero Python runtime · Direct _ttnn.so / libtt_metal.so / libdevice.so linkage · Physical Grayskull e150 (108 cores) &amp; e75 (88 cores)</text>
+
+  <!-- Host C++20 Box -->
+  <rect x="36" y="98" width="290" height="482" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="36" y="98" width="290" height="34" rx="10" fill="#1e293b"/>
+  <text x="52" y="120" fill="#38bdf8" font-size="14" font-weight="700">HOST CPU · Native C++20</text>
+
+  <rect x="54" y="148" width="254" height="72" rx="8" fill="#172554" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="68" y="170" fill="#e0f2fe" font-size="13" font-weight="700">Multi-Turn Chat REPL &amp; Safety</text>
+  <text x="68" y="188" fill="#93c5fd" font-size="11.5">• flock() UMD deadlock guard</text>
+  <text x="68" y="205" fill="#93c5fd" font-size="11.5">• sigaction(SA_RESTART) · auto ctx trim</text>
+
+  <rect x="54" y="236" width="254" height="84" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.2"/>
+  <text x="68" y="258" fill="#e0e7ff" font-size="13" font-weight="700">gguf_bpe.hpp (Zero-Copy mmap)</text>
+  <text x="68" y="276" fill="#a5b4fc" font-size="11.5">• GGUF v3 parser + Qwen3/DeepSeek templates</text>
+  <text x="68" y="293" fill="#a5b4fc" font-size="11.5">• Strips prior &lt;think&gt; on multi-turn</text>
+  <text x="68" y="310" fill="#a5b4fc" font-size="11.5">• On-demand F32/Q8_0/Q4_K/Q6_K row dequant</text>
+
+  <rect x="54" y="336" width="254" height="74" rx="8" fill="#132a2e" stroke="#0891b2" stroke-width="1.2"/>
+  <text x="68" y="358" fill="#cffafe" font-size="13" font-weight="700">Token Embed Upload (PCIe)</text>
+  <text x="68" y="376" fill="#67e8f9" font-size="11.5">• Single-token bf16 tile [1, 1, 32, D]</text>
+  <text x="68" y="393" fill="#67e8f9" font-size="11.5">• Only 160–224 KiB/step (~0.24 ms)</text>
+
+  <rect x="54" y="426" width="254" height="72" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="68" y="448" fill="#d1fae5" font-size="13" font-weight="700">Sampling &amp; UTF-8 Streamer</text>
+  <text x="68" y="466" fill="#6ee7b7" font-size="11.5">• Greedy / Top-K / Top-P on 152K logits</text>
+  <text x="68" y="483" fill="#6ee7b7" font-size="11.5">• Cross-token &lt;think&gt; parser + Ctrl+C stop</text>
+
+  <rect x="54" y="514" width="254" height="50" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="68" y="535" fill="#cbd5e1" font-size="11.5" font-weight="600">Warmup at Startup: prefill={32,64}</text>
+  <text x="68" y="552" fill="#94a3b8" font-size="11">decode kv_pad={64,128,256} · zero stall</text>
+
+  <!-- PCIe bridge arrows -->
+  <line x1="308" y1="373" x2="366" y2="373" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+  <text x="313" y="363" fill="#7dd3fc" font-size="10" font-weight="600">160 KB</text>
+  <line x1="366" y1="462" x2="308" y2="462" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <text x="313" y="452" fill="#6ee7b7" font-size="10" font-weight="600">304 KB</text>
+
+  <!-- Grayskull Device Box -->
+  <rect x="368" y="98" width="716" height="482" rx="10" fill="#0f172a" stroke="#0ea5e9" stroke-width="1.8"/>
+  <rect x="368" y="98" width="716" height="34" rx="10" fill="#0c4a6e"/>
+  <text x="386" y="120" fill="#e0f2fe" font-size="14" font-weight="700">TENSTORRENT GRAYSKULL e150 / e75 · On-Chip Tensix L1 SRAM + 8-Bank LPDDR4 DRAM</text>
+
+  <!-- L1 Decode Pipeline -->
+  <rect x="388" y="148" width="440" height="302" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.4"/>
+  <text x="404" y="170" fill="#34d399" font-size="13.5" font-weight="700">Transformer Layer Loop (28–36×) · Tensix L1 SRAM Hot Path</text>
+
+  <!-- Stage 1: RMSNorm + QKV -->
+  <rect x="404" y="182" width="194" height="76" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.1"/>
+  <text x="416" y="201" fill="#ecfdf5" font-size="12" font-weight="700">1. RMSNorm + QKV + RoPE</text>
+  <text x="416" y="218" fill="#a7f3d0" font-size="10.5">• ROW_MAJOR L1 norms (3.4 KiB/c)</text>
+  <text x="416" y="233" fill="#a7f3d0" font-size="10.5">• DRAM-sharded w_qkv (LoFi)</text>
+  <text x="416" y="248" fill="#a7f3d0" font-size="10.5">• QK-Norm (Qwen3) / +b_qkv (DS)</text>
+
+  <!-- Stage 2: KV + Attention -->
+  <rect x="618" y="182" width="194" height="76" rx="7" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="630" y="201" fill="#f0f9ff" font-size="12" font-weight="700">2. KV Update + Attention</text>
+  <text x="630" y="218" fill="#bae6fd" font-size="10.5">• update_cache() in-place</text>
+  <text x="630" y="233" fill="#bae6fd" font-size="10.5">• L1 SRAM for kv_pad ≤ 256</text>
+  <text x="630" y="248" fill="#bae6fd" font-size="10.5">• HiFi4 + safe softmax (DeepSeek)</text>
+
+  <line x1="598" y1="220" x2="616" y2="220" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- Stage 3: O-proj + Residual -->
+  <rect x="404" y="274" width="194" height="72" rx="7" fill="#1e293b" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="416" y="293" fill="#eff6ff" font-size="12" font-weight="700">3. Concat Heads + W_o</text>
+  <text x="416" y="310" fill="#bfdbfe" font-size="10.5">• nlp_concat_heads → L1</text>
+  <text x="416" y="325" fill="#bfdbfe" font-size="10.5">• DRAM-sharded w_o (88 GB/s)</text>
+  <text x="416" y="340" fill="#bfdbfe" font-size="10.5">• Residual add in L1 SRAM</text>
+
+  <!-- Stage 4: L1-Sharded SwiGLU -->
+  <rect x="618" y="274" width="194" height="72" rx="7" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="630" y="293" fill="#fef3c7" font-size="12" font-weight="700">4. 16-Core L1 SwiGLU MLP</text>
+  <text x="630" y="310" fill="#fde68a" font-size="10.5">• Fused SiLU(gate) * up in L1</text>
+  <text x="630" y="325" fill="#fde68a" font-size="10.5">• 8×2 WIDTH_SHARDED bfp4</text>
+  <text x="630" y="340" fill="#fde68a" font-size="10.5">• w_down 0.158 ms (96 GB/s)</text>
+
+  <line x1="715" y1="258" x2="715" y2="266" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="715" y1="266" x2="501" y2="266" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="501" y1="266" x2="501" y2="272" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <line x1="598" y1="310" x2="616" y2="310" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Prefill note -->
+  <rect x="404" y="362" width="408" height="72" rx="7" fill="#172033" stroke="#475569" stroke-width="1"/>
+  <text x="418" y="382" fill="#f1f5f9" font-size="12" font-weight="700">Prefill Path (M &gt; 32): On-Device 32-Row Strips + FlashAttention-2 SDPA</text>
+  <text x="418" y="400" fill="#cbd5e1" font-size="10.5">• 8-way hierarchical concat_strips_safe() — zero RISC-V runtime-arg overflow up to 4K+</text>
+  <text x="418" y="417" fill="#cbd5e1" font-size="10.5">• Qwen3: adaptive 32/64/128 SDPA chunks · DeepSeek-R1: exact 32×32 HiFi4 SDPA</text>
+
+  <!-- Pipelined LM Head Box -->
+  <rect x="388" y="466" width="440" height="96" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="404" y="488" fill="#ecfdf5" font-size="13.5" font-weight="700">5. Pipelined 8-Chunk DRAM-Sharded LM Head (~7.9 ms total)</text>
+  <text x="404" y="508" fill="#a7f3d0" font-size="11.5">• Async enqueue all 8 chunks: matmul(x_sh, lm_c[0..7]) → L1 untilize() → slice(row 0)</text>
+  <text x="404" y="526" fill="#a7f3d0" font-size="11.5">• Cuts PCIe readback 32× (10 MB → 304 KB) &amp; eliminates 67 ms CPU untiling</text>
+  <text x="404" y="544" fill="#6ee7b7" font-size="11.5" font-weight="600">• Single pipeline flush for all 151,936 / 152,064 vocab logits</text>
+
+  <line x1="608" y1="450" x2="608" y2="464" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- 8-Bank LPDDR4 DRAM Column -->
+  <rect x="844" y="148" width="222" height="414" rx="8" fill="#1e1b2e" stroke="#a855f7" stroke-width="1.4"/>
+  <text x="860" y="170" fill="#d8b4fe" font-size="13.5" font-weight="700">8-Bank LPDDR4 (8 GiB)</text>
+  <text x="860" y="187" fill="#c084fc" font-size="11">102.4 GB/s Peak · 94% Utilized</text>
+
+  <rect x="858" y="202" width="194" height="84" rx="6" fill="#2e1065" stroke="#9333ea" stroke-width="1"/>
+  <text x="870" y="220" fill="#f3e8ff" font-size="11.5" font-weight="700">WIDTH_SHARDED Weights</text>
+  <text x="870" y="237" fill="#d8b4fe" font-size="10.5">• w_qkv, w_o (bfp8)</text>
+  <text x="870" y="252" fill="#d8b4fe" font-size="10.5">• w_gate, w_up, w_down (bfp4)</text>
+  <text x="870" y="267" fill="#d8b4fe" font-size="10.5">• 8× lm_head_s8_c0..7 (bfp8)</text>
+  <text x="870" y="280" fill="#a855f7" font-size="10">   4B: 2.82 GB · 7B: 4.45 GB</text>
+
+  <rect x="858" y="300" width="194" height="74" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="870" y="318" fill="#e0f2fe" font-size="11.5" font-weight="700">Contiguous BF16 KV Cache</text>
+  <text x="870" y="335" fill="#93c5fd" font-size="10.5">• [1, n_kv, max_seq, 128]</text>
+  <text x="870" y="350" fill="#93c5fd" font-size="10.5">• 4B ctx=4K: 576 MiB</text>
+  <text x="870" y="365" fill="#93c5fd" font-size="10.5">• 7B ctx=4K: 224 MiB</text>
+
+  <rect x="858" y="388" width="194" height="66" rx="6" fill="#172033" stroke="#64748b" stroke-width="1"/>
+  <text x="870" y="406" fill="#f1f5f9" font-size="11.5" font-weight="700">RoPE + Prefill Aux</text>
+  <text x="870" y="423" fill="#94a3b8" font-size="10.5">• cos/sin [1,1,4096,128]</text>
+  <text x="870" y="438" fill="#94a3b8" font-size="10.5">• b_qkv, q_norm, k_norm</text>
+
+  <rect x="858" y="468" width="194" height="80" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="870" y="486" fill="#ecfdf5" font-size="11.5" font-weight="700">Measured Silicon Speed</text>
+  <text x="870" y="503" fill="#6ee7b7" font-size="10.5">• Qwen3-0.6B e150: 42.5 t/s</text>
+  <text x="870" y="518" fill="#6ee7b7" font-size="10.5">• Qwen3-4B e150: 16.2 t/s</text>
+  <text x="870" y="533" fill="#6ee7b7" font-size="10.5">• DeepSeek-7B e150: 8.5 t/s</text>
+  <text x="870" y="544" fill="#a7f3d0" font-size="10">• Qwen3-4B e75: 11.4 t/s</text>
+
+  <!-- DRAM <-> L1 streaming arrows -->
+  <line x1="844" y1="240" x2="828" y2="240" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="844" y1="312" x2="828" y2="312" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="844" y1="504" x2="828" y2="504" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+</svg>

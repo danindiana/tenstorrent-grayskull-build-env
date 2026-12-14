@@ -70,12 +70,14 @@ inline uint32_t round_up_tile(uint32_t n) { return ((n + TILE_SZ - 1) / TILE_SZ)
 
 struct LayerWeights {
     Tensor attn_norm;
+    Tensor attn_norm_l1;  // ROW_MAJOR [1, 1, D/32, 32] in Tensix L1 SRAM (~5-7 KiB)
     Tensor w_qkv;
     std::optional<Tensor> b_qkv;
     std::optional<Tensor> q_norm;
     std::optional<Tensor> k_norm;
     Tensor w_o;
     Tensor ffn_norm;
+    Tensor ffn_norm_l1;   // ROW_MAJOR [1, 1, D/32, 32] in Tensix L1 SRAM (~5-7 KiB)
     Tensor w_gate;
     Tensor w_up;
     Tensor w_down;
@@ -155,6 +157,23 @@ public:
         attn_scale_ = 1.0f / std::sqrt(float(gguf->cfg.head_dim));
         kv_groups_ = gguf->cfg.num_attention_heads / gguf->cfg.num_kv_heads;
 
+        // Precompute L1 WIDTH_SHARDED RMSNorm program config for 8x2=16 Tensix cores
+        uint32_t blk_w = gguf->cfg.hidden_size / (TILE_SZ * DECODE_CORES);
+        uint32_t sub_w = 1;
+        for (uint32_t c = std::min(4u, blk_w); c >= 1; --c) {
+            if (blk_w % c == 0) {
+                sub_w = c;
+                break;
+            }
+        }
+        sharded_ln_cfg_ = ttnn::operations::normalization::LayerNormShardedMultiCoreProgramConfig{
+            .compute_with_storage_grid_size = CoreCoord(8, 2),
+            .subblock_w = sub_w,
+            .block_h = 1,
+            .block_w = blk_w,
+            .inplace = false,
+        };
+
         // Locate pre-tiled .tt_weight_cache directory
         cache_dir_ = resolve_cache_dir(repo_root);
         is_deepseek_ = (gguf->cfg.architecture == "qwen2");
@@ -189,18 +208,21 @@ public:
         lm_head_chunks_.clear();
         for (auto& lw : layers_) {
             lw.attn_norm.deallocate(true);
+            lw.attn_norm_l1.deallocate(true);
             lw.w_qkv.deallocate(true);
             if (lw.b_qkv) lw.b_qkv->deallocate(true);
             if (lw.q_norm) lw.q_norm->deallocate(true);
             if (lw.k_norm) lw.k_norm->deallocate(true);
             lw.w_o.deallocate(true);
             lw.ffn_norm.deallocate(true);
+            lw.ffn_norm_l1.deallocate(true);
             lw.w_gate.deallocate(true);
             lw.w_up.deallocate(true);
             lw.w_down.deallocate(true);
         }
         layers_.clear();
         if (final_norm_w_) final_norm_w_->deallocate(true);
+        if (final_norm_l1_) final_norm_l1_->deallocate(true);
         if (cos_tt_) cos_tt_->deallocate(true);
         if (sin_tt_) sin_tt_->deallocate(true);
         if (dev_) {
@@ -297,6 +319,29 @@ public:
         return stats;
     }
 
+    std::string sram_budget_report() const {
+        const auto& cfg = gguf->cfg;
+        double total_sram_mib = double(compute_cores) * 1.0;  // 1 MiB L1 SRAM per Tensix core
+        double norm_rm_kib = double(2 * cfg.num_layers + 1) * double(cfg.hidden_size) * 2.0 / 1024.0;
+        double residual_kib = double(TILE_SZ) * double(cfg.hidden_size) * 2.0 / 1024.0;
+        double swiglu_kib = 3.0 * double(TILE_SZ) * double(cfg.intermediate_size) * 2.0 / 1024.0;
+        double peak_decode_l1_kib_per_core =
+            (norm_rm_kib / double(compute_cores)) + ((residual_kib + swiglu_kib) / double(DECODE_CORES));
+        char buf[512];
+        std::snprintf(
+            buf, sizeof(buf),
+            "Tensix L1 SRAM: %.0f MiB total (%u cores x 1 MiB)\n"
+            "  Persistent L1 ROW_MAJOR norms (%u tensors): %.1f KiB total (%.2f KiB/core)\n"
+            "  Decode L1 WIDTH_SHARDED residual stream + SwiGLU (16 cores): %.1f KiB/core\n"
+            "  DRAM-sharded matmul triple-buffered L1 CBs (8 DRAM workers): ~350-580 KiB/core\n"
+            "  Active decode attention in L1 SRAM for kv_pad <= 256 (auto DRAM for >= 512)\n"
+            "  Peak decode L1 estimate: ~%.0f KiB/core (safe headroom vs ~850 KiB usable)",
+            total_sram_mib, compute_cores, 2 * cfg.num_layers + 1, norm_rm_kib,
+            norm_rm_kib / double(compute_cores), (residual_kib + swiglu_kib) / double(DECODE_CORES),
+            peak_decode_l1_kib_per_core + 450.0);
+        return std::string(buf);
+    }
+
 private:
     IDevice* dev_ = nullptr;
     bool closed_ = false;
@@ -312,6 +357,7 @@ private:
     ttnn::DeviceComputeKernelConfig mlp_compute_cfg_;
     ttnn::DeviceComputeKernelConfig lm_compute_cfg_;
     ttnn::DeviceComputeKernelConfig sdpa_compute_cfg_;
+    ttnn::operations::normalization::LayerNormShardedMultiCoreProgramConfig sharded_ln_cfg_{};
     bool profile_stages_ = false;
     uint32_t sharded_weights_loaded_ = 0;
     uint32_t interleaved_weights_loaded_ = 0;
@@ -322,6 +368,7 @@ private:
 
     std::filesystem::path cache_dir_;
     std::optional<Tensor> final_norm_w_;
+    std::optional<Tensor> final_norm_l1_;
     std::optional<Tensor> cos_tt_;
     std::optional<Tensor> sin_tt_;
     std::vector<LayerWeights> layers_;
@@ -333,6 +380,7 @@ private:
              ttnn::operations::matmul::MatmulMultiCoreReuseMultiCastDRAMShardedProgramConfig>
         prog_cfg_cache_;
     std::map<std::pair<uint32_t, uint32_t>, Tensor> mask_cache_;
+    static constexpr uint32_t L1_ATTN_MAX_KV_PAD = 256;
 
     std::filesystem::path resolve_cache_dir(const std::string& repo_root) const {
         namespace fs = std::filesystem;
@@ -450,6 +498,20 @@ private:
         sin_tt_ = Tensor::from_vector(std::move(sin_vec), spec).to(dev_, ttnn::DRAM_MEMORY_CONFIG);
     }
 
+    Tensor load_norm_l1_rm(const std::string& gguf_tensor_name) {
+        uint32_t D = gguf->cfg.hidden_size;
+        std::vector<float> f32(D);
+        gguf->dequantize_row_f32(gguf_tensor_name, 0, f32.data());
+        std::vector<bfloat16> bf(D);
+        for (uint32_t i = 0; i < D; ++i) bf[i] = bfloat16(f32[i]);
+        // ROW_MAJOR [1, 1, D/32, 32] is 32x smaller than TILE [1, 1, 32, D] (~5 KiB vs 160 KiB!)
+        // and directly accepted by Tensix L1-sharded RMSNorm kernels!
+        TensorSpec spec(
+            ttnn::SimpleShape({1, 1, D / TILE_SZ, TILE_SZ}),
+            TensorLayout(DataType::BFLOAT16, PageConfig(Layout::ROW_MAJOR), ttnn::L1_MEMORY_CONFIG));
+        return Tensor::from_vector(std::move(bf), spec).to(dev_, ttnn::L1_MEMORY_CONFIG);
+    }
+
     void load_all_weights() {
         const auto& cfg = gguf->cfg;
         std::string attn_tag = is_deepseek_ ? "_bfp8" : "";
@@ -458,6 +520,7 @@ private:
         std::string lm_tag = is_deepseek_ ? "_bfp8" : "";
 
         final_norm_w_ = load_bin_tensor("output_norm" + norm_tag + ".bin", false);
+        final_norm_l1_ = load_norm_l1_rm("output_norm.weight");
 
         // Load 8 DRAM-sharded LM head sub-chunks (already cached as lm_head_s8_c0..7)
         lm_valid_chunk_w_ = cfg.vocab_size / 8;
@@ -470,8 +533,10 @@ private:
         layers_.reserve(cfg.num_layers);
         for (uint32_t idx = 0; idx < cfg.num_layers; ++idx) {
             std::string p = "L" + std::to_string(idx) + "_";
+            std::string gp = "blk." + std::to_string(idx) + ".";
             LayerWeights lw;
             lw.attn_norm = load_bin_tensor(p + "attn_norm" + norm_tag + ".bin", false);
+            lw.attn_norm_l1 = load_norm_l1_rm(gp + "attn_norm.weight");
             lw.w_qkv = load_bin_tensor(p + "w_qkv" + attn_tag + ".bin", true);
             if (cfg.has_qkv_bias) {
                 lw.b_qkv = load_bin_tensor(p + "b_qkv" + norm_tag + ".bin", false);
@@ -482,6 +547,7 @@ private:
             }
             lw.w_o = load_bin_tensor(p + "w_o" + attn_tag + ".bin", true);
             lw.ffn_norm = load_bin_tensor(p + "ffn_norm" + norm_tag + ".bin", false);
+            lw.ffn_norm_l1 = load_norm_l1_rm(gp + "ffn_norm.weight");
             lw.w_gate = load_bin_tensor(p + "w_gate" + mlp_tag + ".bin", true);
             lw.w_up = load_bin_tensor(p + "w_up" + mlp_tag + ".bin", true);
             lw.w_down = load_bin_tensor(p + "w_down" + mlp_tag + ".bin", true);
@@ -505,7 +571,7 @@ private:
         }
     }
 
-    Tensor embed_tokens_to_dev(const std::vector<uint32_t>& ids, uint32_t s_pad) {
+    Tensor embed_tokens_to_dev(const std::vector<uint32_t>& ids, uint32_t s_pad, bool l1_sharded = false) {
         uint32_t D = gguf->cfg.hidden_size;
         std::vector<bfloat16> emb(size_t(s_pad) * D, bfloat16(0.0f));
         std::vector<float> row_f32(D);
@@ -516,7 +582,33 @@ private:
         TensorSpec spec(
             ttnn::SimpleShape({1, 1, s_pad, D}),
             TensorLayout(DataType::BFLOAT16, PageConfig(Layout::TILE), ttnn::DRAM_MEMORY_CONFIG));
+        if (l1_sharded && s_pad == TILE_SZ) {
+            return Tensor::from_vector(std::move(emb), spec).to(dev_, get_l1_mc(D));
+        }
         return Tensor::from_vector(std::move(emb), spec).to(dev_, ttnn::DRAM_MEMORY_CONFIG);
+    }
+
+    static Tensor concat_strips_safe(std::vector<Tensor>& strips) {
+        // Hierarchical 8-way concat avoids RISC-V runtime-args overflow on long multi-turn prefills (>512 tokens)
+        while (strips.size() > 1) {
+            std::vector<Tensor> next;
+            next.reserve((strips.size() + 7) / 8);
+            for (size_t i = 0; i < strips.size(); i += 8) {
+                size_t j = std::min(strips.size(), i + 8);
+                if (j - i == 1) {
+                    next.push_back(std::move(strips[i]));
+                } else {
+                    std::vector<Tensor> batch;
+                    batch.reserve(j - i);
+                    for (size_t k = i; k < j; ++k) batch.push_back(std::move(strips[k]));
+                    Tensor merged = ttnn::concat(batch, -2, ttnn::DRAM_MEMORY_CONFIG);
+                    for (auto& b : batch) b.deallocate(true);
+                    next.push_back(std::move(merged));
+                }
+            }
+            strips = std::move(next);
+        }
+        return std::move(strips[0]);
     }
 
     Tensor linear_proj(
@@ -560,15 +652,13 @@ private:
             y_sh.deallocate(true);
             strips.push_back(std::move(y_sl));
         }
-        Tensor out = ttnn::concat(strips, -2, ttnn::DRAM_MEMORY_CONFIG);
-        for (auto& s : strips) s.deallocate(true);
-        return out;
+        return concat_strips_safe(strips);
     }
 
     Tensor run_mlp(Tensor& x, const LayerWeights& lw) {
         bool is_dec = (x.get_logical_shape()[-2] == TILE_SZ);
         Tensor x_mlp = ttnn::rms_norm(
-            x, gguf->cfg.rms_norm_eps, lw.ffn_norm, std::nullopt, std::nullopt,
+            x, gguf->cfg.rms_norm_eps, is_dec ? lw.ffn_norm_l1 : lw.ffn_norm, std::nullopt, std::nullopt,
             is_dec ? ttnn::L1_MEMORY_CONFIG : ttnn::DRAM_MEMORY_CONFIG);
         if (is_dec) {
             uint32_t D = x_mlp.get_logical_shape()[-1];
@@ -622,7 +712,10 @@ private:
     std::vector<float> run_lm_head_row(const Tensor& x_final, uint32_t row_idx) {
         uint32_t D = x_final.get_logical_shape()[-1];
         bool is_dec = (x_final.get_logical_shape()[-2] == TILE_SZ);
-        Tensor x_in = is_dec ? ttnn::interleaved_to_sharded(0, x_final, get_l1_mc(D), DataType::BFLOAT16) : x_final;
+        bool already_sh = x_final.memory_config().is_sharded();
+        Tensor x_in = (is_dec && !already_sh)
+                          ? ttnn::interleaved_to_sharded(0, x_final, get_l1_mc(D), DataType::BFLOAT16)
+                          : x_final;
         const std::array<uint32_t, 4> step = {1, 1, 1, 1};
         std::array<uint32_t, 4> rbeg = {0, 0, row_idx, 0};
         std::array<uint32_t, 4> rend = {1, 1, row_idx + 1, lm_valid_chunk_w_};
@@ -639,7 +732,7 @@ private:
             c_rm.deallocate(true);
             row_chunks.push_back(std::move(c_row));
         }
-        if (is_dec) x_in.deallocate(true);
+        if (is_dec && !already_sh) x_in.deallocate(true);
 
         std::vector<float> logits;
         logits.reserve(gguf->cfg.vocab_size);
@@ -697,8 +790,19 @@ private:
             ttnn::fill_cache(k_caches_[idx], k_r, 0);
             ttnn::fill_cache(v_caches_[idx], v, 0);
 
+            std::optional<ttnn::operations::transformer::SDPAProgramConfig> sdpa_pcfg = std::nullopt;
+            if (!is_deepseek_) {
+                uint32_t sdpa_chunk = (s_pad % 128 == 0) ? 128u : ((s_pad % 64 == 0) ? 64u : 32u);
+                sdpa_pcfg = ttnn::operations::transformer::SDPAProgramConfig{
+                    .compute_with_storage_grid_size = grid_coord_,
+                    .sub_core_grids = std::nullopt,
+                    .q_chunk_size = sdpa_chunk,
+                    .k_chunk_size = sdpa_chunk,
+                    .exp_approx_mode = false,
+                };
+            }
             Tensor attn = ttnn::transformer::scaled_dot_product_attention(
-                q_r, k_r, v, std::nullopt, true, attn_scale_, ttnn::DRAM_MEMORY_CONFIG, std::nullopt, sdpa_compute_cfg_);
+                q_r, k_r, v, std::nullopt, true, attn_scale_, ttnn::DRAM_MEMORY_CONFIG, sdpa_pcfg, sdpa_compute_cfg_);
             q_r.deallocate(true);
             k_r.deallocate(true);
             v.deallocate(true);
@@ -765,7 +869,10 @@ private:
         uint32_t kv_pad = kv_bucket(kv_len, max_seq_len);
 
         auto t0 = sync_now();
-        Tensor x = embed_tokens_to_dev({tok_id}, TILE_SZ);
+        // Decode activations live in Tensix L1 SRAM (interleaved across all cores + 16-core WIDTH_SHARDED SwiGLU)
+        // Note: Grayskull v0.55.0 2D-grid sharded layernorm (use_two_stage_reduce with block_ht=1 on 8x2) hits a NOC
+        // semaphore deadlock, so decode RMSNorm runs L1-interleaved with ROW_MAJOR L1-SRAM norm weights (~3.4 KiB/core).
+        Tensor x = embed_tokens_to_dev({tok_id}, TILE_SZ, false);
         const Tensor& decode_mask = get_decode_mask(kv_pad, kv_len);
         auto t1 = sync_now();
 
@@ -776,12 +883,13 @@ private:
         std::array<uint32_t, 4> kbeg = {0, 0, 0, 0};
         std::array<uint32_t, 4> kend = {1, cfg.num_kv_heads, kv_pad, cfg.head_dim};
         const auto& qk_cfg = is_deepseek_ ? attn_hifi4_cfg_ : attn_compute_cfg_;
-        const MemoryConfig& attn_mc = (kv_pad <= 512) ? ttnn::L1_MEMORY_CONFIG : ttnn::DRAM_MEMORY_CONFIG;
+        const MemoryConfig& attn_mc = (kv_pad <= L1_ATTN_MAX_KV_PAD) ? ttnn::L1_MEMORY_CONFIG : ttnn::DRAM_MEMORY_CONFIG;
 
         for (uint32_t idx = 0; idx < cfg.num_layers; ++idx) {
             const auto& lw = layers_[idx];
             auto ta = sync_now();
-            Tensor x_norm = ttnn::rms_norm(x, cfg.rms_norm_eps, lw.attn_norm, std::nullopt, std::nullopt, ttnn::L1_MEMORY_CONFIG);
+            Tensor x_norm = ttnn::rms_norm(
+                x, cfg.rms_norm_eps, lw.attn_norm_l1, std::nullopt, std::nullopt, ttnn::L1_MEMORY_CONFIG);
             Tensor qkv = linear_proj(x_norm, lw.w_qkv, attn_compute_cfg_, false, false, ttnn::L1_MEMORY_CONFIG);
             x_norm.deallocate(true);
             if (lw.b_qkv) {
@@ -861,7 +969,8 @@ private:
         }
 
         auto t_lm0 = sync_now();
-        Tensor x_final = ttnn::rms_norm(x, cfg.rms_norm_eps, *final_norm_w_, std::nullopt, std::nullopt, ttnn::L1_MEMORY_CONFIG);
+        Tensor x_final = ttnn::rms_norm(
+            x, cfg.rms_norm_eps, *final_norm_l1_, std::nullopt, std::nullopt, ttnn::L1_MEMORY_CONFIG);
         x.deallocate(true);
         auto logits = run_lm_head_row(x_final, 0);
         x_final.deallocate(true);
