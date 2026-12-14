@@ -1,0 +1,3 @@
+exp07_soak_sdc
+*.o
+__pycache__/

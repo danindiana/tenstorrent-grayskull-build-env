@@ -1,0 +1,15 @@
+# Tenstorrent Grayskull (`e150` + `e75`) Bare-Metal Hardware & PCIe Stress Suite Index
+
+Complete catalog of hardware topology audits, custom bare-metal TT-Metalium C++20 / RISC-V Tensix kernel stress experiments, raw datasets, and analytical diagrams executed on **`spinoza`** (AMD Ryzen 7 7700 | Gigabyte X670 GAMING X AX V2 | `e150` `01:00.0` Gen4 ×16 + `e75` `10:00.0` Dual-Prom21 Gen3 ×4).
+
+| # | Subfolder | Experiment Scope | Headline Silicon Result |
+| :---: | :--- | :--- | :--- |
+| **0** | [`pcie_topology/`](pcie_topology/) | Full Host PCIe Topology & `e75` Link Degradation Root Cause | Proved `e75` Gen3 ×4 is hardwired on `Prom21-B` `0b:04.0` (`PCIEX4`), **not** Ryzen 7 7700 SKU starvation; zero AER errors |
+| **0B** | [`per_core_saturation/`](per_core_saturation/) | Per-Core Die Heatmaps, Scaling (`1→108`/`88`), Burn, DRAM+NoC & PCIe RTT | `108/108` (`e150`, CV `0.32%`) & `88/88` (`e75`, CV `0.26%`) verified; `125.9 TF` vs `84.6 TF` `LoFi`; `3.05×` D2H BW & `+11–13 µs` RTT Prom21 penalty |
+| **1** | [`exp01_dual_card_simultaneous/`](exp01_dual_card_simultaneous/) | Simultaneous 196-Core Saturation, Thermal Cross-Coupling & Dual-Card P2P | **`210.4 TFLOPS` combined `LoFi`**, `95.0 TF` `HiFi4`; `+2.4 °C` passive exhaust heating on idle `e75`; **`e75→e150` P2P is `1.77×` faster** (`1.55` vs `0.88 GB/s`) |
+| **2** | [`exp02_power_virus_fpu_sfpu/`](exp02_power_virus_fpu_sfpu/) | Dual-Engine Power Virus (`MXU` vs `SFPU` vs `MXU+SFPU+NoC`) & `20 Hz` `dI/dt` | Proved TRISC `MATH` serializes MXU+SFPU (`Pure MXU` draws `+26 W` more on `e150`); `418 A/s` slew with `9 mV` VRM regulation |
+| **3** | [`exp03_noc_torus_characterization/`](exp03_noc_torus_characterization/) | On-Chip 2D Torus NoC (`NOC0` + `NOC1` Hop Maps, Ring, Bisection & Multicast) | **`6.70 TB/s`** (`e150`) & **`4.53 TB/s`** (`e75`) dual-NoC ring (`99.5%` scaling); **`1.38 TB/s` (`50.0×`)** hardware multicast fan-out |
+| **4** | [`exp04_empirical_roofline/`](exp04_empirical_roofline/) | Empirical Roofline (`BFP4`/`BFP8`/`BF16` × `LoFi`–`HiFi4`, Sharded vs Interleaved) | **`94.77 GB/s`** (`e150`, `92.5%`) & **`82.19 GB/s`** (`e75`, `96.7%`) via 8-bank `WIDTH_SHARDED`; Ridge points `1,221` / `989 F/B` |
+| **5** | [`exp05_async_pcie_hugepages/`](exp05_async_pcie_hugepages/) | Async Pipelined PCIe Overlap & Hugepage Host-Channel Audit | Diagnosed `nr_hugepages=2` causing `NumHostMemChannels=1<2`; proved single `CQ0` serializes DMA+compute (`4–26%` overlap only) |
+| **6** | [`exp06_chipset_contention_tail_latency/`](exp06_chipset_contention_tail_latency/) | Chipset Contention & Tail-Latency Isolation (`4` Stressor Regimes) | Proved `Prom21-B` config traffic causes **`3,075 µs` (`124×`) spikes** on `e75` while `e150` stays immune (`24.0 µs` max); CPU wake cuts median RTT `-30%` |
+| **7** | [`exp07_thermal_soak_sdc/`](exp07_thermal_soak_sdc/) | 3-Minute Dual-Card (196-Core) High-Entropy Thermal Soak & Bit-Exact SDC | High-entropy BF16 pushed **`225 W`** (`172 W` `e150` + `55 W` `e75`); exposed `e75` thermal leakage droop (`663→481 MHz`); **`0 / 574.8M` bits SDC!** |

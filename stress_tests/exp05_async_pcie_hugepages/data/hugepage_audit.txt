@@ -1,0 +1,26 @@
+=== /proc/cmdline ===
+BOOT_IMAGE=/BOOT/ubuntu_kf2raf@/vmlinuz-6.8.0-149-generic root=ZFS=rpool/ROOT/ubuntu_kf2raf ro quiet splash iommu=pt hugepagesz=1G hugepages=8 vt.handoff=1
+
+=== /proc/meminfo (HugePages) ===
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+FileHugePages:         0 kB
+HugePages_Total:    2048
+HugePages_Free:     2048
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:         6291456 kB
+
+=== /sys/kernel/mm/hugepages ===
+hugepages-1048576kB: nr=2 free=0 resv=0 surp=0
+hugepages-2048kB: nr=2048 free=2048 resv=0 surp=0
+
+=== /dev/hugepages-1G ===
+total 2.0G
+-rw-rw-rw- 1 baruch baruch 1.0G Dec 14 11:31 device_1_tenstorrent
+-rw-rw-rw- 1 baruch baruch 1.0G Dec 14 11:31 tenstorrent
+
+=== mount | grep huge ===
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,relatime,pagesize=2M)
+hugetlbfs on /dev/hugepages-1G type hugetlbfs (rw,nosuid,nodev,relatime,mode=777,pagesize=1024M)

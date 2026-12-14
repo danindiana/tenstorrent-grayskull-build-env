@@ -1,0 +1,3 @@
+exp06_contention
+*.o
+__pycache__/

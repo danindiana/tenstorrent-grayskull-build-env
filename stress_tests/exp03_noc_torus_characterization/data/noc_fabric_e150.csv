@@ -1,0 +1,7 @@
+card_type,pattern,noc_mode,active_cores,xfer_bytes,iters_per_core,wall_ms,agg_bw_gbs,per_core_bw_gbs
+e150,ring_1hop,NOC0_only,108,8192,4000,1.049,3374.38,31.24
+e150,ring_1hop,NOC1_only,108,8192,4000,1.052,3364.02,31.15
+e150,ring_1hop,Dual_NOC0+1,108,8192,4000,1.057,6696.15,62.00
+e150,bisection,NOC0_only,108,8192,4000,11.364,311.41,2.88
+e150,bisection,NOC1_only,108,8192,4000,8.557,413.59,3.83
+e150,bisection,Dual_NOC0+1,108,8192,4000,11.380,621.97,5.76

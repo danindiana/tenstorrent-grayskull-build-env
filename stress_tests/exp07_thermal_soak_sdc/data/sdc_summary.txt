@@ -1,0 +1,12 @@
+soak_duration_s=180.25
+e150_cores=108
+e150_total_launches=199716
+e150_tile_verifications=19332
+e150_sdc_bit_mismatches=0
+e150_cross_core_diffs=0
+e75_cores=88
+e75_total_launches=89322
+e75_tile_verifications=15752
+e75_sdc_bit_mismatches=0
+e75_cross_core_diffs=0
+cross_card_bit_diffs=0
