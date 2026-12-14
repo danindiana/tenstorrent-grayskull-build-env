@@ -1,0 +1,57 @@
+BDF          VID:DID     SUBSYS      CURRENT_LINK       MAX_LINK           DRIVER         IOMMU_GRP
+0000:00:00.0 1022:14d8   1022:14d8   -              x-  -              x-                 
+0000:00:00.2 1022:14d9   1458:d000   -              x-  -              x-                 
+0000:00:01.0 1022:14da   0000:0000   -              x-  -              x-                 0
+0000:00:01.1 1022:14db   1022:1453   16.0 GT/s PCIe x16 32.0 GT/s PCIe x16 pcieport       1
+0000:00:01.2 1022:14db   1022:1453   16.0 GT/s PCIe x4  16.0 GT/s PCIe x4  pcieport       2
+0000:00:02.0 1022:14da   0000:0000   -              x-  -              x-                 3
+0000:00:02.1 1022:14db   1022:1453   16.0 GT/s PCIe x4  16.0 GT/s PCIe x4  pcieport       4
+0000:00:03.0 1022:14da   0000:0000   -              x-  -              x-                 5
+0000:00:04.0 1022:14da   0000:0000   -              x-  -              x-                 6
+0000:00:08.0 1022:14da   0000:0000   -              x-  -              x-                 7
+0000:00:08.1 1022:14dd   1022:14dd   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 pcieport       8
+0000:00:08.3 1022:14dd   1022:14dd   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 pcieport       9
+0000:00:14.0 1022:790b   1458:5001   -              x-  -              x-                 10
+0000:00:14.3 1022:790e   1458:5001   -              x-  -              x-                 10
+0000:00:18.0 1022:14e0   0000:0000   -              x-  -              x-                 11
+0000:00:18.1 1022:14e1   0000:0000   -              x-  -              x-                 11
+0000:00:18.2 1022:14e2   0000:0000   -              x-  -              x-                 11
+0000:00:18.3 1022:14e3   0000:0000   -              x-  -              x-  k10temp        11
+0000:00:18.4 1022:14e4   0000:0000   -              x-  -              x-                 11
+0000:00:18.5 1022:14e5   0000:0000   -              x-  -              x-                 11
+0000:00:18.6 1022:14e6   0000:0000   -              x-  -              x-                 11
+0000:00:18.7 1022:14e7   0000:0000   -              x-  -              x-                 11
+0000:01:00.0 1e52:faca   1e52:0003   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 tenstorrent    12
+0000:02:00.0 15b7:5017   15b7:5017   16.0 GT/s PCIe x4  16.0 GT/s PCIe x4  nvme           13
+0000:03:00.0 1022:43f4   1b21:3328   16.0 GT/s PCIe x4  16.0 GT/s PCIe x4  pcieport       14
+0000:04:00.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  16.0 GT/s PCIe x4  pcieport       15
+0000:04:04.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  8.0 GT/s PCIe  x1  pcieport       16
+0000:04:05.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  8.0 GT/s PCIe  x1  pcieport       17
+0000:04:06.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  8.0 GT/s PCIe  x1  pcieport       18
+0000:04:07.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  8.0 GT/s PCIe  x1  pcieport       19
+0000:04:08.0 1022:43f5   1b21:3328   16.0 GT/s PCIe x4  16.0 GT/s PCIe x4  pcieport       20
+0000:04:0c.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  pcieport       21
+0000:04:0d.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  pcieport       22
+0000:0a:00.0 1022:43f4   1b21:3328   16.0 GT/s PCIe x4  16.0 GT/s PCIe x4  pcieport       20
+0000:0b:00.0 1022:43f5   1b21:3328   5.0 GT/s PCIe  x2  16.0 GT/s PCIe x2  pcieport       20
+0000:0b:02.0 1022:43f5   1b21:3328   5.0 GT/s PCIe  x1  16.0 GT/s PCIe x1  pcieport       20
+0000:0b:03.0 1022:43f5   1b21:3328   5.0 GT/s PCIe  x1  16.0 GT/s PCIe x1  pcieport       20
+0000:0b:04.0 1022:43f5   1b21:3328   8.0 GT/s PCIe  x4  8.0 GT/s PCIe  x4  pcieport       20
+0000:0b:08.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  16.0 GT/s PCIe x4  pcieport       20
+0000:0b:0c.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  pcieport       20
+0000:0b:0d.0 1022:43f5   1b21:3328   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  pcieport       20
+0000:0c:00.0 8086:1528   1bd4:0034   5.0 GT/s PCIe  x2  5.0 GT/s PCIe  x8  ixgbe          20
+0000:0c:00.1 8086:1528   1bd4:0034   5.0 GT/s PCIe  x2  5.0 GT/s PCIe  x8  ixgbe          20
+0000:0e:00.0 10ec:c852   1a3b:5600   5.0 GT/s PCIe  x1  5.0 GT/s PCIe  x1  rtw89_8852ce   20
+0000:0f:00.0 10ec:8125   1458:e000   5.0 GT/s PCIe  x1  5.0 GT/s PCIe  x1  r8169          20
+0000:10:00.0 1e52:faca   1e52:0007   8.0 GT/s PCIe  x4  16.0 GT/s PCIe x16 tenstorrent    20
+0000:12:00.0 1022:43f7   1b21:1142   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  xhci_hcd       20
+0000:13:00.0 1022:43f6   1b21:1062   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  ahci           20
+0000:14:00.0 1022:43f7   1b21:1142   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  xhci_hcd       21
+0000:15:00.0 1022:43f6   1b21:1062   2.5 GT/s PCIe  x1  2.5 GT/s PCIe  x1  ahci           22
+0000:16:00.0 1002:164e   1458:d000   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 amdgpu         23
+0000:16:00.1 1002:1640   1002:1640   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 snd_hda_intel  24
+0000:16:00.2 1022:1649   1022:1649   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 ccp            25
+0000:16:00.3 1022:15b6   1458:5007   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 xhci_hcd       26
+0000:16:00.4 1022:15b7   1458:5007   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 xhci_hcd       27
+0000:17:00.0 1022:15b8   1458:5007   16.0 GT/s PCIe x16 16.0 GT/s PCIe x16 xhci_hcd       28
