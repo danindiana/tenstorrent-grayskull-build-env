@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Source Tenstorrent tt-metal / ttnn environment cleanly (silencing env.sh chatter)
+source "${REPO_ROOT}/env.sh" >/dev/null 2>&1
+exec python3 "${REPO_ROOT}/tools/grayskull-chat/grayskull_chat_tui.py" "$@"
