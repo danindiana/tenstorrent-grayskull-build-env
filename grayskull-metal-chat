@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export TT_METAL_HOME="${REPO_ROOT}/repos/tt-metal"
+export ARCH_NAME="grayskull"
+BIN="${REPO_ROOT}/tools/grayskull-cpp/grayskull-metal-chat"
+if [[ ! -x "${BIN}" ]]; then
+    make -C "${REPO_ROOT}/tools/grayskull-cpp" grayskull-metal-chat
+fi
+exec "${BIN}" "$@"

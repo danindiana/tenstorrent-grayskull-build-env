@@ -39,8 +39,8 @@ MODEL_CATALOG: Dict[str, Dict[str, Any]] = {
     },
     "qwen3:4b-q4_K_M": {
         "family": "qwen3",
-        "label": "Qwen3 4B (Balanced)",
-        "default_profile": "bfp8",
+        "label": "Qwen3 4B (Fast DRAM-Sharded)",
+        "default_profile": "bfp4_mlp",
         "default_ctx": 8192,
         "max_ctx": 40960,
         "default_thinking": False,
@@ -401,6 +401,15 @@ def main() -> None:
             max_seq_len=args.max_seq_len,
             kv_offload=args.kv_offload,
         )
+        # Warm up TT-Metal program cache once so Turn 1 runs at full cached tok/s
+        emit({"type": "status", "phase": "loading", "message": f"Warming up TT-Metal program cache on {args.board}..."})
+        try:
+            _w_tok = [1]
+            engine.prefill(_w_tok, user_id=0)
+            engine.decode_step(_w_tok, cur_pos=1)
+            engine.reset_kv_cache()
+        except Exception:
+            pass
         load_s = time.perf_counter() - t_load0
         dram_summary = _extract_dram_summary(engine.dram_report(), args.board)
         if dram_summary["load_time_s"] <= 0:

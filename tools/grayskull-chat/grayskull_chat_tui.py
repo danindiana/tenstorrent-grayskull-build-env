@@ -35,7 +35,7 @@ MODELS: List[Dict[str, Any]] = [
     {
         "id": "qwen3:0.6b",
         "short": "Qwen3 0.6B",
-        "desc": "Fast · ~22 tok/s e150 · 0.65 GB DRAM · up to 40K ctx",
+        "desc": "Fast · ~21 tok/s e150 · 1.5 GB DRAM · up to 40K ctx",
         "default_profile": "bfp8",
         "default_thinking": False,
         "default_temp": 0.6,
@@ -43,15 +43,15 @@ MODELS: List[Dict[str, Any]] = [
     {
         "id": "qwen3:4b-q4_K_M",
         "short": "Qwen3 4B",
-        "desc": "Balanced · ~6.6 tok/s e150 · 4.6 GB DRAM · up to 40K ctx",
-        "default_profile": "bfp8",
+        "desc": "Balanced · ~12.4 tok/s e150 [bfp4_mlp] · 3.9 GB DRAM · up to 40K ctx",
+        "default_profile": "bfp4_mlp",
         "default_thinking": False,
         "default_temp": 0.6,
     },
     {
         "id": "deepseek-r1:7b-qwen-distill-q8_0",
         "short": "DeepSeek-R1 7B",
-        "desc": "Reasoning CoT · bfp4_mlp · ~6.6 GB DRAM · up to 32K ctx",
+        "desc": "Reasoning CoT · ~7.4 tok/s e150 [bfp4_mlp] · up to 32K ctx",
         "default_profile": "bfp4_mlp",
         "default_thinking": True,
         "default_temp": 0.6,
