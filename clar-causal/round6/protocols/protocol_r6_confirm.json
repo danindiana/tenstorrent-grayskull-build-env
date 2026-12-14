@@ -1,0 +1,59 @@
+{
+  "round": 6,
+  "frozen_utc": "2026-12-13T18:24:06.300940+00:00",
+  "primary_recipient": "qwen3:4b-q4_K_M",
+  "secondary_recipients": [
+    "qwen3:0.6b",
+    "qwen3:8b",
+    "deepseek-r1:7b-qwen-distill-q8_0"
+  ],
+  "confirm_task_count": 100,
+  "confirm_r6_03_stratified_count": 25,
+  "confirm_r6_05_stratified_count": 15,
+  "confirm_families": [
+    "software_engineering",
+    "mathematical_reasoning",
+    "scientific_research",
+    "systems_troubleshooting",
+    "sequential_workflows"
+  ],
+  "confirm_numerical_seeds": [
+    69001,
+    69002,
+    69003,
+    69004,
+    69005,
+    69006,
+    69007,
+    69008,
+    69009,
+    69010,
+    69011,
+    69012,
+    69013,
+    69014,
+    69015,
+    69016,
+    69017,
+    69018,
+    69019,
+    69020
+  ],
+  "confirm_hardware_seeds": [
+    69021,
+    69022,
+    69023,
+    69024,
+    69025
+  ],
+  "preregistered_tolerances": {
+    "noninferiority_margin": 0.03,
+    "harm_penalty_lambda": 2.0,
+    "class_a_max_disagreement": 0.0,
+    "class_b_max_mean_regret": 0.003,
+    "class_c_max_mean_regret": 0.015,
+    "class_c_min_top1_in_top5_recall": 0.95,
+    "class_c_min_speedup_vs_cpu_fp32": 1.5
+  },
+  "manifest_sha256": "73a70b5164d9b2c33d9b7d84bf05385b1fd816ce62be466b094e314d659e1508"
+}

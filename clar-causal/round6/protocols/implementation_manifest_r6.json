@@ -1,0 +1,23 @@
+{
+  "round": 6,
+  "frozen_utc": "2026-12-13T18:24:06.300940+00:00",
+  "files": {
+    "protocols/seed_guard_r6.py": "168221c39861d8e7abd27b918dd9a47df5b096363928f9c43c17ddd19c5ec544",
+    "communication/contracts.py": "54a4236318392ca6bb56dee8254f7b1e584bc9f56e599d2825f1d84343540715",
+    "communication/timing.py": "879dfd8a1ab91c845ebf4d72548d507a38901a2df929814657bea6e5df7c41dd",
+    "encoders/semantic_encoders.py": "e55476335cd464a132c4138f22bce15d498df27cb3b9609c3d43ce120357bb1b",
+    "evaluators/immutable_verifier_r6.py": "9939c75d3920d6a6b1078d3792b980fb429da638bb762720e34b6b5f917a0d1d",
+    "recipient-models/ollama_client.py": "3c2b4e0afef476417875a3056736d4c1b1f47112fe43de8a33ec0aa72c898d75",
+    "advisor/advisory_credit.py": "657197d04e9438a273741e35b3325370dd07440af17278ce482ba6c804d0f9c5",
+    "advisor/gating.py": "7f78483532bbcbd0760dcf9f77e34c4041e5981eb62200328713882e2d967878",
+    "retrieval/advisory_retrieval.py": "1f1dc821f555cbf9434678bef313000b38caece811b585fbfdd77d03522718f1",
+    "hermes/clar_advisor_r6.py": "94007c889f6b07cfe0f6d1801ac41971d77945d0e81ef06e5d089387ff7a461f",
+    "benchmarks/task_suite_r6.py": "066e927845e5b050aeff2833f9bacf13c60cca0783a9d039d930933defb344e3",
+    "cooperation/generalized_cooperation_r6.py": "eddc6fd642baa7f68cd5d92d976326b94ef5e88a322023035d3a34f801f79d78",
+    "meta-learning/bounded_advisory_meta.py": "fba7b807a17b5a39e7d6793e4994cc8f9d52152058d9dd13b8fb6d07673841c3",
+    "hardware/behavioral_fidelity_r6.py": "2c5eb3ffc7df24300160be585576dcdb2418827b471338d0a791011fec2438f7",
+    "reference/advisory_credit_ref.py": "f4fa9bcef32b4d18a2c5df7ce0e278a97701da15a70d1ca0e48d68b9faa3c09f",
+    "experiments/meta_learning_loader_r6.py": "b6afe91df9fbc3e76704b1d1896e0856032d7602d8f9dd12b72cdb8a459697b6",
+    "experiments/run_r6_suite.py": "fb24dbc756b1a37f9889b6ed810e9d726a1d449be49e67ddf58b8f8e35adae5d"
+  }
+}

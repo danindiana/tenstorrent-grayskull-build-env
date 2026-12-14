@@ -369,10 +369,32 @@ tenstorrent-grayskull-build-env/
     ├── reference/ · environments/ · clar/    # Exact SCM reference, 18 baselines & CLAR implementation
     ├── tests/ · mutation-tests/              # 29/29 passing tests (15/15 deliberate mutations caught)
     ├── protocols/ · results/ · diagrams/     # SHA-256 protocols, raw JSON logs & 7 rendered diagrams/plots
-    └── checkpoints/                          # Reserved checkpoint directory
+    ├── round2/ .. round5/                    # Iterative falsification rounds 2–5
+    └── round6/                               # Round 6: Causal Communication, Advisory Credit & Live LLM Benchmarks
+        ├── FINAL-REPORT-R6.md / RESULTS-R6.md# 100-task untouched confirmation + 20-question epistemic ledger
+        ├── COUNTEREVIDENCE-R6.md / AUDIT-R6.md# Contradicted hypotheses + Pass-2 audit (PASS_WITH_LIMITATIONS)
+        ├── BEHAVIORAL-NUMERICAL-FIDELITY.md  # R6-07 live e150/e75 regret vs CPU FP32/FP64
+        ├── tests/ · mutation-tests/          # 35/35 passing (all 24 mandatory semantic mutations MUT-R6-01..24)
+        └── results/ · diagrams/              # Machine-readable confirmation JSONs & 6 empirical confirmation plots
 ```
 
-*(Local machine artifacts — `repos/`, `tools-venv/`, `downloads/`, `logs/` — are excluded via [`.gitignore`](.gitignore). All tracked files are privacy-sanitized: zero local hostnames, usernames, board serial numbers, or credentials.)*
+---
+
+## Companion Native Grayskull LLM Inference Repositories & Future Testing Methodology
+
+Building directly on this `tt-metal v0.55.0` Grayskull stack, we operationalized full native `ttnn` inference for **Qwen3 (`0.6B`, `4B`)** and **DeepSeek-R1-Distill-Qwen-7B (`7.6B`)**—complete with chunked FlashAttention-2 prefill (`4K–16K` native DRAM), tiered **Host-RAM ("system VRAM") paged KV offloading (`32K–40K` Qwen3 / `32K–64K` DeepSeek-R1)**, pure-Python HuggingFace `safetensors` + GGUF loaders, and standalone **OpenAI-compatible (`/v1/chat/completions`)** HTTP servers (no Ollama runtime required):
+
+| Standalone Public Repo | Target Silicon | Latest Release | Headline Live Throughput (vs 8-Thread CPU) | Long Context & Live NIAH |
+|---|---|---|---|---|
+| **[`danindiana/grayskull-e75-qwen3`](https://github.com/danindiana/grayskull-e75-qwen3)** | Grayskull `e75` (`88` cores, `1000 MHz`, `56 W`, `Gen3 ×4`) | [`v0.3.0`](https://github.com/danindiana/grayskull-e75-qwen3/releases/tag/v0.3.0) | `qwen3:4b`: `826 tok/s` prefill (`27.4×`), `111.3 agg tok/s` `B=32` (`20.7×`, `37 W`); `deepseek-r1:7b`: `95.4 agg tok/s` `B=32` (`37.2×`, `37 W`) | `16/16` (`100%`) single-user `2K–40K` + `4/4` batched `B=4, 4K`; flat `4.61 GB` `e75` DRAM (`17/17` + `9/9` pytest) |
+| **[`danindiana/grayskull-e150-qwen3`](https://github.com/danindiana/grayskull-e150-qwen3)** | Grayskull `e150` (`108` cores, `1202 MHz`, `170 W`, `Gen4 ×16`) | [`v0.1.0`](https://github.com/danindiana/grayskull-e150-qwen3/releases/tag/v0.1.0) | `qwen3:4b`: **`1,216 tok/s`** prefill (`40.4×`), **`151.3 agg tok/s`** `B=32` (`28.2×`, `52 W`); `deepseek-r1:7b`: **`132.4 agg tok/s`** `B=32` (**`51.7×`**, `52 W`) | `18/18` (`100%`) live NIAH (`2K–40K` Qwen3 + `4K` DeepSeek-R1); `32K/64K` DeepSeek decode `4.4–4.9×` faster than `e75` (`26/26` pytest) |
+
+### Future Local LLM Testing Methodology (Round 7+ Policy)
+- **Avoid CPU LLM inference wherever practical:** Default all supported local models (`qwen3:0.6b`, `qwen3:4b`, `deepseek-r1:7b`, and future `ttnn` ports) to a persistent single-process standalone OpenAI-compatible `ttnn` server on Grayskull `e150` or `e75` (preferring direct HuggingFace `BF16` `safetensors` to avoid double quantization, and batching prompts `B=8..32` for `20–52×` speedup).
+- **Serialize Tenstorrent UMD access:** Run one persistent `ttnn` server process per benchmark session (never spawn concurrent `ttnn` OS processes, which deadlock UMD across PCI devices `[0, 1]`).
+- **Reserve CPU strictly for:** Exact FP64/FP32 reference baselines (`R6-07` / parity audits), Class A exactness-critical verification & small dense ops ($D \le 1024$), and models not yet ported to `ttnn` (e.g., `qwen3:8b`).
+
+*(Local machine artifacts — `repos/`, `tools-venv/`, `downloads/`, `logs/`, and standalone nested repos `grayskull-e75-qwen3/` & `grayskull-e150-qwen3/` — are excluded via [`.gitignore`](.gitignore). All tracked files are privacy-sanitized: zero local hostnames, usernames, board serial numbers, or credentials.)*
 
 ---
 

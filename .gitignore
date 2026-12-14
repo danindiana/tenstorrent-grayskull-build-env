@@ -4,6 +4,11 @@ tools-venv/
 downloads/
 logs/
 
+# Standalone companion public repositories (published independently on GitHub)
+grayskull-e75-qwen3/
+grayskull-e150-qwen3/
+.tt_weight_cache*/
+
 # Python / editor / OS artifacts
 __pycache__/
 *.py[cod]
