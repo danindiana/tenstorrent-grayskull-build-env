@@ -1,0 +1,4 @@
+card_type,architecture,dtype,fidelity,pcc_vs_fp32
+e75,GRU,BF16,HiFi4,0.998923
+e75,LSTM,BF16,HiFi4,0.999049
+e75,SwiGLU_FFN,BF16,HiFi4,0.999997

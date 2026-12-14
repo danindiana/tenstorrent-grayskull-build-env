@@ -1,0 +1,4 @@
+mode,architecture,e150_tflops,e75_tflops,combined_tflops,combined_throughput,unit,handoff_ms,total_step_ms,e150_power_w,e75_power_w,total_power_w,e150_temp_c,e75_temp_c
+data_parallel_196c,ResMLP_8L_B1024_BFP8,13.882,12.027,25.908,193033.0,samples/s,0.0,5.405,65.0,43.0,108.0,33.7,44.6
+pipeline_e75_to_e150,ResMLP_4+4L_4MiB_Handoff,0,0,9.998,74493.1,samples/s,2.904,13.746,55.0,36.0,91.0,33.5,44.2
+pipeline_e150_to_e75,ResMLP_4+4L_4MiB_Handoff,0,0,8.613,64175.5,samples/s,5.044,15.956,53.0,34.0,87.0,33.0,44.4
