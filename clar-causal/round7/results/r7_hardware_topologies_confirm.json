@@ -1,0 +1,66 @@
+{
+  "experiment": "CLAR-R7-HW-HeterogeneousTopologies",
+  "split": "confirm",
+  "seed": 79101,
+  "workload": {
+    "B_plans": 128,
+    "D_features": 2048,
+    "H_rollout_steps": 8
+  },
+  "measured_components_ms": {
+    "cpu_clar_exec_ms_live": 9.568,
+    "llm_e150_turn_ms_source": "e150_qwen3_benchmark.json",
+    "llm_e150_turn_ms": 3230.06,
+    "llm_e75_turn_ms_source": "e75_qwen3_benchmark.json",
+    "llm_e75_turn_ms": 4815.87,
+    "llm_cpu_turn_ms_source": "e75_qwen3_benchmark.json_ollama_cpu",
+    "llm_cpu_turn_ms": 12226.55
+  },
+  "measured_kernels": {
+    "cpu_fp64_ms": 28.694,
+    "cpu_fp32_ms": 9.777,
+    "e150_traj_ms": 2.122,
+    "e75_traj_ms": 2.375,
+    "dual_lockstep_ms": 2.518,
+    "e150_speedup_vs_cpu_fp32": 4.608,
+    "e75_speedup_vs_cpu_fp32": 4.116,
+    "dual_overlap_efficiency": 1.786,
+    "e150_external_regret": 0.000445,
+    "e75_external_regret": 0.000445,
+    "telemetry_single": {
+      "e150_power_w": 44.0,
+      "e150_temp_c": 31.8,
+      "e75_power_w": 28.0,
+      "e75_temp_c": 46.3
+    },
+    "telemetry_dual": {
+      "e150_power_w": 45.0,
+      "e150_temp_c": 31.6,
+      "e75_power_w": 29.0,
+      "e75_temp_c": 47.1
+    }
+  },
+  "topologies_e2e_ms": {
+    "Topology_A_CPU_exec_e150_LLM_e75_traj": {
+      "e2e_turn_ms": 3239.63,
+      "approx_board_power_w": 74.0,
+      "projection_type": "analytical_overlap_from_measured_components"
+    },
+    "Topology_B_CPU_exec_e75_LLM_e150_traj": {
+      "e2e_turn_ms": 4825.44,
+      "approx_board_power_w": 74.0,
+      "projection_type": "analytical_overlap_from_measured_components"
+    },
+    "Topology_C_CPU_LLM_dual_GS_planner": {
+      "e2e_turn_ms": 12238.64,
+      "approx_board_power_w": 74.0,
+      "projection_type": "analytical_sum_from_measured_components"
+    },
+    "Topology_D_CPU_CLAR_exec_e150_LLM": {
+      "e2e_turn_ms": 3249.4,
+      "approx_board_power_w": 45.0,
+      "projection_type": "live_single_card_sum_from_measured_components"
+    }
+  },
+  "recommended_topology": "Topology_D_CPU_CLAR_exec_e150_LLM"
+}

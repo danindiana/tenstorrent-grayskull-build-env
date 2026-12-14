@@ -1,0 +1,77 @@
+{
+  "round": 7,
+  "protocol_id": "CLAR-PLAN-R7-CONFIRM-v1.0",
+  "frozen_utc": "2026-12-14T02:12:15.569058+00:00",
+  "audit_verdict": "PASS_WITH_LIMITATIONS",
+  "manifest_sha256": "e8f547204e2abed976e24e16d78cbc6da7d3349208d0f3bb460c04f6ea7aad32",
+  "confirm_seeds": [
+    79001,
+    79002,
+    79003,
+    79004,
+    79005,
+    79006,
+    79007,
+    79008,
+    79009,
+    79010,
+    79011,
+    79012,
+    79013,
+    79014,
+    79015,
+    79016,
+    79017,
+    79018,
+    79019,
+    79020
+  ],
+  "confirm_hw_seeds": [
+    79101,
+    79102,
+    79103,
+    79104,
+    79105
+  ],
+  "horizons": [
+    1,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "dependency_depths": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "live_long_context_tiers": [
+    4096,
+    8192,
+    16384,
+    32768,
+    40960
+  ],
+  "preregistered_tolerances": {
+    "noninferiority_margin": 0.03,
+    "repair_preservation_min": 0.8,
+    "repair_repeat_reduction_min": 0.4,
+    "hierarchy_speedup_min_at_d64": 5.0,
+    "class_a_max_disagreement": 0.0,
+    "class_c_max_mean_regret": 0.015
+  },
+  "chronology": [
+    {
+      "event": "protocol_frozen",
+      "utc": "2026-12-14T02:12:15.569058+00:00",
+      "manifest_sha256": "e8f547204e2abed976e24e16d78cbc6da7d3349208d0f3bb460c04f6ea7aad32"
+    }
+  ]
+}

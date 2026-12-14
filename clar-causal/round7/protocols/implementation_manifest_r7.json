@@ -1,0 +1,28 @@
+{
+  "round": 7,
+  "frozen_utc": "2026-12-14T02:12:15.569058+00:00",
+  "audit_verdict": "PASS_WITH_LIMITATIONS",
+  "n_files": 20,
+  "files": {
+    "protocols/seed_guard_r7.py": "f752f24bc5f5db89dfbd644e942bd479801132dea0359eb707b23b11f5dea06c",
+    "protocols/freeze_r7_protocol.py": "e6234c63ca4cae28bedc1ed9dfe95e0103c08bb2505c2700536614033447d4a1",
+    "evaluators/immutable_verifier_r7.py": "f45cf9ff1d3fcf5d94326b81c822050d597793df2255f18511f6bd313eaa35db",
+    "persistence/strategic_store.py": "a307105183dae4edce443fafe23b6c4077650ee11df07ed04368e55a38077bff",
+    "world_models/prospective_models.py": "e429bd3eae54f8126d0fc30f2662a6ce09d80238b0c9b02d1ecc655f9920e4e3",
+    "procedures/procedure_library.py": "76e475a1b3068c347cfee9249b95385f2babdf7fb9adb5604a69c282ba2ce3da",
+    "credit/three_credit.py": "5be5c151fa0d2ee528bff9f883dd970c954e27a42a458864e725640afca57942",
+    "search/planners.py": "4cfce4436fad1f440a69b91e5c720e27389b759b0e0a14e27fe2b36f7bb9ae2b",
+    "repair/plan_repair.py": "a2d7297b7131455b0de87e35bc87c6f3ce81ea6c107d54c6d553ff59658bebbc",
+    "executive/event_executive.py": "76ed19e1113c0c99022c62e7860b99f95b45bd12bef2e673ef7b9eecab2fe420",
+    "planner/clar_plan.py": "4c1cbf93103990721beafc88024d0664b18ce26e8ec5e322cd4100b1e2ee82fa",
+    "hermes/hermes_bridge_r7.py": "a35a19b162ac0263ab82bf6e649d506d65ddeede4e07b30728673cb86505d9cc",
+    "environments/planning_benchmarks.py": "c6048501dd138d21db25179423c66e702077a72bacf230e5ddf7b3a862a2eba2",
+    "environments/live_agent_workflows.py": "0b0001e120c17501958a77f61fc2d2604b4df9d8926513b5d24289568a8d0653",
+    "baselines/planning_baselines.py": "5573f90a016a9e97a6a712936c28bf2516c826ea49a867cf956b4e27ff75e206",
+    "reference/clar_plan_reference.py": "4a4d4a07267e5b38c54a6552214df4678fc662beb450c101596908796101355a",
+    "hardware/heterogeneous_r7.py": "01035bbfc636e6198f0da2796368815879abbd2ec1955c36dc18de45fef31174",
+    "experiments/run_r7_suite.py": "4052874d92154cccbadb5f757327c146a3f8ad9455159f4a4901e6cb51c06a86",
+    "experiments/run_r7_confirm_oneshot.py": "5e3f733341771d2a5750f55dc921f5cc9e5bee1efd3d738fff360eea219f1704",
+    "mutation_tests/test_r7_mutations.py": "1a65ac5bfda2f746fbd8c0e05a566701b42361f61573054b0856ce259cd05dd6"
+  }
+}

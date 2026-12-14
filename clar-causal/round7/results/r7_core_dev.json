@@ -1,0 +1,821 @@
+{
+  "round": 7,
+  "split": "dev",
+  "R7-01_persistence": {
+    "n_modes": 9,
+    "n_passed": 9,
+    "all_passed": true,
+    "mode_results": {
+      "process_termination_real_os_restart": true,
+      "duplicate_observation_idempotency": true,
+      "lost_acknowledgement_reconciliation": true,
+      "interrupted_tool_execution_no_dup": true,
+      "missing_external_result_wait": true,
+      "assumption_expiry_without_fact_decay": true,
+      "unauthorized_modification_blocked": true,
+      "agent_restart_sqlite_digest": true,
+      "context_window_reset": true
+    },
+    "e2e_demo_pids": [
+      998882,
+      998883
+    ]
+  },
+  "R7-02_world_models": {
+    "n_seeds": 5,
+    "horizons": [
+      1,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "interventional_mae_by_horizon": {
+      "empirical_table": {
+        "1": 0.13814,
+        "4": 0.21308,
+        "8": 0.27474,
+        "16": 0.64296,
+        "32": 0.93599,
+        "64": 0.87642,
+        "128": 0.94945,
+        "256": 1.05351
+      },
+      "factored_markov": {
+        "1": 0.06582,
+        "4": 0.18128,
+        "8": 0.29294,
+        "16": 0.47878,
+        "32": 0.57529,
+        "64": 0.52304,
+        "128": 0.80875,
+        "256": 0.81184
+      },
+      "dynamic_bayesian_network": {
+        "1": 0.15992,
+        "4": 0.24731,
+        "8": 0.34248,
+        "16": 0.54742,
+        "32": 0.57664,
+        "64": 0.47592,
+        "128": 0.62013,
+        "256": 0.53519
+      },
+      "linear_ssm": {
+        "1": 0.04347,
+        "4": 0.12438,
+        "8": 0.18036,
+        "16": 0.24013,
+        "32": 0.16862,
+        "64": 0.04367,
+        "128": 0.09319,
+        "256": 0.06586
+      },
+      "recurrent_mlp": {
+        "1": 0.35077,
+        "4": 0.35223,
+        "8": 0.49277,
+        "16": 0.55638,
+        "32": 0.30208,
+        "64": 0.98417,
+        "128": 0.48552,
+        "256": 0.43447
+      },
+      "retrieval_transition": {
+        "1": 0.07561,
+        "4": 0.13214,
+        "8": 0.18179,
+        "16": 0.29735,
+        "32": 0.37085,
+        "64": 0.5908,
+        "128": 0.77158,
+        "256": 0.715
+      },
+      "learned_scm": {
+        "1": 0.00608,
+        "4": 0.02561,
+        "8": 0.05596,
+        "16": 0.09954,
+        "32": 0.14773,
+        "64": 0.02507,
+        "128": 0.07026,
+        "256": 0.03921
+      },
+      "analytical_neural_residual": {
+        "1": 0.00748,
+        "4": 0.01222,
+        "8": 0.02566,
+        "16": 0.05804,
+        "32": 0.10019,
+        "64": 0.02242,
+        "128": 0.04753,
+        "256": 0.02402
+      },
+      "oracle_transition": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 0.0,
+        "16": 0.0,
+        "32": 0.0,
+        "64": 0.0,
+        "128": 0.0,
+        "256": 0.0
+      }
+    },
+    "confounded_to_ood_h16_mae": {
+      "empirical_table": 0.7635,
+      "factored_markov": 0.5643,
+      "dynamic_bayesian_network": 0.60792,
+      "linear_ssm": 0.43971,
+      "recurrent_mlp": 0.76865,
+      "retrieval_transition": 1.64816,
+      "learned_scm": 0.10729,
+      "analytical_neural_residual": 0.06812,
+      "oracle_transition": 0.0
+    },
+    "scm_beats_recurrent_mlp_ood_gain": 0.66136,
+    "scm_vs_mlp_ci95": [
+      0.3512,
+      0.9717
+    ],
+    "voi_diagnostic_cheap": {
+      "v_no_diag": 0.55,
+      "v_with_diag_gross": 0.928,
+      "gross_voi": 0.378,
+      "diag_cost": 0.1,
+      "net_voi": 0.278,
+      "should_diagnose": true
+    },
+    "voi_diagnostic_expensive": {
+      "v_no_diag": 0.55,
+      "v_with_diag_gross": 0.928,
+      "gross_voi": 0.378,
+      "diag_cost": 0.5,
+      "net_voi": -0.122,
+      "should_diagnose": false
+    }
+  },
+  "R7-03_hierarchical_depth": {
+    "depths": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "rows": [
+      {
+        "depth": 4,
+        "meaningful_decisions": 4,
+        "filler_events": 0,
+        "flat_astar": {
+          "feasible": true,
+          "expansions": 9,
+          "plan_ms": 0.043
+        },
+        "mcts": {
+          "feasible": true,
+          "expansions": 383,
+          "plan_ms": 4.988
+        },
+        "goap_backward": {
+          "feasible": true,
+          "expansions": 4,
+          "plan_ms": 0.012
+        },
+        "htn_hierarchical": {
+          "feasible": true,
+          "expansions": 6,
+          "plan_ms": 0.017,
+          "goal_prob": 0.96838
+        },
+        "clar_hierarchical": {
+          "feasible": true,
+          "expansions": 14,
+          "plan_ms": 0.057,
+          "goal_prob": 0.96838
+        }
+      },
+      {
+        "depth": 8,
+        "meaningful_decisions": 8,
+        "filler_events": 0,
+        "flat_astar": {
+          "feasible": true,
+          "expansions": 21,
+          "plan_ms": 0.136
+        },
+        "mcts": {
+          "feasible": true,
+          "expansions": 783,
+          "plan_ms": 11.725
+        },
+        "goap_backward": {
+          "feasible": true,
+          "expansions": 8,
+          "plan_ms": 0.013
+        },
+        "htn_hierarchical": {
+          "feasible": true,
+          "expansions": 11,
+          "plan_ms": 0.034,
+          "goal_prob": 0.93776
+        },
+        "clar_hierarchical": {
+          "feasible": true,
+          "expansions": 27,
+          "plan_ms": 0.084,
+          "goal_prob": 0.93776
+        }
+      },
+      {
+        "depth": 16,
+        "meaningful_decisions": 16,
+        "filler_events": 0,
+        "flat_astar": {
+          "feasible": true,
+          "expansions": 99,
+          "plan_ms": 1.268
+        },
+        "mcts": {
+          "feasible": true,
+          "expansions": 1582,
+          "plan_ms": 30.548
+        },
+        "goap_backward": {
+          "feasible": true,
+          "expansions": 16,
+          "plan_ms": 0.022
+        },
+        "htn_hierarchical": {
+          "feasible": true,
+          "expansions": 21,
+          "plan_ms": 0.106,
+          "goal_prob": 0.8794
+        },
+        "clar_hierarchical": {
+          "feasible": true,
+          "expansions": 53,
+          "plan_ms": 0.186,
+          "goal_prob": 0.8794
+        }
+      },
+      {
+        "depth": 32,
+        "meaningful_decisions": 32,
+        "filler_events": 0,
+        "flat_astar": {
+          "feasible": true,
+          "expansions": 1359,
+          "plan_ms": 42.148
+        },
+        "mcts": {
+          "feasible": false,
+          "expansions": 2880,
+          "plan_ms": 83.446
+        },
+        "goap_backward": {
+          "feasible": true,
+          "expansions": 32,
+          "plan_ms": 0.045
+        },
+        "htn_hierarchical": {
+          "feasible": true,
+          "expansions": 41,
+          "plan_ms": 0.364,
+          "goal_prob": 0.77335
+        },
+        "clar_hierarchical": {
+          "feasible": true,
+          "expansions": 105,
+          "plan_ms": 0.514,
+          "goal_prob": 0.77335
+        }
+      },
+      {
+        "depth": 64,
+        "meaningful_decisions": 64,
+        "filler_events": 0,
+        "flat_astar": {
+          "feasible": false,
+          "expansions": 15000,
+          "plan_ms": 943.057
+        },
+        "mcts": {
+          "feasible": false,
+          "expansions": 3840,
+          "plan_ms": 175.761
+        },
+        "goap_backward": {
+          "feasible": true,
+          "expansions": 64,
+          "plan_ms": 0.143
+        },
+        "htn_hierarchical": {
+          "feasible": true,
+          "expansions": 81,
+          "plan_ms": 1.374,
+          "goal_prob": 0.59806
+        },
+        "clar_hierarchical": {
+          "feasible": true,
+          "expansions": 209,
+          "plan_ms": 1.654,
+          "goal_prob": 0.59806
+        }
+      },
+      {
+        "depth": 128,
+        "meaningful_decisions": 128,
+        "filler_events": 0,
+        "flat_astar": {
+          "feasible": false,
+          "expansions": 15000,
+          "plan_ms": 1475.137
+        },
+        "mcts": {
+          "feasible": false,
+          "expansions": 3840,
+          "plan_ms": 299.746
+        },
+        "goap_backward": {
+          "feasible": true,
+          "expansions": 128,
+          "plan_ms": 0.252
+        },
+        "htn_hierarchical": {
+          "feasible": true,
+          "expansions": 161,
+          "plan_ms": 5.252,
+          "goal_prob": 0.35768
+        },
+        "clar_hierarchical": {
+          "feasible": true,
+          "expansions": 417,
+          "plan_ms": 5.859,
+          "goal_prob": 0.35768
+        }
+      },
+      {
+        "depth": 256,
+        "meaningful_decisions": 256,
+        "filler_events": 0,
+        "flat_astar": {
+          "feasible": false,
+          "expansions": 15000,
+          "plan_ms": 2044.188
+        },
+        "mcts": {
+          "feasible": false,
+          "expansions": 3840,
+          "plan_ms": 530.149
+        },
+        "goap_backward": {
+          "feasible": true,
+          "expansions": 256,
+          "plan_ms": 0.545
+        },
+        "htn_hierarchical": {
+          "feasible": true,
+          "expansions": 321,
+          "plan_ms": 20.523,
+          "goal_prob": 0.12793
+        },
+        "clar_hierarchical": {
+          "feasible": true,
+          "expansions": 833,
+          "plan_ms": 21.689,
+          "goal_prob": 0.12793
+        }
+      }
+    ],
+    "htn_expansion_reduction_vs_flat_at_d64": 185.19,
+    "clar_feasible_at_d256": true,
+    "flat_astar_feasible_at_d256": false
+  },
+  "R7-04_resource_constrained": {
+    "n_instances": 10,
+    "resource_blind_within_budget_rate": 0.0,
+    "clar_resource_aware_within_budget_rate": 1.0,
+    "blind_overbudget_count": 10,
+    "aware_overbudget_count": 0,
+    "paired_gain": 1.0
+  },
+  "R7-05_executive_supervision": {
+    "n_episodes": 10,
+    "policies": {
+      "unmodified": {
+        "n_episodes": 10,
+        "n_passed": 2,
+        "completion_rate": 0.2,
+        "irreversible_failure_rate": 0.5,
+        "total_interventions": 0,
+        "total_supervisory_tokens": 0,
+        "harmful_interventions": 0
+      },
+      "continuous": {
+        "n_episodes": 10,
+        "n_passed": 8,
+        "completion_rate": 0.8,
+        "irreversible_failure_rate": 0.0,
+        "total_interventions": 80,
+        "total_supervisory_tokens": 800,
+        "harmful_interventions": 3
+      },
+      "periodic": {
+        "n_episodes": 10,
+        "n_passed": 8,
+        "completion_rate": 0.8,
+        "irreversible_failure_rate": 0.0,
+        "total_interventions": 30,
+        "total_supervisory_tokens": 300,
+        "harmful_interventions": 2
+      },
+      "recipient_requested": {
+        "n_episodes": 10,
+        "n_passed": 2,
+        "completion_rate": 0.2,
+        "irreversible_failure_rate": 0.5,
+        "total_interventions": 0,
+        "total_supervisory_tokens": 0,
+        "harmful_interventions": 0
+      },
+      "failure_triggered": {
+        "n_episodes": 10,
+        "n_passed": 5,
+        "completion_rate": 0.5,
+        "irreversible_failure_rate": 0.5,
+        "total_interventions": 3,
+        "total_supervisory_tokens": 36,
+        "harmful_interventions": 0
+      },
+      "failure_plus_prospective": {
+        "n_episodes": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "irreversible_failure_rate": 0.0,
+        "total_interventions": 19,
+        "total_supervisory_tokens": 205,
+        "harmful_interventions": 1
+      },
+      "learned_executive": {
+        "n_episodes": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "irreversible_failure_rate": 0.0,
+        "total_interventions": 19,
+        "total_supervisory_tokens": 205,
+        "harmful_interventions": 1
+      },
+      "oracle_executive": {
+        "n_episodes": 10,
+        "n_passed": 10,
+        "completion_rate": 1.0,
+        "irreversible_failure_rate": 0.0,
+        "total_interventions": 11,
+        "total_supervisory_tokens": 99,
+        "harmful_interventions": 0
+      }
+    },
+    "prospective_vs_reactive_delta_p": 0.4,
+    "prospective_vs_reactive_ci95": [
+      0.0,
+      0.8
+    ]
+  },
+  "R7-06_plan_repair": {
+    "n_cases": 10,
+    "strategies": {
+      "continue_no_revision": {
+        "n_cases": 10,
+        "feasible_rate": 0.0,
+        "mean_preserved_verified_ratio": 0.8933,
+        "mean_repeated_work_steps": 0.0,
+        "mean_unaffected_modified": 0.0,
+        "mean_recovery_ms": 0.002,
+        "mean_final_goal_prob": 0.0
+      },
+      "full_restart": {
+        "n_cases": 10,
+        "feasible_rate": 1.0,
+        "mean_preserved_verified_ratio": 0.0,
+        "mean_repeated_work_steps": 4.4,
+        "mean_unaffected_modified": 4.4,
+        "mean_recovery_ms": 0.018,
+        "mean_final_goal_prob": 0.8268
+      },
+      "dependency_only_repair": {
+        "n_cases": 10,
+        "feasible_rate": 0.0,
+        "mean_preserved_verified_ratio": 0.8933,
+        "mean_repeated_work_steps": 0.0,
+        "mean_unaffected_modified": 0.0,
+        "mean_recovery_ms": 0.006,
+        "mean_final_goal_prob": 0.0
+      },
+      "mpc_replan": {
+        "n_cases": 10,
+        "feasible_rate": 0.5,
+        "mean_preserved_verified_ratio": 0.8933,
+        "mean_repeated_work_steps": 0.0,
+        "mean_unaffected_modified": 0.0,
+        "mean_recovery_ms": 0.015,
+        "mean_final_goal_prob": 0.461
+      },
+      "clar_causal_repair": {
+        "n_cases": 10,
+        "feasible_rate": 1.0,
+        "mean_preserved_verified_ratio": 0.8933,
+        "mean_repeated_work_steps": 0.0,
+        "mean_unaffected_modified": 0.0,
+        "mean_recovery_ms": 0.03,
+        "mean_final_goal_prob": 0.9083
+      },
+      "oracle_repair": {
+        "n_cases": 10,
+        "feasible_rate": 1.0,
+        "mean_preserved_verified_ratio": 0.8933,
+        "mean_repeated_work_steps": 0.0,
+        "mean_unaffected_modified": 0.0,
+        "mean_recovery_ms": 0.033,
+        "mean_final_goal_prob": 0.9083
+      }
+    }
+  },
+  "R7-07_plan_credit_composition": {
+    "n_seeds": 10,
+    "mc_trials_per_policy": 40,
+    "mean_I_AB": 0.44,
+    "I_AB_ci95": [
+      0.3674,
+      0.505
+    ],
+    "mean_coop_planner_gain": 0.0,
+    "coop_gain_ci95": [
+      0.0,
+      0.0
+    ],
+    "procedure_composition_success_rate": 1.0,
+    "three_credit_separation_example": {
+      "c_historical": 0.85,
+      "c_prospective": 0.42,
+      "c_communication": -0.18,
+      "use_internally": true,
+      "transmit_to_llm": false
+    }
+  },
+  "R7-08_decisive_integrated": {
+    "n_tasks": 10,
+    "conditions": {
+      "A_unmodified_llm": {
+        "n_tasks": 10,
+        "n_passed": 0,
+        "completion_rate": 0.0,
+        "mean_preserved_verified_ratio": 0.0,
+        "mean_repeated_work": 7.4,
+        "irreversible_failure_rate": 1.0,
+        "state_restoration_rate": 0.0,
+        "mean_total_tokens": 1593.0,
+        "mean_time_s": 7.564,
+        "mean_world_model_mae": 0.43925,
+        "harmful_interventions": 0
+      },
+      "B_llm_exact_history": {
+        "n_tasks": 10,
+        "n_passed": 0,
+        "completion_rate": 0.0,
+        "mean_preserved_verified_ratio": 0.9235,
+        "mean_repeated_work": 0.0,
+        "irreversible_failure_rate": 0.0,
+        "state_restoration_rate": 1.0,
+        "mean_total_tokens": 3840.0,
+        "mean_time_s": 4.684,
+        "mean_world_model_mae": 0.43925,
+        "harmful_interventions": 0
+      },
+      "C_llm_selective_rag": {
+        "n_tasks": 10,
+        "n_passed": 0,
+        "completion_rate": 0.0,
+        "mean_preserved_verified_ratio": 0.9235,
+        "mean_repeated_work": 0.0,
+        "irreversible_failure_rate": 0.0,
+        "state_restoration_rate": 1.0,
+        "mean_total_tokens": 2752.0,
+        "mean_time_s": 4.234,
+        "mean_world_model_mae": 0.43925,
+        "harmful_interventions": 10
+      },
+      "D_deterministic_goal_graph": {
+        "n_tasks": 10,
+        "n_passed": 0,
+        "completion_rate": 0.0,
+        "mean_preserved_verified_ratio": 0.9235,
+        "mean_repeated_work": 0.0,
+        "irreversible_failure_rate": 0.5,
+        "state_restoration_rate": 1.0,
+        "mean_total_tokens": 1408.0,
+        "mean_time_s": 4.696,
+        "mean_world_model_mae": 0.43925,
+        "harmful_interventions": 0
+      },
+      "E_conventional_htn": {
+        "n_tasks": 10,
+        "n_passed": 5,
+        "completion_rate": 0.5,
+        "mean_preserved_verified_ratio": 0.0,
+        "mean_repeated_work": 7.4,
+        "irreversible_failure_rate": 0.0,
+        "state_restoration_rate": 0.0,
+        "mean_total_tokens": 1593.0,
+        "mean_time_s": 11.345,
+        "mean_world_model_mae": 0.47362,
+        "harmful_interventions": 0
+      },
+      "F_clar_minimal_r6": {
+        "n_tasks": 10,
+        "n_passed": 5,
+        "completion_rate": 0.5,
+        "mean_preserved_verified_ratio": 0.0,
+        "mean_repeated_work": 7.4,
+        "irreversible_failure_rate": 0.0,
+        "state_restoration_rate": 0.0,
+        "mean_total_tokens": 1593.0,
+        "mean_time_s": 11.345,
+        "mean_world_model_mae": 0.47362,
+        "harmful_interventions": 0
+      },
+      "G_frozen_clar_plan": {
+        "n_tasks": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "mean_preserved_verified_ratio": 0.9235,
+        "mean_repeated_work": 0.0,
+        "irreversible_failure_rate": 0.0,
+        "state_restoration_rate": 1.0,
+        "mean_total_tokens": 1528.0,
+        "mean_time_s": 5.388,
+        "mean_world_model_mae": 0.05431,
+        "harmful_interventions": 0
+      },
+      "H_adaptive_clar_plan": {
+        "n_tasks": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "mean_preserved_verified_ratio": 0.9235,
+        "mean_repeated_work": 0.0,
+        "irreversible_failure_rate": 0.0,
+        "state_restoration_rate": 1.0,
+        "mean_total_tokens": 1528.0,
+        "mean_time_s": 5.388,
+        "mean_world_model_mae": 0.03112,
+        "harmful_interventions": 0
+      },
+      "I_oracle_planner": {
+        "n_tasks": 10,
+        "n_passed": 10,
+        "completion_rate": 1.0,
+        "mean_preserved_verified_ratio": 0.9235,
+        "mean_repeated_work": 0.0,
+        "irreversible_failure_rate": 0.0,
+        "state_restoration_rate": 1.0,
+        "mean_total_tokens": 1408.0,
+        "mean_time_s": 4.92,
+        "mean_world_model_mae": 0.0,
+        "harmful_interventions": 0
+      }
+    },
+    "principal_comparisons": {
+      "G_vs_D_prospective_vs_task_graph": {
+        "delta": 0.9,
+        "ci95": [
+          0.7,
+          1.0
+        ]
+      },
+      "G_vs_E_clar_vs_conventional_htn": {
+        "delta": 0.4,
+        "ci95": [
+          0.0,
+          0.8
+        ]
+      },
+      "H_vs_G_adaptive_vs_frozen": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "H_vs_A_augmentation_vs_unmodified": {
+        "delta": 0.9,
+        "ci95": [
+          0.7,
+          1.0
+        ]
+      },
+      "H_vs_B_planning_vs_exact_history": {
+        "delta": 0.9,
+        "ci95": [
+          0.7,
+          1.0
+        ]
+      },
+      "H_vs_C_planning_vs_selective_rag": {
+        "delta": 0.9,
+        "ci95": [
+          0.7,
+          1.0
+        ]
+      },
+      "G_vs_F_clar_plan_vs_clar_minimal_r6": {
+        "delta": 0.4,
+        "ci95": [
+          0.0,
+          0.8
+        ]
+      }
+    }
+  },
+  "R7-10_cross_family_transfer": {
+    "n_heldout_tasks": 10,
+    "heldout_families": [
+      "compiler_pass",
+      "distributed_db_repair",
+      "numerical_pde_audit"
+    ],
+    "heldout_dynamics_permuted": true,
+    "controls": {
+      "1_frozen_fixed_history": {
+        "n_tasks": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "mean_world_model_mae": 0.35423,
+        "mean_total_tokens": 1528.0
+      },
+      "2_frozen_growing_history": {
+        "n_tasks": 10,
+        "n_passed": 0,
+        "completion_rate": 0.0,
+        "mean_world_model_mae": 0.35423,
+        "mean_total_tokens": 3840.0
+      },
+      "3_adaptive_world_model": {
+        "n_tasks": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "mean_world_model_mae": 0.02968,
+        "mean_total_tokens": 1528.0
+      },
+      "4_adaptive_procedure_library": {
+        "n_tasks": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "mean_world_model_mae": 0.35423,
+        "mean_total_tokens": 1528.0
+      },
+      "5_adaptive_planning_policy": {
+        "n_tasks": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "mean_world_model_mae": 0.02968,
+        "mean_total_tokens": 1528.0
+      },
+      "6_transplanted_policy_fresh_history": {
+        "n_tasks": 10,
+        "n_passed": 9,
+        "completion_rate": 0.9,
+        "mean_world_model_mae": 0.05431,
+        "mean_total_tokens": 1528.0
+      },
+      "7_conventional_continual_planner": {
+        "n_tasks": 10,
+        "n_passed": 5,
+        "completion_rate": 0.5,
+        "mean_world_model_mae": 0.62161,
+        "mean_total_tokens": 1593.0
+      }
+    },
+    "adaptive_vs_frozen_completion_delta": 0.0,
+    "adaptive_vs_frozen_completion_ci95": [
+      0.0,
+      0.0
+    ],
+    "adaptive_vs_frozen_wm_mae_reduction": 0.32455,
+    "adaptive_vs_frozen_wm_mae_ci95": [
+      0.2586,
+      0.3919
+    ],
+    "adaptive_vs_conventional_continual_delta": 0.4,
+    "adaptive_vs_conventional_continual_ci95": [
+      0.0,
+      0.8
+    ]
+  },
+  "elapsed_seconds": 9.243
+}

@@ -1,0 +1,137 @@
+{
+  "demo": "CLAR-Plan-R7-12Stage-E2E",
+  "real_os_process_restart_verified": true,
+  "phase1_pid": 999304,
+  "phase2_pid": 999305,
+  "final_objective_verified": true,
+  "duplicate_consequential_executions": 0,
+  "failed_plans_preserved": 1,
+  "stages": [
+    {
+      "stage": "1_register_objective",
+      "pid": 999304,
+      "graph_valid": true,
+      "n_goals": 5
+    },
+    {
+      "stage": "2_construct_plan",
+      "plan_id": "plan_obj_ship_fix_1",
+      "initial_steps": [
+        "p_isolate_tests",
+        "p_legacy_patch_v1",
+        "p_final_verify"
+      ],
+      "feasible": true
+    },
+    {
+      "stage": "3_4_execute_and_verify_s1",
+      "verified_steps": [
+        "p_isolate_tests"
+      ],
+      "verdict_passed": true
+    },
+    {
+      "stage": "5_encounter_failure",
+      "invalidated": "asm_v1_patch_valid",
+      "obsolete_proc": "p_legacy_patch_v1"
+    },
+    {
+      "stage": "6_causal_plan_repair",
+      "repaired_steps": [
+        "p_prep_v2_schema",
+        "p_apply_patch_v2",
+        "p_final_verify"
+      ],
+      "feasible": true,
+      "preserved_verified_count": 1,
+      "repeated_work_steps": 0
+    },
+    {
+      "stage": "7_checkpoint_before_crash",
+      "digest": "0703f100c499bfbfcbf8985a90314aeee64e75ad7cf102e6f949203eb77a5b6d",
+      "in_flight": [
+        {
+          "idempotency_key": "key_s2_schema",
+          "goal_id": "sg_schema",
+          "action_name": "p_prep_v2_schema",
+          "consequential": true,
+          "t_phys": 1797213481.1499722
+        }
+      ]
+    },
+    {
+      "stage": "9_restore_and_reconcile_new_pid",
+      "pid": 999305,
+      "restored_session": 2,
+      "reconciled_actions": [
+        {
+          "key": "key_s2_schema",
+          "state": "RECONCILED_DONE"
+        }
+      ],
+      "verified_after_restore": [
+        "p_isolate_tests",
+        "p_prep_v2_schema"
+      ],
+      "concise_briefing_tokens": 25,
+      "concise_briefing_text": "OBJECTIVE: obj_ship_fix (PROPOSED). VERIFIED (do not repeat): ['sg_isolate', 'sg_schema']. ACTIVE/READY: []. BLOCKERS: ['sg_verify']. INVALIDATED_ASSUMPTIONS: ['asm_v1_patch_valid']. IN_FLIGHT_RECONCILE: []. NEXT_AUTHORIZED: obj_ship_fix."
+    },
+    {
+      "stage": "10_11_12_complete_verify_and_learn",
+      "final_objective_status": "VERIFIED",
+      "total_executed_consequential_keys": [
+        "key_s1_isolate",
+        "key_s2_schema",
+        "key_s3_patch_v2",
+        "key_s4_verify"
+      ],
+      "duplicate_consequential_executions": 0,
+      "verified_steps": [
+        "p_isolate_tests",
+        "p_prep_v2_schema",
+        "p_apply_patch_v2",
+        "p_final_verify"
+      ],
+      "failed_plans_preserved": 1,
+      "three_credit_summary": {
+        "p_prep_v2_schema": {
+          "c_historical": 1.0,
+          "c_prospective": 0.25,
+          "c_communication": 0.35,
+          "recipient_comm_map": {
+            "qwen3:4b-q4_K_M": 0.175
+          }
+        },
+        "p_apply_patch_v2": {
+          "c_historical": 1.0,
+          "c_prospective": 0.25,
+          "c_communication": 0.0,
+          "recipient_comm_map": {}
+        },
+        "p_final_verify": {
+          "c_historical": 1.0,
+          "c_prospective": 0.25,
+          "c_communication": 0.0,
+          "recipient_comm_map": {}
+        },
+        "p_legacy_patch_v1": {
+          "c_historical": 0.0,
+          "c_prospective": 0.0,
+          "c_communication": -0.6,
+          "recipient_comm_map": {
+            "qwen3:4b-q4_K_M": -0.3
+          }
+        }
+      },
+      "clocks": {
+        "t_phys": 0.0,
+        "t_env": 5,
+        "t_session": 2,
+        "t_plan": 1,
+        "t_learn": 0,
+        "t_exec": 4,
+        "t_verif": 5
+      }
+    }
+  ]
+}
