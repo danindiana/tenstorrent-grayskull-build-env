@@ -21,7 +21,7 @@ Standalone native C++20 inference engine and multi-turn streaming chat CLI (`./g
 
 ![Tensix L1 SRAM Memory Map](diagrams/tensix_sram_memory_map.svg)
 
-See **[`AUDIT-AND-SRAM.md`](AUDIT-AND-SRAM.md)** for the full adversarial `tt-metal` kernel audit, exact per-core Tensix L1 SRAM budget math, documented Grayskull `v0.55.0` hardware quirks, and 3-turn live verification transcripts across `e150` and `e75`.
+See **[`AUDIT-AND-SRAM.md`](AUDIT-AND-SRAM.md)** for the full adversarial `tt-metal` kernel audit, exact per-core Tensix L1 SRAM budget math, documented Grayskull `v0.55.0` hardware quirks, and 3-turn live verification transcripts across `e150` and `e75`, and **[`GRAYSKULL_PROGRAMMING_HOWTO_AND_LESSONS_LEARNED.md`](../../GRAYSKULL_PROGRAMMING_HOWTO_AND_LESSONS_LEARNED.md)** for the complete Grayskull programming handbook and lessons learned.
 
 ### Key Engineering Highlights
 1. **8-Bank DRAM `WIDTH_SHARDED` Matmuls (`88.8–96.1 GB/s`, ~94% of LPDDR4 peak):** Uses `MatmulMultiCoreReuseMultiCastDRAMShardedProgramConfig` with triple-buffered Tensix L1 SRAM circular buffers (`~350–580 KiB/core` on the 8 DRAM-adjacent worker cores).
